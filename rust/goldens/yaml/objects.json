@@ -1,0 +1,839 @@
+{
+  "cases": [
+    {
+      "name": "pod",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "web-7d9c6b5f4-x2k8p",
+          "namespace": "default",
+          "uid": "0b1c2d3e-aaaa-bbbb-cccc-1234567890ab",
+          "resourceVersion": "123456",
+          "generateName": "web-7d9c6b5f4-",
+          "creationTimestamp": "2024-01-15T10:00:00Z",
+          "labels": {
+            "app": "web",
+            "pod-template-hash": "7d9c6b5f4",
+            "app.kubernetes.io/name": "web",
+            "version": "1.0",
+            "enabled": "true",
+            "tier": "yes"
+          },
+          "annotations": {
+            "kubectl.kubernetes.io/restartedAt": "2024-01-15T09:59:59Z",
+            "prometheus.io/port": "8080",
+            "prometheus.io/scrape": "true",
+            "description": "A web pod that serves the main site and has a description long enough to be folded by the yaml.v2 emitter at eighty columns"
+          },
+          "ownerReferences": [
+            {
+              "apiVersion": "apps/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "ReplicaSet",
+              "name": "web-7d9c6b5f4",
+              "uid": "6c1f6f7e-1b1a-4c55-9a43-0d6a3e1d2b11"
+            }
+          ],
+          "managedFields": [
+            {
+              "apiVersion": "v1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:labels": {
+                    ".": {},
+                    "f:app": {},
+                    "f:pod-template-hash": {}
+                  },
+                  "f:ownerReferences": {
+                    ".": {},
+                    "k:{\"uid\":\"6c1f6f7e-1b1a-4c55-9a43-0d6a3e1d2b11\"}": {}
+                  }
+                },
+                "f:spec": {
+                  "f:containers": {
+                    "k:{\"name\":\"nginx\"}": {
+                      ".": {},
+                      "f:image": {},
+                      "f:imagePullPolicy": {},
+                      "f:name": {},
+                      "f:ports": {
+                        ".": {},
+                        "k:{\"containerPort\":80,\"protocol\":\"TCP\"}": {
+                          ".": {},
+                          "f:containerPort": {},
+                          "f:protocol": {}
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "manager": "kube-controller-manager",
+              "operation": "Update",
+              "time": "2024-01-15T10:00:00Z"
+            },
+            {
+              "apiVersion": "v1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:status": {
+                  "f:conditions": {
+                    "k:{\"type\":\"ContainersReady\"}": {
+                      ".": {},
+                      "f:lastProbeTime": {},
+                      "f:lastTransitionTime": {},
+                      "f:status": {},
+                      "f:type": {}
+                    }
+                  },
+                  "f:podIP": {}
+                }
+              },
+              "manager": "kubelet",
+              "operation": "Update",
+              "subresource": "status",
+              "time": "2024-01-15T10:00:05Z"
+            }
+          ]
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "nginx",
+              "image": "nginx:1.27",
+              "imagePullPolicy": "IfNotPresent",
+              "args": [
+                "--port=8080",
+                "-v",
+                "2",
+                "--flag",
+                "--",
+                "yes"
+              ],
+              "command": [
+                "/bin/sh",
+                "-c",
+                "echo start \u0026\u0026 exec nginx -g 'daemon off;'"
+              ],
+              "env": [
+                {
+                  "name": "DEBUG",
+                  "value": "false"
+                },
+                {
+                  "name": "PORT",
+                  "value": "8080"
+                },
+                {
+                  "name": "EMPTY",
+                  "value": ""
+                },
+                {
+                  "name": "FROM_FIELD",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "metadata.name"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "containerPort": 80,
+                  "name": "http",
+                  "protocol": "TCP"
+                }
+              ],
+              "resources": {
+                "limits": {
+                  "cpu": "500m",
+                  "memory": "128Mi"
+                },
+                "requests": {
+                  "cpu": "100m",
+                  "memory": "64Mi"
+                }
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                  "name": "kube-api-access-abcde",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "enableServiceLinks": true,
+          "nodeName": "node-1",
+          "preemptionPolicy": "PreemptLowerPriority",
+          "priority": 0,
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "securityContext": {},
+          "serviceAccountName": "default",
+          "terminationGracePeriodSeconds": 30,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 300
+            }
+          ],
+          "volumes": [
+            {
+              "name": "kube-api-access-abcde",
+              "projected": {
+                "defaultMode": 420,
+                "sources": [
+                  {
+                    "serviceAccountToken": {
+                      "expirationSeconds": 3607,
+                      "path": "token"
+                    }
+                  },
+                  {
+                    "configMap": {
+                      "items": [
+                        {
+                          "key": "ca.crt",
+                          "path": "ca.crt"
+                        }
+                      ],
+                      "name": "kube-root-ca.crt"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastProbeTime": null,
+              "lastTransitionTime": "2024-01-15T10:00:05Z",
+              "status": "True",
+              "type": "Ready"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "containerID": "containerd://abc",
+              "image": "docker.io/library/nginx:1.27",
+              "imageID": "docker.io/library/nginx@sha256:0123456789abcdef",
+              "lastState": {},
+              "name": "nginx",
+              "ready": true,
+              "restartCount": 0,
+              "started": true,
+              "state": {
+                "running": {
+                  "startedAt": "2024-01-15T10:00:04Z"
+                }
+              }
+            }
+          ],
+          "hostIP": "10.0.0.1",
+          "phase": "Running",
+          "podIP": "10.244.0.12",
+          "podIPs": [
+            {
+              "ip": "10.244.0.12"
+            }
+          ],
+          "qosClass": "Burstable",
+          "startTime": "2024-01-15T10:00:00Z"
+        }
+      },
+      "yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  annotations:\n    description: A web pod that serves the main site and has a description long enough\n      to be folded by the yaml.v2 emitter at eighty columns\n    kubectl.kubernetes.io/restartedAt: \"2024-01-15T09:59:59Z\"\n    prometheus.io/port: \"8080\"\n    prometheus.io/scrape: \"true\"\n  creationTimestamp: \"2024-01-15T10:00:00Z\"\n  generateName: web-7d9c6b5f4-\n  labels:\n    app: web\n    app.kubernetes.io/name: web\n    enabled: \"true\"\n    pod-template-hash: 7d9c6b5f4\n    tier: \"yes\"\n    version: \"1.0\"\n  name: web-7d9c6b5f4-x2k8p\n  namespace: default\n  ownerReferences:\n  - apiVersion: apps/v1\n    blockOwnerDeletion: true\n    controller: true\n    kind: ReplicaSet\n    name: web-7d9c6b5f4\n    uid: 6c1f6f7e-1b1a-4c55-9a43-0d6a3e1d2b11\n  resourceVersion: \"123456\"\n  uid: 0b1c2d3e-aaaa-bbbb-cccc-1234567890ab\nspec:\n  containers:\n  - args:\n    - --port=8080\n    - -v\n    - \"2\"\n    - --flag\n    - --\n    - \"yes\"\n    command:\n    - /bin/sh\n    - -c\n    - echo start \u0026\u0026 exec nginx -g 'daemon off;'\n    env:\n    - name: DEBUG\n      value: \"false\"\n    - name: PORT\n      value: \"8080\"\n    - name: EMPTY\n      value: \"\"\n    - name: FROM_FIELD\n      valueFrom:\n        fieldRef:\n          apiVersion: v1\n          fieldPath: metadata.name\n    image: nginx:1.27\n    imagePullPolicy: IfNotPresent\n    name: nginx\n    ports:\n    - containerPort: 80\n      name: http\n      protocol: TCP\n    resources:\n      limits:\n        cpu: 500m\n        memory: 128Mi\n      requests:\n        cpu: 100m\n        memory: 64Mi\n    terminationMessagePath: /dev/termination-log\n    terminationMessagePolicy: File\n    volumeMounts:\n    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount\n      name: kube-api-access-abcde\n      readOnly: true\n  dnsPolicy: ClusterFirst\n  enableServiceLinks: true\n  nodeName: node-1\n  preemptionPolicy: PreemptLowerPriority\n  priority: 0\n  restartPolicy: Always\n  schedulerName: default-scheduler\n  securityContext: {}\n  serviceAccountName: default\n  terminationGracePeriodSeconds: 30\n  tolerations:\n  - effect: NoExecute\n    key: node.kubernetes.io/not-ready\n    operator: Exists\n    tolerationSeconds: 300\n  volumes:\n  - name: kube-api-access-abcde\n    projected:\n      defaultMode: 420\n      sources:\n      - serviceAccountToken:\n          expirationSeconds: 3607\n          path: token\n      - configMap:\n          items:\n          - key: ca.crt\n            path: ca.crt\n          name: kube-root-ca.crt\nstatus:\n  conditions:\n  - lastProbeTime: null\n    lastTransitionTime: \"2024-01-15T10:00:05Z\"\n    status: \"True\"\n    type: Ready\n  containerStatuses:\n  - containerID: containerd://abc\n    image: docker.io/library/nginx:1.27\n    imageID: docker.io/library/nginx@sha256:0123456789abcdef\n    lastState: {}\n    name: nginx\n    ready: true\n    restartCount: 0\n    started: true\n    state:\n      running:\n        startedAt: \"2024-01-15T10:00:04Z\"\n  hostIP: 10.0.0.1\n  phase: Running\n  podIP: 10.244.0.12\n  podIPs:\n  - ip: 10.244.0.12\n  qosClass: Burstable\n  startTime: \"2024-01-15T10:00:00Z\"\n",
+      "managed": "apiVersion: v1\nkind: Pod\nmetadata:\n  annotations:\n    description: A web pod that serves the main site and has a description long enough\n      to be folded by the yaml.v2 emitter at eighty columns\n    kubectl.kubernetes.io/restartedAt: \"2024-01-15T09:59:59Z\"\n    prometheus.io/port: \"8080\"\n    prometheus.io/scrape: \"true\"\n  creationTimestamp: \"2024-01-15T10:00:00Z\"\n  generateName: web-7d9c6b5f4-\n  labels:\n    app: web\n    app.kubernetes.io/name: web\n    enabled: \"true\"\n    pod-template-hash: 7d9c6b5f4\n    tier: \"yes\"\n    version: \"1.0\"\n  managedFields:\n  - apiVersion: v1\n    fieldsType: FieldsV1\n    fieldsV1:\n      f:metadata:\n        f:labels:\n          .: {}\n          f:app: {}\n          f:pod-template-hash: {}\n        f:ownerReferences:\n          .: {}\n          k:{\"uid\":\"6c1f6f7e-1b1a-4c55-9a43-0d6a3e1d2b11\"}: {}\n      f:spec:\n        f:containers:\n          k:{\"name\":\"nginx\"}:\n            .: {}\n            f:image: {}\n            f:imagePullPolicy: {}\n            f:name: {}\n            f:ports:\n              .: {}\n              k:{\"containerPort\":80,\"protocol\":\"TCP\"}:\n                .: {}\n                f:containerPort: {}\n                f:protocol: {}\n    manager: kube-controller-manager\n    operation: Update\n    time: \"2024-01-15T10:00:00Z\"\n  - apiVersion: v1\n    fieldsType: FieldsV1\n    fieldsV1:\n      f:status:\n        f:conditions:\n          k:{\"type\":\"ContainersReady\"}:\n            .: {}\n            f:lastProbeTime: {}\n            f:lastTransitionTime: {}\n            f:status: {}\n            f:type: {}\n        f:podIP: {}\n    manager: kubelet\n    operation: Update\n    subresource: status\n    time: \"2024-01-15T10:00:05Z\"\n  name: web-7d9c6b5f4-x2k8p\n  namespace: default\n  ownerReferences:\n  - apiVersion: apps/v1\n    blockOwnerDeletion: true\n    controller: true\n    kind: ReplicaSet\n    name: web-7d9c6b5f4\n    uid: 6c1f6f7e-1b1a-4c55-9a43-0d6a3e1d2b11\n  resourceVersion: \"123456\"\n  uid: 0b1c2d3e-aaaa-bbbb-cccc-1234567890ab\nspec:\n  containers:\n  - args:\n    - --port=8080\n    - -v\n    - \"2\"\n    - --flag\n    - --\n    - \"yes\"\n    command:\n    - /bin/sh\n    - -c\n    - echo start \u0026\u0026 exec nginx -g 'daemon off;'\n    env:\n    - name: DEBUG\n      value: \"false\"\n    - name: PORT\n      value: \"8080\"\n    - name: EMPTY\n      value: \"\"\n    - name: FROM_FIELD\n      valueFrom:\n        fieldRef:\n          apiVersion: v1\n          fieldPath: metadata.name\n    image: nginx:1.27\n    imagePullPolicy: IfNotPresent\n    name: nginx\n    ports:\n    - containerPort: 80\n      name: http\n      protocol: TCP\n    resources:\n      limits:\n        cpu: 500m\n        memory: 128Mi\n      requests:\n        cpu: 100m\n        memory: 64Mi\n    terminationMessagePath: /dev/termination-log\n    terminationMessagePolicy: File\n    volumeMounts:\n    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount\n      name: kube-api-access-abcde\n      readOnly: true\n  dnsPolicy: ClusterFirst\n  enableServiceLinks: true\n  nodeName: node-1\n  preemptionPolicy: PreemptLowerPriority\n  priority: 0\n  restartPolicy: Always\n  schedulerName: default-scheduler\n  securityContext: {}\n  serviceAccountName: default\n  terminationGracePeriodSeconds: 30\n  tolerations:\n  - effect: NoExecute\n    key: node.kubernetes.io/not-ready\n    operator: Exists\n    tolerationSeconds: 300\n  volumes:\n  - name: kube-api-access-abcde\n    projected:\n      defaultMode: 420\n      sources:\n      - serviceAccountToken:\n          expirationSeconds: 3607\n          path: token\n      - configMap:\n          items:\n          - key: ca.crt\n            path: ca.crt\n          name: kube-root-ca.crt\nstatus:\n  conditions:\n  - lastProbeTime: null\n    lastTransitionTime: \"2024-01-15T10:00:05Z\"\n    status: \"True\"\n    type: Ready\n  containerStatuses:\n  - containerID: containerd://abc\n    image: docker.io/library/nginx:1.27\n    imageID: docker.io/library/nginx@sha256:0123456789abcdef\n    lastState: {}\n    name: nginx\n    ready: true\n    restartCount: 0\n    started: true\n    state:\n      running:\n        startedAt: \"2024-01-15T10:00:04Z\"\n  hostIP: 10.0.0.1\n  phase: Running\n  podIP: 10.244.0.12\n  podIPs:\n  - ip: 10.244.0.12\n  qosClass: Burstable\n  startTime: \"2024-01-15T10:00:00Z\"\n"
+    },
+    {
+      "name": "deployment",
+      "object": {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "metadata": {
+          "name": "web",
+          "namespace": "default",
+          "generation": 3,
+          "creationTimestamp": "2024-01-15T09:00:00Z",
+          "annotations": {
+            "deployment.kubernetes.io/revision": "3",
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"web\"},\"name\":\"web\",\"namespace\":\"default\"},\"spec\":{\"replicas\":2,\"selector\":{\"matchLabels\":{\"app\":\"web\"}},\"template\":{\"metadata\":{\"labels\":{\"app\":\"web\"}},\"spec\":{\"containers\":[{\"image\":\"nginx:1.27\",\"name\":\"nginx\",\"ports\":[{\"containerPort\":80}]}]}}}}\n"
+          },
+          "labels": {
+            "app": "web"
+          },
+          "managedFields": [
+            {
+              "apiVersion": "apps/v1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:spec": {
+                  "f:template": {
+                    "f:spec": {
+                      "f:containers": {
+                        "k:{\"name\":\"nginx\"}": {
+                          "f:env": {
+                            "k:{\"name\":\"A_VERY_LONG_ENVIRONMENT_VARIABLE_NAME_A_VERY_LONG_ENVIRONMENT_VARIABLE_NAME_A_VERY_LONG_ENVIRONMENT_VARIABLE_NAME_A_VERY_LONG_ENVIRONMENT_VARIABLE_NAME_END\"}": {
+                              ".": {},
+                              "f:name": {},
+                              "f:value": {}
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "manager": "kubectl-client-side-apply",
+              "operation": "Update",
+              "time": "2024-01-15T09:00:00Z"
+            }
+          ]
+        },
+        "spec": {
+          "progressDeadlineSeconds": 600,
+          "replicas": 2,
+          "revisionHistoryLimit": 10,
+          "selector": {
+            "matchLabels": {
+              "app": "web"
+            }
+          },
+          "strategy": {
+            "rollingUpdate": {
+              "maxSurge": "25%",
+              "maxUnavailable": "25%"
+            },
+            "type": "RollingUpdate"
+          },
+          "template": {
+            "metadata": {
+              "creationTimestamp": null,
+              "labels": {
+                "app": "web"
+              }
+            },
+            "spec": {
+              "containers": [
+                {
+                  "image": "nginx:1.27",
+                  "name": "nginx",
+                  "ports": [
+                    {
+                      "containerPort": 80,
+                      "protocol": "TCP"
+                    }
+                  ],
+                  "resources": {}
+                }
+              ]
+            }
+          }
+        },
+        "status": {
+          "availableReplicas": 2,
+          "conditions": [
+            {
+              "lastTransitionTime": "2024-01-15T09:00:10Z",
+              "lastUpdateTime": "2024-01-15T09:00:10Z",
+              "message": "Deployment has minimum availability.",
+              "reason": "MinimumReplicasAvailable",
+              "status": "True",
+              "type": "Available"
+            },
+            {
+              "lastTransitionTime": "2024-01-15T09:00:00Z",
+              "lastUpdateTime": "2024-01-15T09:00:10Z",
+              "message": "ReplicaSet \"web-7d9c6b5f4\" has successfully progressed.",
+              "reason": "NewReplicaSetAvailable",
+              "status": "True",
+              "type": "Progressing"
+            }
+          ],
+          "observedGeneration": 3,
+          "readyReplicas": 2,
+          "replicas": 2,
+          "updatedReplicas": 2
+        }
+      },
+      "yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  annotations:\n    deployment.kubernetes.io/revision: \"3\"\n    kubectl.kubernetes.io/last-applied-configuration: |\n      {\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"web\"},\"name\":\"web\",\"namespace\":\"default\"},\"spec\":{\"replicas\":2,\"selector\":{\"matchLabels\":{\"app\":\"web\"}},\"template\":{\"metadata\":{\"labels\":{\"app\":\"web\"}},\"spec\":{\"containers\":[{\"image\":\"nginx:1.27\",\"name\":\"nginx\",\"ports\":[{\"containerPort\":80}]}]}}}}\n  creationTimestamp: \"2024-01-15T09:00:00Z\"\n  generation: 3\n  labels:\n    app: web\n  name: web\n  namespace: default\nspec:\n  progressDeadlineSeconds: 600\n  replicas: 2\n  revisionHistoryLimit: 10\n  selector:\n    matchLabels:\n      app: web\n  strategy:\n    rollingUpdate:\n      maxSurge: 25%\n      maxUnavailable: 25%\n    type: RollingUpdate\n  template:\n    metadata:\n      creationTimestamp: null\n      labels:\n        app: web\n    spec:\n      containers:\n      - image: nginx:1.27\n        name: nginx\n        ports:\n        - containerPort: 80\n          protocol: TCP\n        resources: {}\nstatus:\n  availableReplicas: 2\n  conditions:\n  - lastTransitionTime: \"2024-01-15T09:00:10Z\"\n    lastUpdateTime: \"2024-01-15T09:00:10Z\"\n    message: Deployment has minimum availability.\n    reason: MinimumReplicasAvailable\n    status: \"True\"\n    type: Available\n  - lastTransitionTime: \"2024-01-15T09:00:00Z\"\n    lastUpdateTime: \"2024-01-15T09:00:10Z\"\n    message: ReplicaSet \"web-7d9c6b5f4\" has successfully progressed.\n    reason: NewReplicaSetAvailable\n    status: \"True\"\n    type: Progressing\n  observedGeneration: 3\n  readyReplicas: 2\n  replicas: 2\n  updatedReplicas: 2\n",
+      "managed": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  annotations:\n    deployment.kubernetes.io/revision: \"3\"\n    kubectl.kubernetes.io/last-applied-configuration: |\n      {\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"web\"},\"name\":\"web\",\"namespace\":\"default\"},\"spec\":{\"replicas\":2,\"selector\":{\"matchLabels\":{\"app\":\"web\"}},\"template\":{\"metadata\":{\"labels\":{\"app\":\"web\"}},\"spec\":{\"containers\":[{\"image\":\"nginx:1.27\",\"name\":\"nginx\",\"ports\":[{\"containerPort\":80}]}]}}}}\n  creationTimestamp: \"2024-01-15T09:00:00Z\"\n  generation: 3\n  labels:\n    app: web\n  managedFields:\n  - apiVersion: apps/v1\n    fieldsType: FieldsV1\n    fieldsV1:\n      f:spec:\n        f:template:\n          f:spec:\n            f:containers:\n              k:{\"name\":\"nginx\"}:\n                f:env:\n                  ? k:{\"name\":\"A_VERY_LONG_ENVIRONMENT_VARIABLE_NAME_A_VERY_LONG_ENVIRONMENT_VARIABLE_NAME_A_VERY_LONG_ENVIRONMENT_VARIABLE_NAME_A_VERY_LONG_ENVIRONMENT_VARIABLE_NAME_END\"}\n                  : .: {}\n                    f:name: {}\n                    f:value: {}\n    manager: kubectl-client-side-apply\n    operation: Update\n    time: \"2024-01-15T09:00:00Z\"\n  name: web\n  namespace: default\nspec:\n  progressDeadlineSeconds: 600\n  replicas: 2\n  revisionHistoryLimit: 10\n  selector:\n    matchLabels:\n      app: web\n  strategy:\n    rollingUpdate:\n      maxSurge: 25%\n      maxUnavailable: 25%\n    type: RollingUpdate\n  template:\n    metadata:\n      creationTimestamp: null\n      labels:\n        app: web\n    spec:\n      containers:\n      - image: nginx:1.27\n        name: nginx\n        ports:\n        - containerPort: 80\n          protocol: TCP\n        resources: {}\nstatus:\n  availableReplicas: 2\n  conditions:\n  - lastTransitionTime: \"2024-01-15T09:00:10Z\"\n    lastUpdateTime: \"2024-01-15T09:00:10Z\"\n    message: Deployment has minimum availability.\n    reason: MinimumReplicasAvailable\n    status: \"True\"\n    type: Available\n  - lastTransitionTime: \"2024-01-15T09:00:00Z\"\n    lastUpdateTime: \"2024-01-15T09:00:10Z\"\n    message: ReplicaSet \"web-7d9c6b5f4\" has successfully progressed.\n    reason: NewReplicaSetAvailable\n    status: \"True\"\n    type: Progressing\n  observedGeneration: 3\n  readyReplicas: 2\n  replicas: 2\n  updatedReplicas: 2\n"
+    },
+    {
+      "name": "crd-widget",
+      "object": {
+        "apiVersion": "acme.io/v1",
+        "kind": "Widget",
+        "metadata": {
+          "name": "w1",
+          "namespace": "team",
+          "creationTimestamp": "2024-01-15T09:00:00Z"
+        },
+        "spec": {
+          "matrix": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              [
+                4,
+                5
+              ]
+            ],
+            [],
+            [
+              {}
+            ]
+          ],
+          "ratio": 0.75,
+          "weights": [
+            1.5,
+            -2.25,
+            3.0,
+            0.0001,
+            1e-07,
+            123456789.123,
+            1e+21,
+            1e+20,
+            2.5e-05
+          ],
+          "ints": [
+            0,
+            -5,
+            9223372036854775807,
+            -9223372036854775808,
+            9223372036854775808,
+            18446744073709551615
+          ],
+          "flags": [
+            true,
+            false,
+            null
+          ],
+          "empty": {},
+          "none": [],
+          "nested": {
+            "a": {
+              "b": {
+                "c": {
+                  "d": "deep"
+                }
+              }
+            }
+          },
+          "rules": [
+            {
+              "host": "example.com",
+              "paths": [
+                {
+                  "path": "/",
+                  "port": 8080
+                }
+              ]
+            },
+            {
+              "host": null
+            }
+          ],
+          "items2": [
+            {
+              "k": "v"
+            },
+            {
+              "k": null,
+              "z": []
+            }
+          ]
+        }
+      },
+      "yaml": "apiVersion: acme.io/v1\nkind: Widget\nmetadata:\n  creationTimestamp: \"2024-01-15T09:00:00Z\"\n  name: w1\n  namespace: team\nspec:\n  empty: {}\n  flags:\n  - true\n  - false\n  - null\n  ints:\n  - 0\n  - -5\n  - 9223372036854775807\n  - -9223372036854775808\n  - 9223372036854776000\n  - 1.8446744073709552e+19\n  items2:\n  - k: v\n  - k: null\n    z: []\n  matrix:\n  - - 1\n    - 2\n  - - 3\n    - - 4\n      - 5\n  - []\n  - - {}\n  nested:\n    a:\n      b:\n        c:\n          d: deep\n  none: []\n  ratio: 0.75\n  rules:\n  - host: example.com\n    paths:\n    - path: /\n      port: 8080\n  - host: null\n  weights:\n  - 1.5\n  - -2.25\n  - 3\n  - 0.0001\n  - 1e-07\n  - 1.23456789123e+08\n  - 1e+21\n  - 1e+20\n  - 2.5e-05\n",
+      "managed": "apiVersion: acme.io/v1\nkind: Widget\nmetadata:\n  creationTimestamp: \"2024-01-15T09:00:00Z\"\n  name: w1\n  namespace: team\nspec:\n  empty: {}\n  flags:\n  - true\n  - false\n  - null\n  ints:\n  - 0\n  - -5\n  - 9223372036854775807\n  - -9223372036854775808\n  - 9223372036854776000\n  - 1.8446744073709552e+19\n  items2:\n  - k: v\n  - k: null\n    z: []\n  matrix:\n  - - 1\n    - 2\n  - - 3\n    - - 4\n      - 5\n  - []\n  - - {}\n  nested:\n    a:\n      b:\n        c:\n          d: deep\n  none: []\n  ratio: 0.75\n  rules:\n  - host: example.com\n    paths:\n    - path: /\n      port: 8080\n  - host: null\n  weights:\n  - 1.5\n  - -2.25\n  - 3\n  - 0.0001\n  - 1e-07\n  - 1.23456789123e+08\n  - 1e+21\n  - 1e+20\n  - 2.5e-05\n"
+    },
+    {
+      "name": "configmap-specials",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "ConfigMap",
+        "metadata": {
+          "name": "specials",
+          "namespace": "default"
+        },
+        "data": {
+          "v000": "",
+          "v001": " ",
+          "v002": "  two",
+          "v003": "trailing ",
+          "v004": "a  b",
+          "v005": "- item",
+          "v006": "-dash",
+          "v007": "--flag",
+          "v008": ": colon",
+          "v009": "a:b",
+          "v010": "a: b",
+          "v011": "?q",
+          "v012": "? q",
+          "v013": "#hash",
+          "v014": "a #b",
+          "v015": "a#b",
+          "v016": "@at",
+          "v017": "`tick",
+          "v018": "*star",
+          "v019": "\u0026amp",
+          "v020": "!bang",
+          "v021": "%pct",
+          "v022": "|pipe",
+          "v023": "\u003egt",
+          "v024": "{x}",
+          "v025": "[y]",
+          "v026": "a, b",
+          "v027": "a,b",
+          "v028": "x]",
+          "v029": "url http://x:8080/y",
+          "v030": "---",
+          "v031": "--- doc",
+          "v032": "...x",
+          "v033": "...",
+          "v034": "'quoted'",
+          "v035": "\"dq\"",
+          "v036": "it's",
+          "v037": "say \"hi\"",
+          "v038": "C:\\path\\file",
+          "v039": "tab\there",
+          "v040": "\ttab",
+          "v041": "nbsp x",
+          "v042": " lead",
+          "v043": "ctrl\u0001x",
+          "v044": "nel",
+          "v045": "ls\u2028ps\u2029",
+          "v046": "﻿bom",
+          "v047": "héllo wörld",
+          "v048": "漢字",
+          "v049": "🚀 launch",
+          "v050": "emoji 😀 mid",
+          "v051": "1",
+          "v052": "-1",
+          "v053": "+1",
+          "v054": "1.5",
+          "v055": "-1.5",
+          "v056": "1e3",
+          "v057": "1E3",
+          "v058": "1e+03",
+          "v059": "0x1F",
+          "v060": "0X1f",
+          "v061": "0o17",
+          "v062": "017",
+          "v063": "089",
+          "v064": "08",
+          "v065": "0",
+          "v066": "-0",
+          "v067": "1_000",
+          "v068": "1__0",
+          "v069": "_1",
+          "v070": "0b101",
+          "v071": "-0b101",
+          "v072": "0b",
+          "v073": "0x",
+          "v074": ".5",
+          "v075": ".",
+          "v076": "..",
+          "v077": "1.2.3",
+          "v078": "1.",
+          "v079": "+.5",
+          "v080": "-.5e3",
+          "v081": "1e400",
+          "v082": "99999999999999999999",
+          "v083": "0xFFFFFFFFFFFFFFFFFFFF",
+          "v084": "12:30",
+          "v085": "190:20:30",
+          "v086": "1:2:3.5",
+          "v087": "1:60",
+          "v088": "-1:30",
+          "v089": "1:2:",
+          "v090": "2024-01-15",
+          "v091": "2024-1-5",
+          "v092": "2024-01-15T10:00:00Z",
+          "v093": "2024-01-15 10:00:00",
+          "v094": "2024-01-15t10:00:00.123456789+02:00",
+          "v095": "2024-01-15T10:00:00",
+          "v096": "2024-01-15T10:00:00+0200",
+          "v097": "2024-02-30",
+          "v098": "2023-02-29",
+          "v099": "2024-02-29",
+          "v100": "2024-01-15T25:00:00Z",
+          "v101": "20240-01-15",
+          "v102": "2024-01-15 ",
+          "v103": "2024-01-15T1:2:3Z",
+          "v104": "true",
+          "v105": "True",
+          "v106": "TRUE",
+          "v107": "tRUE",
+          "v108": "yes",
+          "v109": "Yes",
+          "v110": "Y",
+          "v111": "y",
+          "v112": "n",
+          "v113": "N",
+          "v114": "no",
+          "v115": "on",
+          "v116": "On",
+          "v117": "OFF",
+          "v118": "off",
+          "v119": "false",
+          "v120": "null",
+          "v121": "Null",
+          "v122": "NULL",
+          "v123": "~",
+          "v124": ".inf",
+          "v125": ".Inf",
+          "v126": "-.Inf",
+          "v127": "+.inf",
+          "v128": ".nan",
+          "v129": ".NaN",
+          "v130": "NaN",
+          "v131": "nan",
+          "v132": "inf",
+          "v133": "Infinity",
+          "v134": "\u003c\u003c",
+          "v135": "=",
+          "v136": "y.",
+          "v137": "o",
+          "v138": "t",
+          "v139": "f",
+          "v140": "F",
+          "v141": "a\nb",
+          "v142": "a\n",
+          "v143": "a\n\n",
+          "v144": "\n",
+          "v145": "\n\n",
+          "v146": "\nlead",
+          "v147": "  indented\nx",
+          "v148": "a \nb",
+          "v149": "a\n b",
+          "v150": "line1\r\nline2",
+          "v151": "a\tb\nc",
+          "v152": "x\n\ny\n",
+          "v153": "trail \n",
+          "v154": "a\u2028b",
+          "long-plain": "This is a long plain value with many words that should be folded by yaml v2 when it passes the eighty column limit of the emitter.",
+          "long-single": "key: this value has a colon-space so it is single quoted and it is long enough to be folded somewhere past eighty",
+          "long-double": "tab\tthis value has a tab so it must be double quoted and it is long enough to be folded somewhere past eighty columns  with double  spaces",
+          "long-nospace": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "a.very.long.annotation.key.example.com/segment-segment-segment-segment-segment-segment-segment-segment-segment-segment-segment-segment-": "short",
+          "deep-literal": "line one\n  indented line\n\nafter blank\n"
+        },
+        "binaryData": {
+          "bin": "AAEC"
+        }
+      },
+      "yaml": "apiVersion: v1\nbinaryData:\n  bin: AAEC\ndata:\n  ? a.very.long.annotation.key.example.com/segment-segment-segment-segment-segment-segment-segment-segment-segment-segment-segment-segment-\n  : short\n  deep-literal: |\n    line one\n      indented line\n\n    after blank\n  long-double: \"tab\\tthis value has a tab so it must be double quoted and it is long\n    enough to be folded somewhere past eighty columns  with double  spaces\"\n  long-nospace: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n  long-plain: This is a long plain value with many words that should be folded by\n    yaml v2 when it passes the eighty column limit of the emitter.\n  long-single: 'key: this value has a colon-space so it is single quoted and it is\n    long enough to be folded somewhere past eighty'\n  v000: \"\"\n  v001: ' '\n  v002: '  two'\n  v003: 'trailing '\n  v004: a  b\n  v005: '- item'\n  v006: -dash\n  v007: --flag\n  v008: ': colon'\n  v009: a:b\n  v010: 'a: b'\n  v011: ?q\n  v012: '? q'\n  v013: '#hash'\n  v014: 'a #b'\n  v015: a#b\n  v016: '@at'\n  v017: '`tick'\n  v018: '*star'\n  v019: '\u0026amp'\n  v020: '!bang'\n  v021: '%pct'\n  v022: '|pipe'\n  v023: '\u003egt'\n  v024: '{x}'\n  v025: '[y]'\n  v026: a, b\n  v027: a,b\n  v028: x]\n  v029: url http://x:8080/y\n  v030: '---'\n  v031: '--- doc'\n  v032: '...x'\n  v033: '...'\n  v034: '''quoted'''\n  v035: '\"dq\"'\n  v036: it's\n  v037: say \"hi\"\n  v038: C:\\path\\file\n  v039: \"tab\\there\"\n  v040: \"\\ttab\"\n  v041: nbsp x\n  v042:  lead\n  v043: \"ctrl\\x01x\"\n  v044: ' nel'\n  v045: 'ls\u2028    ps\u2029'\n  v046: \"\\uFEFF\\x62\\x6F\\x6D\"\n  v047: héllo wörld\n  v048: 漢字\n  v049: \"\\U0001F680 launch\"\n  v050: \"emoji \\U0001F600 mid\"\n  v051: \"1\"\n  v052: \"-1\"\n  v053: \"+1\"\n  v054: \"1.5\"\n  v055: \"-1.5\"\n  v056: \"1e3\"\n  v057: \"1E3\"\n  v058: \"1e+03\"\n  v059: \"0x1F\"\n  v060: \"0X1f\"\n  v061: \"0o17\"\n  v062: \"017\"\n  v063: \"089\"\n  v064: \"08\"\n  v065: \"0\"\n  v066: \"-0\"\n  v067: \"1_000\"\n  v068: \"1__0\"\n  v069: _1\n  v070: \"0b101\"\n  v071: \"-0b101\"\n  v072: 0b\n  v073: 0x\n  v074: \".5\"\n  v075: .\n  v076: ..\n  v077: 1.2.3\n  v078: \"1.\"\n  v079: \"+.5\"\n  v080: \"-.5e3\"\n  v081: 1e400\n  v082: \"99999999999999999999\"\n  v083: 0xFFFFFFFFFFFFFFFFFFFF\n  v084: \"12:30\"\n  v085: \"190:20:30\"\n  v086: \"1:2:3.5\"\n  v087: 1:60\n  v088: \"-1:30\"\n  v089: '1:2:'\n  v090: \"2024-01-15\"\n  v091: \"2024-1-5\"\n  v092: \"2024-01-15T10:00:00Z\"\n  v093: \"2024-01-15 10:00:00\"\n  v094: \"2024-01-15t10:00:00.123456789+02:00\"\n  v095: 2024-01-15T10:00:00\n  v096: 2024-01-15T10:00:00+0200\n  v097: 2024-02-30\n  v098: 2023-02-29\n  v099: \"2024-02-29\"\n  v100: 2024-01-15T25:00:00Z\n  v101: 20240-01-15\n  v102: '2024-01-15 '\n  v103: \"2024-01-15T1:2:3Z\"\n  v104: \"true\"\n  v105: \"True\"\n  v106: \"TRUE\"\n  v107: tRUE\n  v108: \"yes\"\n  v109: \"Yes\"\n  v110: \"Y\"\n  v111: \"y\"\n  v112: \"n\"\n  v113: \"N\"\n  v114: \"no\"\n  v115: \"on\"\n  v116: \"On\"\n  v117: \"OFF\"\n  v118: \"off\"\n  v119: \"false\"\n  v120: \"null\"\n  v121: \"Null\"\n  v122: \"NULL\"\n  v123: \"~\"\n  v124: \".inf\"\n  v125: \".Inf\"\n  v126: \"-.Inf\"\n  v127: \"+.inf\"\n  v128: \".nan\"\n  v129: \".NaN\"\n  v130: NaN\n  v131: nan\n  v132: inf\n  v133: Infinity\n  v134: \u003c\u003c\n  v135: =\n  v136: y.\n  v137: o\n  v138: t\n  v139: f\n  v140: F\n  v141: |-\n    a\n    b\n  v142: |\n    a\n  v143: |+\n    a\n\n  v144: |2+\n\n  v145: |2+\n\n\n  v146: |2-\n\n    lead\n  v147: |2-\n      indented\n    x\n  v148: \"a \\nb\"\n  v149: |-\n    a\n     b\n  v150: \"line1\\r\\nline2\"\n  v151: \"a\\tb\\nc\"\n  v152: |\n    x\n\n    y\n  v153: \"trail \\n\"\n  v154: 'a\u2028    b'\nkind: ConfigMap\nmetadata:\n  name: specials\n  namespace: default\n",
+      "managed": "apiVersion: v1\nbinaryData:\n  bin: AAEC\ndata:\n  ? a.very.long.annotation.key.example.com/segment-segment-segment-segment-segment-segment-segment-segment-segment-segment-segment-segment-\n  : short\n  deep-literal: |\n    line one\n      indented line\n\n    after blank\n  long-double: \"tab\\tthis value has a tab so it must be double quoted and it is long\n    enough to be folded somewhere past eighty columns  with double  spaces\"\n  long-nospace: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n  long-plain: This is a long plain value with many words that should be folded by\n    yaml v2 when it passes the eighty column limit of the emitter.\n  long-single: 'key: this value has a colon-space so it is single quoted and it is\n    long enough to be folded somewhere past eighty'\n  v000: \"\"\n  v001: ' '\n  v002: '  two'\n  v003: 'trailing '\n  v004: a  b\n  v005: '- item'\n  v006: -dash\n  v007: --flag\n  v008: ': colon'\n  v009: a:b\n  v010: 'a: b'\n  v011: ?q\n  v012: '? q'\n  v013: '#hash'\n  v014: 'a #b'\n  v015: a#b\n  v016: '@at'\n  v017: '`tick'\n  v018: '*star'\n  v019: '\u0026amp'\n  v020: '!bang'\n  v021: '%pct'\n  v022: '|pipe'\n  v023: '\u003egt'\n  v024: '{x}'\n  v025: '[y]'\n  v026: a, b\n  v027: a,b\n  v028: x]\n  v029: url http://x:8080/y\n  v030: '---'\n  v031: '--- doc'\n  v032: '...x'\n  v033: '...'\n  v034: '''quoted'''\n  v035: '\"dq\"'\n  v036: it's\n  v037: say \"hi\"\n  v038: C:\\path\\file\n  v039: \"tab\\there\"\n  v040: \"\\ttab\"\n  v041: nbsp x\n  v042:  lead\n  v043: \"ctrl\\x01x\"\n  v044: ' nel'\n  v045: 'ls\u2028    ps\u2029'\n  v046: \"\\uFEFF\\x62\\x6F\\x6D\"\n  v047: héllo wörld\n  v048: 漢字\n  v049: \"\\U0001F680 launch\"\n  v050: \"emoji \\U0001F600 mid\"\n  v051: \"1\"\n  v052: \"-1\"\n  v053: \"+1\"\n  v054: \"1.5\"\n  v055: \"-1.5\"\n  v056: \"1e3\"\n  v057: \"1E3\"\n  v058: \"1e+03\"\n  v059: \"0x1F\"\n  v060: \"0X1f\"\n  v061: \"0o17\"\n  v062: \"017\"\n  v063: \"089\"\n  v064: \"08\"\n  v065: \"0\"\n  v066: \"-0\"\n  v067: \"1_000\"\n  v068: \"1__0\"\n  v069: _1\n  v070: \"0b101\"\n  v071: \"-0b101\"\n  v072: 0b\n  v073: 0x\n  v074: \".5\"\n  v075: .\n  v076: ..\n  v077: 1.2.3\n  v078: \"1.\"\n  v079: \"+.5\"\n  v080: \"-.5e3\"\n  v081: 1e400\n  v082: \"99999999999999999999\"\n  v083: 0xFFFFFFFFFFFFFFFFFFFF\n  v084: \"12:30\"\n  v085: \"190:20:30\"\n  v086: \"1:2:3.5\"\n  v087: 1:60\n  v088: \"-1:30\"\n  v089: '1:2:'\n  v090: \"2024-01-15\"\n  v091: \"2024-1-5\"\n  v092: \"2024-01-15T10:00:00Z\"\n  v093: \"2024-01-15 10:00:00\"\n  v094: \"2024-01-15t10:00:00.123456789+02:00\"\n  v095: 2024-01-15T10:00:00\n  v096: 2024-01-15T10:00:00+0200\n  v097: 2024-02-30\n  v098: 2023-02-29\n  v099: \"2024-02-29\"\n  v100: 2024-01-15T25:00:00Z\n  v101: 20240-01-15\n  v102: '2024-01-15 '\n  v103: \"2024-01-15T1:2:3Z\"\n  v104: \"true\"\n  v105: \"True\"\n  v106: \"TRUE\"\n  v107: tRUE\n  v108: \"yes\"\n  v109: \"Yes\"\n  v110: \"Y\"\n  v111: \"y\"\n  v112: \"n\"\n  v113: \"N\"\n  v114: \"no\"\n  v115: \"on\"\n  v116: \"On\"\n  v117: \"OFF\"\n  v118: \"off\"\n  v119: \"false\"\n  v120: \"null\"\n  v121: \"Null\"\n  v122: \"NULL\"\n  v123: \"~\"\n  v124: \".inf\"\n  v125: \".Inf\"\n  v126: \"-.Inf\"\n  v127: \"+.inf\"\n  v128: \".nan\"\n  v129: \".NaN\"\n  v130: NaN\n  v131: nan\n  v132: inf\n  v133: Infinity\n  v134: \u003c\u003c\n  v135: =\n  v136: y.\n  v137: o\n  v138: t\n  v139: f\n  v140: F\n  v141: |-\n    a\n    b\n  v142: |\n    a\n  v143: |+\n    a\n\n  v144: |2+\n\n  v145: |2+\n\n\n  v146: |2-\n\n    lead\n  v147: |2-\n      indented\n    x\n  v148: \"a \\nb\"\n  v149: |-\n    a\n     b\n  v150: \"line1\\r\\nline2\"\n  v151: \"a\\tb\\nc\"\n  v152: |\n    x\n\n    y\n  v153: \"trail \\n\"\n  v154: 'a\u2028    b'\nkind: ConfigMap\nmetadata:\n  name: specials\n  namespace: default\n"
+    },
+    {
+      "name": "configmap-keys",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "ConfigMap",
+        "metadata": {
+          "name": "keys",
+          "namespace": "default"
+        },
+        "data": {
+          "a10": "x",
+          "a9": "x",
+          "a1": "x",
+          "B": "x",
+          "b": "x",
+          "_x": "x",
+          "10": "x",
+          "9": "x",
+          "a09": "x",
+          "a010": "x",
+          "": "x",
+          "yes": "x",
+          "app.kubernetes.io/name": "x",
+          "with space": "x",
+          "x:y": "x",
+          "k: v": "x",
+          "#k": "x",
+          "Ä": "x",
+          "é": "x",
+          "z": "x",
+          "Z": "x",
+          "a-b": "x",
+          "a.b": "x",
+          "a_b": "x",
+          "a/b": "x",
+          "v1": "x",
+          "v10": "x",
+          "v2beta1": "x",
+          "00": "x",
+          "0": "x",
+          "007": "x",
+          "7": "x"
+        }
+      },
+      "yaml": "apiVersion: v1\ndata:\n  \"\": x\n  '#k': x\n  _x: x\n  \"0\": x\n  \"00\": x\n  \"7\": x\n  \"007\": x\n  \"9\": x\n  \"10\": x\n  B: x\n  Z: x\n  a-b: x\n  a.b: x\n  a/b: x\n  a_b: x\n  a1: x\n  a9: x\n  a09: x\n  a10: x\n  a010: x\n  app.kubernetes.io/name: x\n  b: x\n  'k: v': x\n  v1: x\n  v2beta1: x\n  v10: x\n  with space: x\n  x:y: x\n  \"yes\": x\n  z: x\n  Ä: x\n  é: x\nkind: ConfigMap\nmetadata:\n  name: keys\n  namespace: default\n",
+      "managed": "apiVersion: v1\ndata:\n  \"\": x\n  '#k': x\n  _x: x\n  \"0\": x\n  \"00\": x\n  \"7\": x\n  \"007\": x\n  \"9\": x\n  \"10\": x\n  B: x\n  Z: x\n  a-b: x\n  a.b: x\n  a/b: x\n  a_b: x\n  a1: x\n  a9: x\n  a09: x\n  a10: x\n  a010: x\n  app.kubernetes.io/name: x\n  b: x\n  'k: v': x\n  v1: x\n  v2beta1: x\n  v10: x\n  with space: x\n  x:y: x\n  \"yes\": x\n  z: x\n  Ä: x\n  é: x\nkind: ConfigMap\nmetadata:\n  name: keys\n  namespace: default\n"
+    },
+    {
+      "name": "list",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "List",
+        "metadata": {
+          "resourceVersion": "",
+          "managedFields": [
+            {
+              "manager": "top"
+            }
+          ]
+        },
+        "items": [
+          {
+            "apiVersion": "v1",
+            "kind": "ConfigMap",
+            "metadata": {
+              "name": "a",
+              "managedFields": [
+                {
+                  "manager": "m",
+                  "operation": "Update"
+                }
+              ]
+            }
+          },
+          {
+            "apiVersion": "v1",
+            "kind": "ConfigMap",
+            "metadata": {
+              "name": "b"
+            }
+          }
+        ]
+      },
+      "yaml": "apiVersion: v1\nitems:\n- apiVersion: v1\n  kind: ConfigMap\n  metadata:\n    name: a\n- apiVersion: v1\n  kind: ConfigMap\n  metadata:\n    name: b\nkind: List\nmetadata:\n  managedFields:\n  - manager: top\n  resourceVersion: \"\"\n",
+      "managed": "apiVersion: v1\nitems:\n- apiVersion: v1\n  kind: ConfigMap\n  metadata:\n    managedFields:\n    - manager: m\n      operation: Update\n    name: a\n- apiVersion: v1\n  kind: ConfigMap\n  metadata:\n    name: b\nkind: List\nmetadata:\n  managedFields:\n  - manager: top\n  resourceVersion: \"\"\n"
+    },
+    {
+      "name": "control-del",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "ConfigMap",
+        "metadata": {
+          "name": "c"
+        },
+        "data": {
+          "a": "delx"
+        }
+      },
+      "yaml": "",
+      "managed": "",
+      "error": "yaml: control characters are not allowed"
+    },
+    {
+      "name": "control-c1-key",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "ConfigMap",
+        "metadata": {
+          "name": "c"
+        },
+        "data": {
+          "": "x"
+        }
+      },
+      "yaml": "",
+      "managed": "",
+      "error": "yaml: control characters are not allowed"
+    },
+    {
+      "name": "control-fffe",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "ConfigMap",
+        "metadata": {
+          "name": "c"
+        },
+        "data": {
+          "a": "￾"
+        }
+      },
+      "yaml": "",
+      "managed": "",
+      "error": "yaml: control characters are not allowed"
+    },
+    {
+      "name": "no-kind-no-version",
+      "object": {
+        "metadata": {
+          "name": "x",
+          "managedFields": [
+            {
+              "manager": "m"
+            }
+          ]
+        },
+        "data": {
+          "a": "b"
+        }
+      },
+      "yaml": "",
+      "managed": "",
+      "error": "missing apiVersion or kind; try GetObjectKind().SetGroupVersionKind() if you know the type"
+    },
+    {
+      "name": "version-only",
+      "object": {
+        "apiVersion": "v1",
+        "metadata": {
+          "name": "x"
+        }
+      },
+      "yaml": "apiVersion: v1\nmetadata:\n  name: x\n",
+      "managed": "apiVersion: v1\nmetadata:\n  name: x\n"
+    },
+    {
+      "name": "kind-only",
+      "object": {
+        "kind": "Thing",
+        "metadata": {
+          "name": "x"
+        }
+      },
+      "yaml": "kind: Thing\nmetadata:\n  name: x\n",
+      "managed": "kind: Thing\nmetadata:\n  name: x\n"
+    },
+    {
+      "name": "empty-metadata",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Namespace",
+        "metadata": {},
+        "spec": {
+          "finalizers": [
+            "kubernetes"
+          ]
+        },
+        "status": {
+          "phase": "Active"
+        }
+      },
+      "yaml": "apiVersion: v1\nkind: Namespace\nmetadata: {}\nspec:\n  finalizers:\n  - kubernetes\nstatus:\n  phase: Active\n",
+      "managed": "apiVersion: v1\nkind: Namespace\nmetadata: {}\nspec:\n  finalizers:\n  - kubernetes\nstatus:\n  phase: Active\n"
+    }
+  ]
+}

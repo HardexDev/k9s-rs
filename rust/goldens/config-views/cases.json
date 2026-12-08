@@ -1,0 +1,687 @@
+[
+  {
+    "error": false,
+    "info": {
+      "bozo": {
+        "hasCols": true,
+        "isBlank": false,
+        "sortAsc": false,
+        "sortError": "no sort column specified",
+        "sortName": ""
+      },
+      "v1/pods": {
+        "hasCols": true,
+        "isBlank": false,
+        "sortAsc": false,
+        "sortError": "no sort column specified",
+        "sortName": ""
+      },
+      "v1/pods@default": {
+        "hasCols": true,
+        "isBlank": false,
+        "sortAsc": false,
+        "sortError": "no sort column specified",
+        "sortName": ""
+      },
+      "v1/pods@ns*": {
+        "hasCols": true,
+        "isBlank": false,
+        "sortAsc": false,
+        "sortError": "no sort column specified",
+        "sortName": ""
+      }
+    },
+    "listenerCalls": [],
+    "name": "testdata",
+    "queries": [
+      {
+        "calls": [
+          {
+            "listener": "v1/pods",
+            "settings": {
+              "columns": [
+                "NAMESPACE",
+                "NAME",
+                "AGE",
+                "IP"
+              ],
+              "sortColumn": ""
+            }
+          }
+        ],
+        "gvr": "v1/pods",
+        "ns": ""
+      },
+      {
+        "calls": [
+          {
+            "listener": "v1/pods",
+            "settings": {
+              "columns": [
+                "NAME",
+                "IP",
+                "AGE"
+              ],
+              "sortColumn": ""
+            }
+          }
+        ],
+        "gvr": "v1/pods",
+        "ns": "default"
+      },
+      {
+        "calls": [
+          {
+            "listener": "v1/pods",
+            "settings": {
+              "columns": [
+                "NAMESPACE",
+                "NAME",
+                "AGE",
+                "IP"
+              ],
+              "sortColumn": ""
+            }
+          }
+        ],
+        "gvr": "v1/pods",
+        "ns": "kube-system"
+      },
+      {
+        "calls": [
+          {
+            "listener": "v1/services",
+            "settings": null
+          }
+        ],
+        "gvr": "v1/services",
+        "ns": "all"
+      },
+      {
+        "calls": [
+          {
+            "listener": "v1/pods default",
+            "settings": {
+              "columns": [
+                "NAME",
+                "IP",
+                "AGE"
+              ],
+              "sortColumn": ""
+            }
+          }
+        ],
+        "gvr": "v1/pods default",
+        "ns": ""
+      },
+      {
+        "calls": [
+          {
+            "listener": "apps/v1/deployments",
+            "settings": null
+          }
+        ],
+        "gvr": "apps/v1/deployments",
+        "ns": "fred"
+      },
+      {
+        "calls": [
+          {
+            "listener": "v1/nodes",
+            "settings": null
+          }
+        ],
+        "gvr": "v1/nodes",
+        "ns": ""
+      },
+      {
+        "calls": [],
+        "gvr": "",
+        "ns": ""
+      }
+    ],
+    "views": {
+      "views": {
+        "bozo": {
+          "columns": [
+            "DUH",
+            "BLAH",
+            "BLEE"
+          ],
+          "sortColumn": ""
+        },
+        "v1/pods": {
+          "columns": [
+            "NAMESPACE",
+            "NAME",
+            "AGE",
+            "IP"
+          ],
+          "sortColumn": ""
+        },
+        "v1/pods@default": {
+          "columns": [
+            "NAME",
+            "IP",
+            "AGE"
+          ],
+          "sortColumn": ""
+        },
+        "v1/pods@ns*": {
+          "columns": [
+            "AGE",
+            "NAME",
+            "IP"
+          ],
+          "sortColumn": ""
+        }
+      }
+    }
+  },
+  {
+    "error": false,
+    "info": {
+      "dp": {
+        "hasCols": true,
+        "isBlank": false,
+        "sortAsc": false,
+        "sortError": "no sort column specified",
+        "sortName": ""
+      },
+      "v1/pods": {
+        "hasCols": true,
+        "isBlank": false,
+        "sortAsc": false,
+        "sortError": "invalid sort column spec: \"AGE\". must be col-name:asc|desc",
+        "sortName": ""
+      },
+      "v1/pods@(bad": {
+        "hasCols": true,
+        "isBlank": false,
+        "sortAsc": false,
+        "sortError": "no sort column specified",
+        "sortName": ""
+      },
+      "v1/pods@a@b": {
+        "hasCols": true,
+        "isBlank": false,
+        "sortAsc": false,
+        "sortError": "no sort column specified",
+        "sortName": ""
+      },
+      "v1/pods@default": {
+        "hasCols": true,
+        "isBlank": false,
+        "sortAsc": true,
+        "sortError": "",
+        "sortName": "NAME"
+      },
+      "v1/pods@kube-.*": {
+        "hasCols": true,
+        "isBlank": false,
+        "sortAsc": false,
+        "sortError": "no sort column specified",
+        "sortName": ""
+      }
+    },
+    "listenerCalls": [
+      {
+        "listener": "v1/pods",
+        "settings": {
+          "columns": [
+            "NAME",
+            "NODE"
+          ],
+          "sortColumn": ""
+        }
+      },
+      {
+        "listener": "dp",
+        "settings": {
+          "columns": [
+            "READY"
+          ],
+          "sortColumn": ""
+        }
+      },
+      {
+        "listener": "dp",
+        "settings": {
+          "columns": [
+            "READY"
+          ],
+          "sortColumn": ""
+        }
+      }
+    ],
+    "name": "ns-regex",
+    "queries": [
+      {
+        "calls": [
+          {
+            "listener": "v1/pods",
+            "settings": {
+              "columns": [
+                "NAME",
+                "NODE"
+              ],
+              "sortColumn": ""
+            }
+          }
+        ],
+        "gvr": "v1/pods",
+        "ns": "kube-system"
+      },
+      {
+        "calls": [
+          {
+            "listener": "v1/pods",
+            "settings": {
+              "columns": [
+                "NAME"
+              ],
+              "sortColumn": "NAME:asc"
+            }
+          }
+        ],
+        "gvr": "v1/pods",
+        "ns": "default"
+      },
+      {
+        "calls": [
+          {
+            "listener": "v1/pods",
+            "settings": {
+              "columns": [
+                "AGE"
+              ],
+              "sortColumn": "AGE"
+            }
+          }
+        ],
+        "gvr": "v1/pods",
+        "ns": "other"
+      },
+      {
+        "calls": [
+          {
+            "listener": "v1/pods",
+            "settings": {
+              "columns": [
+                "AGE"
+              ],
+              "sortColumn": "AGE"
+            }
+          }
+        ],
+        "gvr": "v1/pods",
+        "ns": ""
+      },
+      {
+        "calls": [
+          {
+            "listener": "v1/pods",
+            "settings": {
+              "columns": [
+                "AGE"
+              ],
+              "sortColumn": "AGE"
+            }
+          }
+        ],
+        "gvr": "v1/pods",
+        "ns": "all"
+      },
+      {
+        "calls": [
+          {
+            "listener": "v1/pods kube-public",
+            "settings": {
+              "columns": [
+                "AGE"
+              ],
+              "sortColumn": "AGE"
+            }
+          }
+        ],
+        "gvr": "v1/pods kube-public",
+        "ns": ""
+      },
+      {
+        "calls": [
+          {
+            "listener": "v1/pods default",
+            "settings": {
+              "columns": [
+                "NAME"
+              ],
+              "sortColumn": "NAME:asc"
+            }
+          }
+        ],
+        "gvr": "v1/pods default",
+        "ns": "x"
+      },
+      {
+        "calls": [
+          {
+            "listener": "v1",
+            "settings": null
+          }
+        ],
+        "gvr": "v1",
+        "ns": ""
+      },
+      {
+        "calls": [
+          {
+            "listener": "dp",
+            "settings": {
+              "columns": [
+                "READY"
+              ],
+              "sortColumn": ""
+            }
+          }
+        ],
+        "gvr": "dp",
+        "ns": ""
+      },
+      {
+        "calls": [
+          {
+            "listener": "dpx",
+            "settings": {
+              "columns": [
+                "READY"
+              ],
+              "sortColumn": ""
+            }
+          }
+        ],
+        "gvr": "dpx",
+        "ns": ""
+      },
+      {
+        "calls": [
+          {
+            "listener": "d",
+            "settings": null
+          }
+        ],
+        "gvr": "d",
+        "ns": ""
+      }
+    ],
+    "views": {
+      "views": {
+        "dp": {
+          "columns": [
+            "READY"
+          ],
+          "sortColumn": ""
+        },
+        "v1/pods": {
+          "columns": [
+            "AGE"
+          ],
+          "sortColumn": "AGE"
+        },
+        "v1/pods@(bad": {
+          "columns": [
+            "X"
+          ],
+          "sortColumn": ""
+        },
+        "v1/pods@a@b": {
+          "columns": [
+            "Y"
+          ],
+          "sortColumn": ""
+        },
+        "v1/pods@default": {
+          "columns": [
+            "NAME"
+          ],
+          "sortColumn": "NAME:asc"
+        },
+        "v1/pods@kube-.*": {
+          "columns": [
+            "NAME",
+            "NODE"
+          ],
+          "sortColumn": ""
+        }
+      }
+    }
+  },
+  {
+    "error": false,
+    "info": {
+      "v1/po": {
+        "hasCols": true,
+        "isBlank": false,
+        "sortAsc": false,
+        "sortError": "no sort column specified",
+        "sortName": ""
+      },
+      "v1/pods": {
+        "hasCols": true,
+        "isBlank": false,
+        "sortAsc": false,
+        "sortError": "no sort column specified",
+        "sortName": ""
+      },
+      "v1/pods-extra": {
+        "hasCols": true,
+        "isBlank": false,
+        "sortAsc": false,
+        "sortError": "no sort column specified",
+        "sortName": ""
+      }
+    },
+    "listenerCalls": [
+      {
+        "listener": "v1/p",
+        "settings": null
+      },
+      {
+        "listener": "v1/p",
+        "settings": null
+      },
+      {
+        "listener": "v1/pods",
+        "settings": {
+          "columns": [
+            "B"
+          ],
+          "sortColumn": ""
+        }
+      }
+    ],
+    "name": "prefixes",
+    "queries": [
+      {
+        "calls": [
+          {
+            "listener": "v1/pods",
+            "settings": {
+              "columns": [
+                "B"
+              ],
+              "sortColumn": ""
+            }
+          }
+        ],
+        "gvr": "v1/pods",
+        "ns": ""
+      },
+      {
+        "calls": [
+          {
+            "listener": "v1/po",
+            "settings": {
+              "columns": [
+                "A"
+              ],
+              "sortColumn": ""
+            }
+          }
+        ],
+        "gvr": "v1/po",
+        "ns": ""
+      },
+      {
+        "calls": [
+          {
+            "listener": "v1/pods-extra",
+            "settings": {
+              "columns": [
+                "C"
+              ],
+              "sortColumn": ""
+            }
+          }
+        ],
+        "gvr": "v1/pods-extra",
+        "ns": ""
+      },
+      {
+        "calls": [
+          {
+            "listener": "v1/p",
+            "settings": null
+          }
+        ],
+        "gvr": "v1/p",
+        "ns": ""
+      },
+      {
+        "calls": [
+          {
+            "listener": "v1/pods x",
+            "settings": {
+              "columns": [
+                "B"
+              ],
+              "sortColumn": ""
+            }
+          }
+        ],
+        "gvr": "v1/pods x",
+        "ns": ""
+      }
+    ],
+    "views": {
+      "views": {
+        "v1/po": {
+          "columns": [
+            "A"
+          ],
+          "sortColumn": ""
+        },
+        "v1/pods": {
+          "columns": [
+            "B"
+          ],
+          "sortColumn": ""
+        },
+        "v1/pods-extra": {
+          "columns": [
+            "C"
+          ],
+          "sortColumn": ""
+        }
+      }
+    }
+  },
+  {
+    "error": true,
+    "info": {},
+    "listenerCalls": [],
+    "name": "schema-and-type-errors",
+    "queries": [
+      {
+        "calls": [
+          {
+            "listener": "v1/pods",
+            "settings": null
+          }
+        ],
+        "gvr": "v1/pods",
+        "ns": ""
+      }
+    ],
+    "views": {
+      "views": {}
+    }
+  },
+  {
+    "error": true,
+    "info": {},
+    "listenerCalls": [],
+    "name": "syntax-error",
+    "queries": [
+      {
+        "calls": [
+          {
+            "listener": "v1/pods",
+            "settings": null
+          }
+        ],
+        "gvr": "v1/pods",
+        "ns": ""
+      }
+    ],
+    "views": {
+      "views": {}
+    }
+  },
+  {
+    "error": false,
+    "info": {},
+    "listenerCalls": [],
+    "name": "no-views-key",
+    "queries": [
+      {
+        "calls": [
+          {
+            "listener": "v1/pods",
+            "settings": null
+          }
+        ],
+        "gvr": "v1/pods",
+        "ns": ""
+      }
+    ],
+    "views": {
+      "views": {}
+    }
+  },
+  {
+    "error": false,
+    "info": {},
+    "listenerCalls": [
+      {
+        "listener": "v1/pods",
+        "settings": null
+      }
+    ],
+    "name": "missing-file",
+    "queries": [
+      {
+        "calls": [
+          {
+            "listener": "v1/pods",
+            "settings": null
+          }
+        ],
+        "gvr": "v1/pods",
+        "ns": ""
+      }
+    ],
+    "views": {
+      "views": {}
+    }
+  }
+]

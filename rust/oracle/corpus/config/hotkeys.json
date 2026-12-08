@@ -1,0 +1,17 @@
+[
+  {"name": "none"},
+  {"name": "global-only", "files": {"cfg/hotkeys.yaml": "hotKeys:\n  shift-0:\n    shortCut: Shift-0\n    description: pods\n    command: pods\n  shift-1:\n    shortCut: Shift-1\n    override: true\n    description: dp\n    command: dp\n    keepHistory: yes\n"}},
+  {"name": "global-and-context", "files": {
+    "cfg/hotkeys.yaml": "hotKeys:\n  shift-0:\n    shortCut: Shift-0\n    description: pods\n    command: pods\n",
+    "ctx/hotkeys.yaml": "hotKeys:\n  shift-0:\n    shortCut: Shift-9\n    description: svc\n    command: svc\n  ctrl-x:\n    shortCut: Ctrl-X\n    command: xray po\n"}},
+  {"name": "testdata", "files": {"ctx/hotkeys.yaml": "@repo:internal/config/testdata/hotkeys/hotkeys.yaml"}},
+  {"name": "template", "files": {"cfg/hotkeys.yaml": "@repo:internal/config/templates/hotkeys.yaml"}},
+  {"name": "context-type-error", "files": {
+    "cfg/hotkeys.yaml": "hotKeys:\n  shift-0:\n    shortCut: Shift-0\n    command: pods\n",
+    "ctx/hotkeys.yaml": "hotKeys:\n  bad:\n    shortCut: [x]\n    command: svc\n"}},
+  {"name": "global-syntax-error", "files": {
+    "cfg/hotkeys.yaml": "hotKeys: [\n",
+    "ctx/hotkeys.yaml": "hotKeys:\n  ok:\n    command: svc\n"}},
+  {"name": "schema-warning-only", "files": {"ctx/hotkeys.yaml": "hotKeys:\n  a:\n    command: svc\n    bogus: 1\nother: 2\n"}},
+  {"name": "null-hotkeys", "files": {"cfg/hotkeys.yaml": "hotKeys:\n  a:\n    command: svc\n", "ctx/hotkeys.yaml": "hotKeys: ~\n"}}
+]

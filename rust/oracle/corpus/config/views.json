@@ -1,0 +1,15 @@
+[
+  {"name": "testdata", "file": "@repo:internal/config/testdata/views/views.yaml",
+   "queries": [["v1/pods", ""], ["v1/pods", "default"], ["v1/pods", "kube-system"], ["v1/services", "all"], ["v1/pods default", ""], ["apps/v1/deployments", "fred"], ["v1/nodes", ""], ["", ""]]},
+  {"name": "ns-regex", "file": "views:\n  v1/pods@kube-.*:\n    columns: [NAME, NODE]\n  v1/pods@default:\n    columns: [NAME]\n    sortColumn: NAME:asc\n  v1/pods:\n    columns: [AGE]\n    sortColumn: AGE\n  v1/pods@(bad:\n    columns: [X]\n  dp:\n    columns: [READY]\n  v1/pods@a@b:\n    columns: [Y]\n",
+   "queries": [["v1/pods", "kube-system"], ["v1/pods", "default"], ["v1/pods", "other"], ["v1/pods", ""], ["v1/pods", "all"], ["v1/pods kube-public", ""], ["v1/pods default", "x"], ["v1", ""], ["dp", ""], ["dpx", ""], ["d", ""]],
+   "listeners": [["v1/pods", "kube-system"], ["dp", ""], ["svc", ""]]},
+  {"name": "prefixes", "file": "views:\n  v1/po:\n    columns: [A]\n  v1/pods:\n    columns: [B]\n  v1/pods-extra:\n    columns: [C]\n",
+   "queries": [["v1/pods", ""], ["v1/po", ""], ["v1/pods-extra", ""], ["v1/p", ""], ["v1/pods x", ""]],
+   "listeners": [["v1/p", ""], ["a", ""], ["v1/pods", ""]]},
+  {"name": "schema-and-type-errors", "file": "views:\n  v1/pods:\n    columns: [A, [B]]\n    sortColumn: 1\n",
+   "queries": [["v1/pods", ""]]},
+  {"name": "syntax-error", "file": "views: [\n", "queries": [["v1/pods", ""]]},
+  {"name": "no-views-key", "file": "other: 1\n", "queries": [["v1/pods", ""]]},
+  {"name": "missing-file", "queries": [["v1/pods", ""]], "listeners": [["v1/pods", ""]]}
+]

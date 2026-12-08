@@ -1,0 +1,10 @@
+[
+  {"name": "ok", "file": "jumps:\n  v1/pods:\n    targetGVR: v1/nodes\n    fieldSelector: metadata.name={{.spec.nodeName}}\n  apps/v1/deployments:\n    targetGVR: v1/pods\n    labelSelector: app={{.metadata.name}}\n    targetNamespace: all\n  bad/v1/x:\n    targetGVR: ''\n  noselector/v1/x:\n    targetGVR: v1/pods\n",
+   "rules": ["v1/pods", "apps/v1/deployments", "v1/services", "bad/v1/x", "noselector/v1/x"]},
+  {"name": "schema-error", "file": "jumps:\n  v1/pods:\n    labelSelector: 1\n    extra: true\n", "rules": ["v1/pods"]},
+  {"name": "type-error", "file": "jumps:\n  v1/pods:\n    targetGVR: [a]\n    labelSelector: x\n", "rules": ["v1/pods"]},
+  {"name": "syntax-error", "file": "jumps: [\n", "rules": ["v1/pods"]},
+  {"name": "null-jumps", "file": "jumps: ~\n", "rules": ["v1/pods"]},
+  {"name": "no-jumps-key", "file": "other: 1\n", "rules": ["v1/pods"]},
+  {"name": "missing-file", "rules": ["v1/pods"]}
+]

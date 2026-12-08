@@ -1,0 +1,14 @@
+[
+  {"name": "xdg-defaults", "env": {}},
+  {"name": "config-dir", "env": {"K9S_CONFIG_DIR": "$ROOT/cfg"}},
+  {"name": "config-dir-nested", "env": {"K9S_CONFIG_DIR": "$ROOT/a/b/c"}},
+  {"name": "config-and-logs-dir", "env": {"K9S_CONFIG_DIR": "$ROOT/cfg", "K9S_LOGS_DIR": "$ROOT/logs"}},
+  {"name": "logs-dir-only", "env": {"K9S_LOGS_DIR": "$ROOT/logs/k9s"}},
+  {"name": "xdg-homes", "env": {"XDG_CONFIG_HOME": "$ROOT/xc", "XDG_DATA_HOME": "$ROOT/xd", "XDG_STATE_HOME": "$ROOT/xs"}},
+  {"name": "xdg-relative-ignored", "env": {"XDG_CONFIG_HOME": "rel/conf", "XDG_DATA_HOME": "./data", "XDG_STATE_HOME": "state"}},
+  {"name": "xdg-home-expansion", "env": {"XDG_CONFIG_HOME": "~/my-conf", "XDG_DATA_HOME": "$HOME/my-data", "XDG_STATE_HOME": "~"}},
+  {"name": "xdg-data-dirs", "env": {"XDG_DATA_DIRS": "$ROOT/a:rel:$ROOT/a::$ROOT/b:~/c", "XDG_CONFIG_DIRS": "$ROOT/e"}},
+  {"name": "xdg-data-dirs-all-relative", "env": {"XDG_DATA_DIRS": "a:b"}},
+  {"name": "config-dir-trailing-slash", "env": {"K9S_CONFIG_DIR": "$ROOT/cfg/"}},
+  {"name": "tmpdir-custom", "env": {"K9S_CONFIG_DIR": "$ROOT/cfg", "TMPDIR": "$ROOT/my-tmp"}}
+]

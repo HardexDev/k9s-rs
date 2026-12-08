@@ -1,0 +1,622 @@
+[
+  {
+    "errors": [],
+    "info": {},
+    "name": "none",
+    "plugins": {
+      "plugins": {}
+    }
+  },
+  {
+    "errors": [],
+    "info": {
+      "blee": {
+        "shouldConfirm": false,
+        "string": "[Ctrl-B] echo(a 1 2.5)"
+      },
+      "fred": {
+        "shouldConfirm": false,
+        "string": "[Shift-F] other()"
+      }
+    },
+    "name": "global-and-context",
+    "plugins": {
+      "plugins": {
+        "blee": {
+          "args": [
+            "a",
+            "1",
+            "2.5"
+          ],
+          "background": false,
+          "command": "echo",
+          "confirm": null,
+          "dangerous": false,
+          "description": "blee",
+          "inputs": [],
+          "override": false,
+          "overwriteOutput": false,
+          "pipes": [],
+          "scopes": [
+            "po"
+          ],
+          "shortCut": "Ctrl-B"
+        },
+        "fred": {
+          "args": [],
+          "background": true,
+          "command": "other",
+          "confirm": null,
+          "dangerous": false,
+          "description": "ctx fred",
+          "inputs": [],
+          "override": false,
+          "overwriteOutput": false,
+          "pipes": [
+            "grep x"
+          ],
+          "scopes": [
+            "svc"
+          ],
+          "shortCut": "Shift-F"
+        }
+      }
+    }
+  },
+  {
+    "errors": [],
+    "info": {
+      "my-plugin": {
+        "shouldConfirm": false,
+        "string": "[Ctrl-L] kubectl()"
+      }
+    },
+    "name": "single-plugin-file",
+    "plugins": {
+      "plugins": {
+        "my-plugin": {
+          "args": [],
+          "background": false,
+          "command": "kubectl",
+          "confirm": null,
+          "dangerous": true,
+          "description": "logs",
+          "inputs": [],
+          "override": false,
+          "overwriteOutput": true,
+          "pipes": [],
+          "scopes": [
+            "po",
+            "deploy"
+          ],
+          "shortCut": "Ctrl-L"
+        }
+      }
+    }
+  },
+  {
+    "errors": [],
+    "info": {
+      "blah": {
+        "shouldConfirm": true,
+        "string": "[shift-s] duh(-n $NAMESPACE -boolean)"
+      }
+    },
+    "name": "testdata-plugins",
+    "plugins": {
+      "plugins": {
+        "blah": {
+          "args": [
+            "-n",
+            "$NAMESPACE",
+            "-boolean"
+          ],
+          "background": false,
+          "command": "duh",
+          "confirm": true,
+          "dangerous": false,
+          "description": "blee",
+          "inputs": [],
+          "override": false,
+          "overwriteOutput": false,
+          "pipes": [],
+          "scopes": [
+            "po",
+            "dp"
+          ],
+          "shortCut": "shift-s"
+        }
+      }
+    }
+  },
+  {
+    "errors": [
+      {
+        "head": "plugin validation failed for $ROOT/ctx/plugins.yaml",
+        "kind": "schema",
+        "message": "plugin validation failed for $ROOT/ctx/plugins.yaml: scopes is required\nAdditional property plugins is not allowed\ncommand is required\ndescription is required\nscopes is required\nshortCut is required\ncommand is required\ndescription is required\nscopes is required\nshortCut is required"
+      }
+    ],
+    "info": {},
+    "name": "testdata-toast",
+    "plugins": {
+      "plugins": {}
+    }
+  },
+  {
+    "errors": [
+      {
+        "head": "plugin validation failed for $ROOT/ctx/plugins.yaml",
+        "kind": "schema",
+        "message": "plugin validation failed for $ROOT/ctx/plugins.yaml: Invalid type. Expected: string, given: integer\ncommand is required\ndescription is required\nscopes is required\nAdditional property plugins is not allowed\ncommand is required\ndescription is required\nscopes is required\nshortCut is required\ncommand is required\ndescription is required\nscopes is required\nshortCut is required"
+      }
+    ],
+    "info": {},
+    "name": "schema-error",
+    "plugins": {
+      "plugins": {}
+    }
+  },
+  {
+    "errors": [
+      {
+        "head": "plugin validation failed for $ROOT/ctx/plugins.yaml",
+        "kind": "schema",
+        "message": "plugin validation failed for $ROOT/ctx/plugins.yaml: yaml: line 1: did not find expected node content\nyaml: line 1: did not find expected node content\nyaml: line 1: did not find expected node content"
+      }
+    ],
+    "info": {},
+    "name": "syntax-error",
+    "plugins": {
+      "plugins": {}
+    }
+  },
+  {
+    "errors": [
+      {
+        "head": "plugin validation failed for $ROOT/ctx/one.yaml",
+        "kind": "invalid",
+        "message": "plugin validation failed for $ROOT/ctx/one.yaml: duplicate input name \"x\"",
+        "reason": "duplicate input name \"x\""
+      }
+    ],
+    "info": {},
+    "name": "duplicate-inputs",
+    "plugins": {
+      "plugins": {}
+    }
+  },
+  {
+    "errors": [],
+    "info": {
+      "ok": {
+        "shouldConfirm": true,
+        "string": "[a] d()"
+      }
+    },
+    "name": "input-defaults",
+    "plugins": {
+      "plugins": {
+        "ok": {
+          "args": [],
+          "background": false,
+          "command": "d",
+          "confirm": null,
+          "dangerous": false,
+          "description": "b",
+          "inputs": [
+            {
+              "default": "1e3",
+              "label": "",
+              "name": "n1",
+              "options": [],
+              "required": true,
+              "type": "number"
+            },
+            {
+              "default": "0x1p-2",
+              "label": "",
+              "name": "n2",
+              "options": [],
+              "required": true,
+              "type": "number"
+            },
+            {
+              "default": "true",
+              "label": "",
+              "name": "b1",
+              "options": [],
+              "required": false,
+              "type": "bool"
+            },
+            {
+              "default": "x",
+              "label": "",
+              "name": "d1",
+              "options": [
+                "x",
+                "y"
+              ],
+              "required": true,
+              "type": "dropdown"
+            },
+            {
+              "default": "free",
+              "label": "",
+              "name": "s1",
+              "options": [],
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "override": false,
+          "overwriteOutput": false,
+          "pipes": [],
+          "scopes": [
+            "c"
+          ],
+          "shortCut": "a"
+        }
+      }
+    }
+  },
+  {
+    "errors": [
+      {
+        "head": "plugin \"bad\" validation failed for $ROOT/ctx/plugins.yaml",
+        "kind": "invalid",
+        "message": "plugin \"bad\" validation failed for $ROOT/ctx/plugins.yaml: default value \"z\" for input \"d1\" is not a valid option",
+        "reason": "default value \"z\" for input \"d1\" is not a valid option"
+      }
+    ],
+    "info": {},
+    "name": "bad-dropdown",
+    "plugins": {
+      "plugins": {}
+    }
+  },
+  {
+    "errors": [
+      {
+        "head": "plugin \"bad\" validation failed for $ROOT/ctx/plugins.yaml",
+        "kind": "invalid",
+        "message": "plugin \"bad\" validation failed for $ROOT/ctx/plugins.yaml: default value \"yes\" for bool input \"b1\" must be \"true\" or \"false\"",
+        "reason": "default value \"yes\" for bool input \"b1\" must be \"true\" or \"false\""
+      }
+    ],
+    "info": {},
+    "name": "bad-bool",
+    "plugins": {
+      "plugins": {}
+    }
+  },
+  {
+    "errors": [],
+    "info": {
+      "bad": {
+        "shouldConfirm": true,
+        "string": "[a] d()"
+      }
+    },
+    "name": "bad-number",
+    "plugins": {
+      "plugins": {
+        "bad": {
+          "args": [],
+          "background": false,
+          "command": "d",
+          "confirm": null,
+          "dangerous": false,
+          "description": "b",
+          "inputs": [
+            {
+              "default": "1_000",
+              "label": "",
+              "name": "n1",
+              "options": [],
+              "required": true,
+              "type": "number"
+            }
+          ],
+          "override": false,
+          "overwriteOutput": false,
+          "pipes": [],
+          "scopes": [
+            "c"
+          ],
+          "shortCut": "a"
+        }
+      }
+    }
+  },
+  {
+    "errors": [
+      {
+        "head": "plugin unmarshal failed for $ROOT/home/.config/k9s/plugins/broken.yaml",
+        "kind": "yaml",
+        "message": "plugin unmarshal failed for $ROOT/home/.config/k9s/plugins/broken.yaml: yaml: unmarshal errors:\n  line 1: cannot unmarshal !!int `1` into config.Plugin"
+      }
+    ],
+    "info": {
+      "a": {
+        "shouldConfirm": false,
+        "string": "[a] cfg()"
+      },
+      "b": {
+        "shouldConfirm": false,
+        "string": "[b] b()"
+      },
+      "m1": {
+        "shouldConfirm": false,
+        "string": "[m] m()"
+      },
+      "m2": {
+        "shouldConfirm": false,
+        "string": "[n] n()"
+      }
+    },
+    "name": "xdg-dirs",
+    "plugins": {
+      "plugins": {
+        "a": {
+          "args": [],
+          "background": false,
+          "command": "cfg",
+          "confirm": null,
+          "dangerous": false,
+          "description": "from config home",
+          "inputs": [],
+          "override": false,
+          "overwriteOutput": false,
+          "pipes": [],
+          "scopes": [
+            "c"
+          ],
+          "shortCut": "a"
+        },
+        "b": {
+          "args": [],
+          "background": false,
+          "command": "b",
+          "confirm": null,
+          "dangerous": false,
+          "description": "data home",
+          "inputs": [],
+          "override": false,
+          "overwriteOutput": false,
+          "pipes": [],
+          "scopes": [
+            "c"
+          ],
+          "shortCut": "b"
+        },
+        "m1": {
+          "args": [],
+          "background": false,
+          "command": "m",
+          "confirm": null,
+          "dangerous": false,
+          "description": "m1",
+          "inputs": [],
+          "override": false,
+          "overwriteOutput": false,
+          "pipes": [],
+          "scopes": [
+            "c"
+          ],
+          "shortCut": "m"
+        },
+        "m2": {
+          "args": [],
+          "background": false,
+          "command": "n",
+          "confirm": null,
+          "dangerous": false,
+          "description": "m2",
+          "inputs": [],
+          "override": false,
+          "overwriteOutput": false,
+          "pipes": [],
+          "scopes": [
+            "c"
+          ],
+          "shortCut": "n"
+        }
+      }
+    }
+  },
+  {
+    "errors": [],
+    "info": {},
+    "name": "xdg-dirs-not-loaded",
+    "plugins": {
+      "plugins": {}
+    }
+  },
+  {
+    "errors": [],
+    "info": {
+      "inner": {
+        "shouldConfirm": false,
+        "string": "[i] i()"
+      },
+      "link": {
+        "shouldConfirm": false,
+        "string": "[l] l()"
+      }
+    },
+    "name": "xdg-symlinks",
+    "plugins": {
+      "plugins": {
+        "inner": {
+          "args": [],
+          "background": false,
+          "command": "i",
+          "confirm": null,
+          "dangerous": false,
+          "description": "linked dir",
+          "inputs": [],
+          "override": false,
+          "overwriteOutput": false,
+          "pipes": [],
+          "scopes": [
+            "c"
+          ],
+          "shortCut": "i"
+        },
+        "link": {
+          "args": [],
+          "background": false,
+          "command": "l",
+          "confirm": null,
+          "dangerous": false,
+          "description": "linked file",
+          "inputs": [],
+          "override": false,
+          "overwriteOutput": false,
+          "pipes": [],
+          "scopes": [
+            "c"
+          ],
+          "shortCut": "l"
+        }
+      }
+    }
+  },
+  {
+    "errors": [],
+    "info": {
+      "bozo": {
+        "shouldConfirm": false,
+        "string": "[Shift-2] bozo()"
+      },
+      "crapola": {
+        "shouldConfirm": false,
+        "string": "[Shift-1] crapola()"
+      },
+      "snippet.1": {
+        "shouldConfirm": true,
+        "string": "[shift-s] duh(-n $NAMESPACE -boolean)"
+      },
+      "snippet.2": {
+        "shouldConfirm": false,
+        "string": "[shift-r] duha(-n $NAMESPACE -oyaml)"
+      }
+    },
+    "name": "testdata-dir",
+    "plugins": {
+      "plugins": {
+        "bozo": {
+          "args": [],
+          "background": false,
+          "command": "bozo",
+          "confirm": null,
+          "dangerous": false,
+          "description": "bozo",
+          "inputs": [],
+          "override": false,
+          "overwriteOutput": false,
+          "pipes": [],
+          "scopes": [
+            "pods",
+            "svc"
+          ],
+          "shortCut": "Shift-2"
+        },
+        "crapola": {
+          "args": [],
+          "background": false,
+          "command": "crapola",
+          "confirm": null,
+          "dangerous": false,
+          "description": "crapola",
+          "inputs": [],
+          "override": false,
+          "overwriteOutput": false,
+          "pipes": [],
+          "scopes": [
+            "pods"
+          ],
+          "shortCut": "Shift-1"
+        },
+        "snippet.1": {
+          "args": [
+            "-n",
+            "$NAMESPACE",
+            "-boolean"
+          ],
+          "background": false,
+          "command": "duh",
+          "confirm": true,
+          "dangerous": false,
+          "description": "blee",
+          "inputs": [],
+          "override": false,
+          "overwriteOutput": true,
+          "pipes": [],
+          "scopes": [
+            "po",
+            "dp"
+          ],
+          "shortCut": "shift-s"
+        },
+        "snippet.2": {
+          "args": [
+            "-n",
+            "$NAMESPACE",
+            "-oyaml"
+          ],
+          "background": true,
+          "command": "duha",
+          "confirm": false,
+          "dangerous": false,
+          "description": "bla",
+          "inputs": [],
+          "override": false,
+          "overwriteOutput": false,
+          "pipes": [],
+          "scopes": [
+            "svc",
+            "ing"
+          ],
+          "shortCut": "shift-r"
+        }
+      }
+    }
+  },
+  {
+    "errors": [],
+    "info": {
+      "n": {
+        "shouldConfirm": false,
+        "string": "[a] d(1 0x1F 1.50 -0)"
+      }
+    },
+    "name": "numbers-into-strings",
+    "plugins": {
+      "plugins": {
+        "n": {
+          "args": [
+            "1",
+            "0x1F",
+            "1.50",
+            "-0"
+          ],
+          "background": false,
+          "command": "d",
+          "confirm": null,
+          "dangerous": false,
+          "description": "b",
+          "inputs": [],
+          "override": false,
+          "overwriteOutput": false,
+          "pipes": [],
+          "scopes": [
+            "c"
+          ],
+          "shortCut": "a"
+        }
+      }
+    }
+  }
+]

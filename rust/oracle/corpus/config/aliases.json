@@ -1,0 +1,20 @@
+[
+  {"name": "defaults-only", "resolve": ["q", "ctx", "pf", "x", "pods", "h"]},
+  {"name": "global-template", "files": {}, "resolve": ["dp", "sec", "jo", "crb", "cr", "rb", "np", "ro", "fred"]},
+  {"name": "global-and-context", "files": {
+    "cfg/aliases.yaml": "aliases:\n  pp: v1/pods\n  dp: apps/v1/deployments\n  fred: pp\n",
+    "ctx/aliases.yaml": "aliases:\n  pp: v1/services\n  ns-pods: pp -n kube-system\n  chain: ns-pods app=fred\n"},
+   "resolve": ["pp", "dp", "fred", "ns-pods", "ns-pods -n default", "chain", "chain /foo", "pp /blee", "pp app=x @ctx1", "nope", "ctx", "dp kube-system"],
+   "aliasesFor": ["v1/pods", "v1/services", "apps/v1/deployments", "contexts"]},
+  {"name": "testdata-aliases", "files": {"ctx/aliases.yaml": "@repo:internal/config/testdata/aliases/aliases.yaml"},
+   "resolve": ["pod", "pu", "dir"]},
+  {"name": "testdata-plain", "files": {"ctx/aliases.yaml": "@repo:internal/config/testdata/aliases/plain.yaml"}},
+  {"name": "odd-values", "files": {"ctx/aliases.yaml": "aliases:\n  num: 1\n  map: {a: b}\n  seq: [v1/pods]\n  quoted: 'v1/pods'\n  bool: true\n"},
+   "resolve": ["num", "map", "seq", "quoted", "bool"]},
+  {"name": "null-aliases", "files": {"ctx/aliases.yaml": "aliases: ~\n"}, "resolve": ["q", "dp"]},
+  {"name": "syntax-error", "files": {"ctx/aliases.yaml": "aliases: [\n"}},
+  {"name": "type-error", "files": {"ctx/aliases.yaml": "aliases: [a, b]\n"}},
+  {"name": "dup-keys", "files": {"ctx/aliases.yaml": "aliases:\n  a: v1/pods\n  a: v1/svc\n"}},
+  {"name": "reserved-targets", "files": {"ctx/aliases.yaml": "aliases:\n  w: workloads\n  hh: helm-history\n  pol: policy\n  sp: 'v1/pods spaced'\n"},
+   "resolve": ["w", "hh", "pol", "sp"]}
+]

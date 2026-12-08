@@ -1,0 +1,165 @@
+[
+  {
+    "error": false,
+    "jumps": {
+      "apps/v1/deployments": {
+        "labelSelector": "app={{.metadata.name}}",
+        "targetGVR": "v1/pods",
+        "targetNamespace": "all"
+      },
+      "bad/v1/x": {
+        "targetGVR": ""
+      },
+      "noselector/v1/x": {
+        "targetGVR": "v1/pods"
+      },
+      "v1/pods": {
+        "fieldSelector": "metadata.name={{.spec.nodeName}}",
+        "targetGVR": "v1/nodes"
+      }
+    },
+    "name": "ok",
+    "rules": [
+      {
+        "found": true,
+        "gvr": "v1/pods",
+        "rule": {
+          "fieldSelector": "metadata.name={{.spec.nodeName}}",
+          "targetGVR": "v1/nodes"
+        },
+        "validate": ""
+      },
+      {
+        "found": true,
+        "gvr": "apps/v1/deployments",
+        "rule": {
+          "labelSelector": "app={{.metadata.name}}",
+          "targetGVR": "v1/pods",
+          "targetNamespace": "all"
+        },
+        "validate": ""
+      },
+      {
+        "found": false,
+        "gvr": "v1/services"
+      },
+      {
+        "found": true,
+        "gvr": "bad/v1/x",
+        "rule": {
+          "targetGVR": ""
+        },
+        "validate": "targetGVR is required"
+      },
+      {
+        "found": true,
+        "gvr": "noselector/v1/x",
+        "rule": {
+          "targetGVR": "v1/pods"
+        },
+        "validate": "at least one of labelSelector or fieldSelector must be specified"
+      }
+    ]
+  },
+  {
+    "error": false,
+    "jumps": {
+      "v1/pods": {
+        "labelSelector": "1",
+        "targetGVR": ""
+      }
+    },
+    "name": "schema-error",
+    "rules": [
+      {
+        "found": true,
+        "gvr": "v1/pods",
+        "rule": {
+          "labelSelector": "1",
+          "targetGVR": ""
+        },
+        "validate": "targetGVR is required"
+      }
+    ]
+  },
+  {
+    "error": true,
+    "jumps": {
+      "pre/v1/existing": {
+        "labelSelector": "a=b",
+        "targetGVR": "v1/pods"
+      }
+    },
+    "name": "type-error",
+    "rules": [
+      {
+        "found": false,
+        "gvr": "v1/pods"
+      }
+    ]
+  },
+  {
+    "error": true,
+    "jumps": {
+      "pre/v1/existing": {
+        "labelSelector": "a=b",
+        "targetGVR": "v1/pods"
+      }
+    },
+    "name": "syntax-error",
+    "rules": [
+      {
+        "found": false,
+        "gvr": "v1/pods"
+      }
+    ]
+  },
+  {
+    "error": false,
+    "jumps": {
+      "pre/v1/existing": {
+        "labelSelector": "a=b",
+        "targetGVR": "v1/pods"
+      }
+    },
+    "name": "null-jumps",
+    "rules": [
+      {
+        "found": false,
+        "gvr": "v1/pods"
+      }
+    ]
+  },
+  {
+    "error": false,
+    "jumps": {
+      "pre/v1/existing": {
+        "labelSelector": "a=b",
+        "targetGVR": "v1/pods"
+      }
+    },
+    "name": "no-jumps-key",
+    "rules": [
+      {
+        "found": false,
+        "gvr": "v1/pods"
+      }
+    ]
+  },
+  {
+    "error": false,
+    "jumps": {
+      "pre/v1/existing": {
+        "labelSelector": "a=b",
+        "targetGVR": "v1/pods"
+      }
+    },
+    "name": "missing-file",
+    "rules": [
+      {
+        "found": false,
+        "gvr": "v1/pods"
+      }
+    ]
+  }
+]

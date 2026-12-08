@@ -1,0 +1,42 @@
+[
+  {"name": "none", "context": "ctx/plugins.yaml"},
+  {"name": "global-and-context", "context": "ctx/plugins.yaml", "files": {
+    "cfg/plugins.yaml": "plugins:\n  blee:\n    shortCut: Ctrl-B\n    description: blee\n    scopes: [po]\n    command: echo\n    args: [a, 1, 2.5]\n  fred:\n    shortCut: Ctrl-F\n    description: fred\n    scopes: [all]\n    command: fred\n    confirm: false\n",
+    "ctx/plugins.yaml": "fred:\n  shortCut: Shift-F\n  description: ctx fred\n  scopes: [svc]\n  command: other\n  background: true\n  pipes: [grep x]\n"}},
+  {"name": "single-plugin-file", "context": "ctx/my-plugin.yml", "files": {
+    "ctx/my-plugin.yml": "shortCut: Ctrl-L\ndescription: logs\nscopes: [po, deploy]\ncommand: kubectl\ndangerous: true\noverwriteOutput: true\n"}},
+  {"name": "testdata-plugins", "context": "ctx/plugins.yaml", "files": {"ctx/plugins.yaml": "@repo:internal/config/testdata/plugins/plugins.yaml"}},
+  {"name": "testdata-toast", "context": "ctx/plugins.yaml", "files": {"ctx/plugins.yaml": "@repo:internal/config/testdata/plugins/plugins-toast.yaml"}},
+  {"name": "schema-error", "context": "ctx/plugins.yaml", "files": {"ctx/plugins.yaml": "plugins:\n  blee:\n    shortCut: 1\n"}},
+  {"name": "syntax-error", "context": "ctx/plugins.yaml", "files": {"ctx/plugins.yaml": "plugins: [\n"}},
+  {"name": "duplicate-inputs", "context": "ctx/one.yaml", "files": {
+    "ctx/one.yaml": "shortCut: a\ndescription: b\nscopes: [c]\ncommand: d\ninputs:\n  - name: x\n    type: string\n  - name: x\n    type: bool\n"}},
+  {"name": "input-defaults", "context": "ctx/plugins.yaml", "files": {
+    "ctx/plugins.yaml": "plugins:\n  ok:\n    shortCut: a\n    description: b\n    scopes: [c]\n    command: d\n    inputs:\n      - {name: n1, type: number, default: 1e3, required: true}\n      - {name: n2, type: number, default: '0x1p-2', required: true}\n      - {name: b1, type: bool, default: true}\n      - {name: d1, type: dropdown, default: x, options: [x, y], required: true}\n      - {name: s1, type: string, default: free, required: true}\n"}},
+  {"name": "bad-dropdown", "context": "ctx/plugins.yaml", "files": {
+    "ctx/plugins.yaml": "plugins:\n  bad:\n    shortCut: a\n    description: b\n    scopes: [c]\n    command: d\n    inputs:\n      - {name: d1, type: dropdown, default: z, options: [x, y], required: true}\n"}},
+  {"name": "bad-bool", "context": "ctx/plugins.yaml", "files": {
+    "ctx/plugins.yaml": "plugins:\n  bad:\n    shortCut: a\n    description: b\n    scopes: [c]\n    command: d\n    inputs:\n      - {name: b1, type: bool, default: 'yes'}\n"}},
+  {"name": "bad-number", "context": "ctx/plugins.yaml", "files": {
+    "ctx/plugins.yaml": "bad:\n  shortCut: a\n  description: b\n  scopes: [c]\n  command: d\n  inputs:\n    - {name: n1, type: number, default: 1_000, required: true}\n"}},
+  {"name": "xdg-dirs", "loadExtra": true, "env": {"XDG_DATA_DIRS": "$ROOT/sys1:$ROOT/sys2"}, "context": "ctx/plugins.yaml", "files": {
+    "sys1/k9s/plugins/a.yaml": "shortCut: a\ndescription: from sys1\nscopes: [c]\ncommand: sys1\n",
+    "sys2/k9s/plugins/a.yaml": "shortCut: a\ndescription: from sys2\nscopes: [c]\ncommand: sys2\n",
+    "sys2/k9s/plugins/notes.txt": "not yaml",
+    "sys2/k9s/plugins/sub/multi.yml": "m1:\n  shortCut: m\n  description: m1\n  scopes: [c]\n  command: m\nm2:\n  shortCut: n\n  description: m2\n  scopes: [c]\n  command: n\n",
+    "xdg-data/k9s/plugins/b.yaml": "plugins:\n  b:\n    shortCut: b\n    description: data home\n    scopes: [c]\n    command: b\n",
+    "home/.config/k9s/plugins/a.yaml": "shortCut: a\ndescription: from config home\nscopes: [c]\ncommand: cfg\n",
+    "home/.config/k9s/plugins/broken.yaml": "shortCut: 1\n"}},
+  {"name": "xdg-dirs-not-loaded", "loadExtra": false, "context": "ctx/plugins.yaml", "files": {
+    "xdg-data/k9s/plugins/b.yaml": "plugins:\n  b:\n    shortCut: b\n    description: data home\n    scopes: [c]\n    command: b\n"}},
+  {"name": "xdg-symlinks", "loadExtra": true, "context": "ctx/plugins.yaml", "files": {
+    "elsewhere/linked.yaml": "shortCut: l\ndescription: linked file\nscopes: [c]\ncommand: l\n",
+    "elsewhere/dir/inner.yaml": "shortCut: i\ndescription: linked dir\nscopes: [c]\ncommand: i\n"},
+   "symlinks": {"xdg-data/k9s/plugins/link.yaml": "$ROOT/elsewhere/linked.yaml", "xdg-data/k9s/plugins/linkdir": "$ROOT/elsewhere/dir"}},
+  {"name": "testdata-dir", "loadExtra": true, "context": "ctx/plugins.yaml", "files": {
+    "xdg-data/k9s/plugins/snippet.1.yaml": "@repo:internal/config/testdata/plugins/dir/snippet.1.yaml",
+    "xdg-data/k9s/plugins/snippet.2.yaml": "@repo:internal/config/testdata/plugins/dir/snippet.2.yaml",
+    "xdg-data/k9s/plugins/snippet.multi.yaml": "@repo:internal/config/testdata/plugins/dir/snippet.multi.yaml"}},
+  {"name": "numbers-into-strings", "context": "ctx/plugins.yaml", "files": {
+    "ctx/plugins.yaml": "plugins:\n  n:\n    shortCut: a\n    description: b\n    scopes: [c]\n    command: d\n    args: [1, 0x1F, 1.50, -0]\n"}}
+]

@@ -1,0 +1,443 @@
+{
+  "resetRestore": {
+    "k9s": {
+      "body": {
+        "bgColor": "black",
+        "fgColor": "cadetblue",
+        "logoColor": "orange",
+        "logoColorError": "red",
+        "logoColorInfo": "green",
+        "logoColorMsg": "white",
+        "logoColorWarn": "mediumvioletred"
+      },
+      "dialog": {
+        "bgColor": "black",
+        "buttonBgColor": "darkslateblue",
+        "buttonFgColor": "black",
+        "buttonFocusBgColor": "dodgerblue",
+        "buttonFocusFgColor": "black",
+        "fgColor": "cadetblue",
+        "fieldFgColor": "white",
+        "labelFgColor": "white"
+      },
+      "frame": {
+        "border": {
+          "fgColor": "dodgerblue",
+          "focusColor": "lightskyblue"
+        },
+        "crumbs": {
+          "activeColor": "orange",
+          "bgColor": "aqua",
+          "fgColor": "black"
+        },
+        "menu": {
+          "fgColor": "white",
+          "fgStyle": "",
+          "keyColor": "dodgerblue",
+          "numKeyColor": "fuchsia"
+        },
+        "status": {
+          "addColor": "dodgerblue",
+          "completedColor": "lightslategray",
+          "errorColor": "orangered",
+          "highlightColor": "aqua",
+          "killColor": "mediumpurple",
+          "modifyColor": "greenyellow",
+          "newColor": "lightskyblue",
+          "pendingColor": "darkorange"
+        },
+        "title": {
+          "bgColor": "black",
+          "counterColor": "papayawhip",
+          "fgColor": "aqua",
+          "filterColor": "seagreen",
+          "highlightColor": "fuchsia"
+        }
+      },
+      "help": {
+        "bgColor": "black",
+        "fgColor": "cadetblue",
+        "keyColor": "dodgerblue",
+        "numKeyColor": "fuchsia",
+        "sectionColor": "green"
+      },
+      "info": {
+        "cpuColor": "",
+        "fgColor": "orange",
+        "k9sRevColor": "",
+        "memColor": "",
+        "sectionColor": "white"
+      },
+      "prompt": {
+        "bgColor": "black",
+        "border": {
+          "command": "aqua",
+          "default": "seagreen"
+        },
+        "fgColor": "cadetblue",
+        "suggestColor": "dodgerblue"
+      },
+      "views": {
+        "charts": {
+          "bgColor": "black",
+          "chartBgColor": "black",
+          "defaultChartColors": [
+            "palegreen",
+            "orangered"
+          ],
+          "defaultDialColors": [
+            "palegreen",
+            "orangered"
+          ],
+          "dialBgColor": "black",
+          "focusBgColor": "orange",
+          "focusFgColor": "white",
+          "resourceColors": {
+            "cpu": [
+              "dodgerblue",
+              "darkslateblue"
+            ],
+            "mem": [
+              "yellow",
+              "goldenrod"
+            ]
+          }
+        },
+        "logs": {
+          "bgColor": "black",
+          "fgColor": "lightskyblue",
+          "indicator": {
+            "bgColor": "black",
+            "fgColor": "dodgerblue",
+            "toggleOffColor": "gray",
+            "toggleOnColor": "limegreen"
+          }
+        },
+        "picker": {
+          "focusColor": "aqua",
+          "mainColor": "white",
+          "shortcutColor": "aqua"
+        },
+        "table": {
+          "bgColor": "black",
+          "cursorBgColor": "aqua",
+          "cursorFgColor": "black",
+          "fgColor": "aqua",
+          "header": {
+            "bgColor": "black",
+            "fgColor": "white",
+            "selectedSortColumnColor": "lightskyblue",
+            "sorterColor": "aqua"
+          },
+          "markColor": "palegreen"
+        },
+        "xray": {
+          "bgColor": "black",
+          "cursorColor": "dodgerblue",
+          "cursorTextColor": "black",
+          "fgColor": "aqua",
+          "graphicColor": "cadetblue"
+        },
+        "yaml": {
+          "colonColor": "white",
+          "keyColor": "steelblue",
+          "valueColor": "papayawhip"
+        }
+      }
+    }
+  },
+  "stock": {
+    "k9s": {
+      "body": {
+        "bgColor": "black",
+        "fgColor": "cadetblue",
+        "logoColor": "orange",
+        "logoColorError": "red",
+        "logoColorInfo": "green",
+        "logoColorMsg": "white",
+        "logoColorWarn": "mediumvioletred"
+      },
+      "dialog": {
+        "bgColor": "black",
+        "buttonBgColor": "darkslateblue",
+        "buttonFgColor": "black",
+        "buttonFocusBgColor": "dodgerblue",
+        "buttonFocusFgColor": "black",
+        "fgColor": "cadetblue",
+        "fieldFgColor": "white",
+        "labelFgColor": "white"
+      },
+      "frame": {
+        "border": {
+          "fgColor": "dodgerblue",
+          "focusColor": "lightskyblue"
+        },
+        "crumbs": {
+          "activeColor": "orange",
+          "bgColor": "aqua",
+          "fgColor": "black"
+        },
+        "menu": {
+          "fgColor": "white",
+          "fgStyle": "",
+          "keyColor": "dodgerblue",
+          "numKeyColor": "fuchsia"
+        },
+        "status": {
+          "addColor": "dodgerblue",
+          "completedColor": "lightslategray",
+          "errorColor": "orangered",
+          "highlightColor": "aqua",
+          "killColor": "mediumpurple",
+          "modifyColor": "greenyellow",
+          "newColor": "lightskyblue",
+          "pendingColor": "darkorange"
+        },
+        "title": {
+          "bgColor": "black",
+          "counterColor": "papayawhip",
+          "fgColor": "aqua",
+          "filterColor": "seagreen",
+          "highlightColor": "fuchsia"
+        }
+      },
+      "help": {
+        "bgColor": "black",
+        "fgColor": "cadetblue",
+        "keyColor": "dodgerblue",
+        "numKeyColor": "fuchsia",
+        "sectionColor": "green"
+      },
+      "info": {
+        "cpuColor": "",
+        "fgColor": "orange",
+        "k9sRevColor": "",
+        "memColor": "",
+        "sectionColor": "white"
+      },
+      "prompt": {
+        "bgColor": "black",
+        "border": {
+          "command": "aqua",
+          "default": "seagreen"
+        },
+        "fgColor": "cadetblue",
+        "suggestColor": "dodgerblue"
+      },
+      "views": {
+        "charts": {
+          "bgColor": "black",
+          "chartBgColor": "black",
+          "defaultChartColors": [
+            "palegreen",
+            "orangered"
+          ],
+          "defaultDialColors": [
+            "palegreen",
+            "orangered"
+          ],
+          "dialBgColor": "black",
+          "focusBgColor": "orange",
+          "focusFgColor": "white",
+          "resourceColors": {
+            "cpu": [
+              "dodgerblue",
+              "darkslateblue"
+            ],
+            "mem": [
+              "yellow",
+              "goldenrod"
+            ]
+          }
+        },
+        "logs": {
+          "bgColor": "black",
+          "fgColor": "lightskyblue",
+          "indicator": {
+            "bgColor": "black",
+            "fgColor": "dodgerblue",
+            "toggleOffColor": "gray",
+            "toggleOnColor": "limegreen"
+          }
+        },
+        "picker": {
+          "focusColor": "aqua",
+          "mainColor": "white",
+          "shortcutColor": "aqua"
+        },
+        "table": {
+          "bgColor": "black",
+          "cursorBgColor": "aqua",
+          "cursorFgColor": "black",
+          "fgColor": "aqua",
+          "header": {
+            "bgColor": "black",
+            "fgColor": "white",
+            "selectedSortColumnColor": "lightskyblue",
+            "sorterColor": "aqua"
+          },
+          "markColor": "palegreen"
+        },
+        "xray": {
+          "bgColor": "black",
+          "cursorColor": "dodgerblue",
+          "cursorTextColor": "black",
+          "fgColor": "aqua",
+          "graphicColor": "cadetblue"
+        },
+        "yaml": {
+          "colonColor": "white",
+          "keyColor": "steelblue",
+          "valueColor": "papayawhip"
+        }
+      }
+    }
+  },
+  "stockInvert": {
+    "k9s": {
+      "body": {
+        "bgColor": "#ffffff",
+        "fgColor": "#014143",
+        "logoColor": "#674001",
+        "logoColorError": "#7e0000",
+        "logoColorInfo": "#007300",
+        "logoColorMsg": "#000000",
+        "logoColorWarn": "#970163"
+      },
+      "dialog": {
+        "bgColor": "#ffffff",
+        "buttonBgColor": "#776fc2",
+        "buttonFgColor": "#ffffff",
+        "buttonFocusBgColor": "#003a70",
+        "buttonFocusFgColor": "#ffffff",
+        "fgColor": "#014143",
+        "fieldFgColor": "#000000",
+        "labelFgColor": "#000000"
+      },
+      "frame": {
+        "border": {
+          "fgColor": "#003a70",
+          "focusColor": "#001d2e"
+        },
+        "crumbs": {
+          "activeColor": "#674001",
+          "bgColor": "#016464",
+          "fgColor": "#ffffff"
+        },
+        "menu": {
+          "fgColor": "#000000",
+          "fgStyle": "",
+          "keyColor": "#003a70",
+          "numKeyColor": "#660166"
+        },
+        "status": {
+          "addColor": "#003a70",
+          "completedColor": "#354453",
+          "errorColor": "#671600",
+          "highlightColor": "#016464",
+          "killColor": "#4c2288",
+          "modifyColor": "#3b5d01",
+          "newColor": "#001d2e",
+          "pendingColor": "#643401"
+        },
+        "title": {
+          "bgColor": "#ffffff",
+          "counterColor": "#060300",
+          "fgColor": "#016464",
+          "filterColor": "#016135",
+          "highlightColor": "#660166"
+        }
+      },
+      "help": {
+        "bgColor": "#ffffff",
+        "fgColor": "#014143",
+        "keyColor": "#003a70",
+        "numKeyColor": "#660166",
+        "sectionColor": "#007300"
+      },
+      "info": {
+        "cpuColor": "",
+        "fgColor": "#674001",
+        "k9sRevColor": "",
+        "memColor": "",
+        "sectionColor": "#000000"
+      },
+      "prompt": {
+        "bgColor": "#ffffff",
+        "border": {
+          "command": "#016464",
+          "default": "#016135"
+        },
+        "fgColor": "#014143",
+        "suggestColor": "#003a70"
+      },
+      "views": {
+        "charts": {
+          "bgColor": "#ffffff",
+          "chartBgColor": "#ffffff",
+          "defaultChartColors": [
+            "#002d04",
+            "#671600"
+          ],
+          "defaultDialColors": [
+            "#002d04",
+            "#671600"
+          ],
+          "dialBgColor": "#ffffff",
+          "focusBgColor": "#674001",
+          "focusFgColor": "#000000",
+          "resourceColors": {
+            "cpu": [
+              "#003a70",
+              "#776fc2"
+            ],
+            "mem": [
+              "#656501",
+              "#4f3900"
+            ]
+          }
+        },
+        "logs": {
+          "bgColor": "#ffffff",
+          "fgColor": "#001d2e",
+          "indicator": {
+            "bgColor": "#ffffff",
+            "fgColor": "#003a70",
+            "toggleOffColor": "#484848",
+            "toggleOnColor": "#014803"
+          }
+        },
+        "picker": {
+          "focusColor": "#016464",
+          "mainColor": "#000000",
+          "shortcutColor": "#016464"
+        },
+        "table": {
+          "bgColor": "#ffffff",
+          "cursorBgColor": "#016464",
+          "cursorFgColor": "#ffffff",
+          "fgColor": "#016464",
+          "header": {
+            "bgColor": "#ffffff",
+            "fgColor": "#000000",
+            "selectedSortColumnColor": "#001d2e",
+            "sorterColor": "#016464"
+          },
+          "markColor": "#002d04"
+        },
+        "xray": {
+          "bgColor": "#ffffff",
+          "cursorColor": "#003a70",
+          "cursorTextColor": "#ffffff",
+          "fgColor": "#016464",
+          "graphicColor": "#014143"
+        },
+        "yaml": {
+          "colonColor": "#000000",
+          "keyColor": "#0b4e7d",
+          "valueColor": "#060300"
+        }
+      }
+    }
+  }
+}

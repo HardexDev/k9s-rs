@@ -1,0 +1,2327 @@
+[
+  {
+    "name": "k9s-empty",
+    "kind": "k9s.json",
+    "yaml": "",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      []
+    ],
+    "messages": [
+      "Invalid type. Expected: object, given: null"
+    ],
+    "error": "Invalid type. Expected: object, given: null"
+  },
+  {
+    "name": "k9s-null",
+    "kind": "k9s.json",
+    "yaml": "~\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      []
+    ],
+    "messages": [
+      "Invalid type. Expected: object, given: null"
+    ],
+    "error": "Invalid type. Expected: object, given: null"
+  },
+  {
+    "name": "k9s-scalar",
+    "kind": "k9s.json",
+    "yaml": "hello\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      []
+    ],
+    "messages": [
+      "Invalid type. Expected: object, given: string"
+    ],
+    "error": "Invalid type. Expected: object, given: string"
+  },
+  {
+    "name": "k9s-list",
+    "kind": "k9s.json",
+    "yaml": "- a\n- b\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      []
+    ],
+    "messages": [
+      "Invalid type. Expected: object, given: array"
+    ],
+    "error": "Invalid type. Expected: object, given: array"
+  },
+  {
+    "name": "k9s-min",
+    "kind": "k9s.json",
+    "yaml": "k9s: {}\n",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "k9s-unknown-top",
+    "kind": "k9s.json",
+    "yaml": "k9s: {}\nfred: 1\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      []
+    ],
+    "messages": [
+      "Additional property fred is not allowed"
+    ],
+    "error": "Additional property fred is not allowed"
+  },
+  {
+    "name": "k9s-unknown-nested",
+    "kind": "k9s.json",
+    "yaml": "k9s:\n  fred: 1\n  ui:\n    blee: true\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "k9s"
+      ],
+      [
+        "k9s",
+        "ui"
+      ]
+    ],
+    "messages": [
+      "Additional property blee is not allowed",
+      "Additional property fred is not allowed"
+    ],
+    "error": "Additional property blee is not allowed\nAdditional property fred is not allowed"
+  },
+  {
+    "name": "k9s-bad-types",
+    "kind": "k9s.json",
+    "yaml": "k9s:\n  refreshRate: fast\n  maxConnRetry: 1.5\n  readOnly: \"yes\"\n  ui:\n    headless: 1\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "k9s",
+        "maxConnRetry"
+      ],
+      [
+        "k9s",
+        "readOnly"
+      ],
+      [
+        "k9s",
+        "refreshRate"
+      ],
+      [
+        "k9s",
+        "ui",
+        "headless"
+      ]
+    ],
+    "messages": [
+      "Invalid type. Expected: boolean, given: integer",
+      "Invalid type. Expected: boolean, given: string",
+      "Invalid type. Expected: integer, given: number",
+      "Invalid type. Expected: number, given: string"
+    ],
+    "error": "Invalid type. Expected: boolean, given: integer\nInvalid type. Expected: boolean, given: string\nInvalid type. Expected: integer, given: number\nInvalid type. Expected: number, given: string"
+  },
+  {
+    "name": "k9s-yaml11-bool",
+    "kind": "k9s.json",
+    "yaml": "k9s:\n  readOnly: yes\n  noExitOnCtrlC: on\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "k9s",
+        "noExitOnCtrlC"
+      ],
+      [
+        "k9s",
+        "readOnly"
+      ]
+    ],
+    "messages": [
+      "Invalid type. Expected: boolean, given: string",
+      "Invalid type. Expected: boolean, given: string"
+    ],
+    "error": "Invalid type. Expected: boolean, given: string\nInvalid type. Expected: boolean, given: string"
+  },
+  {
+    "name": "k9s-int-as-number",
+    "kind": "k9s.json",
+    "yaml": "k9s:\n  refreshRate: 2\n  maxConnRetry: 3.0\n",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "k9s-gpu-vendors",
+    "kind": "k9s.json",
+    "yaml": "k9s:\n  gpuVendors:\n    acme:\n      vendor: acme.io/gpu\n    ok:\n      vendor: v\n      model: m\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "k9s",
+        "gpuVendors",
+        "acme"
+      ]
+    ],
+    "messages": [
+      "model is required"
+    ],
+    "error": "model is required"
+  },
+  {
+    "name": "k9s-logger",
+    "kind": "k9s.json",
+    "yaml": "k9s:\n  logger:\n    tail: -1\n    buffer: x\n    sinceSeconds: 10\n    textWrap: true\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "k9s",
+        "logger",
+        "buffer"
+      ]
+    ],
+    "messages": [
+      "Invalid type. Expected: integer, given: string"
+    ],
+    "error": "Invalid type. Expected: integer, given: string"
+  },
+  {
+    "name": "k9s-thresholds",
+    "kind": "k9s.json",
+    "yaml": "k9s:\n  thresholds:\n    cpu:\n      critical: 90\n      warn: high\n    disk:\n      critical: 1\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "k9s",
+        "thresholds"
+      ],
+      [
+        "k9s",
+        "thresholds",
+        "cpu",
+        "warn"
+      ]
+    ],
+    "messages": [
+      "Additional property disk is not allowed",
+      "Invalid type. Expected: integer, given: string"
+    ],
+    "error": "Additional property disk is not allowed\nInvalid type. Expected: integer, given: string"
+  },
+  {
+    "name": "k9s-shellpod",
+    "kind": "k9s.json",
+    "yaml": "k9s:\n  shellPod:\n    image: busybox\n    namespace: default\n    limits:\n      cpu: 100m\n    extra: true\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "k9s",
+        "shellPod",
+        "limits"
+      ]
+    ],
+    "messages": [
+      "memory is required"
+    ],
+    "error": "memory is required"
+  },
+  {
+    "name": "k9s-non-string-key",
+    "kind": "k9s.json",
+    "yaml": "k9s:\n  1: a\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [],
+    "messages": [
+      "json: unsupported type: map[interface {}]interface {}"
+    ],
+    "error": "json: unsupported type: map[interface {}]interface {}"
+  },
+  {
+    "name": "k9s-syntax-error",
+    "kind": "k9s.json",
+    "yaml": "k9s: [\n",
+    "valid": false,
+    "yamlError": true,
+    "paths": [],
+    "messages": [],
+    "error": "yaml: line 1: did not find expected node content"
+  },
+  {
+    "name": "k9s-image-scans",
+    "kind": "k9s.json",
+    "yaml": "k9s:\n  imageScans:\n    enable: true\n    exclusions:\n      namespaces: [a, 1]\n      labels:\n        app: [x]\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "k9s",
+        "imageScans",
+        "exclusions",
+        "namespaces",
+        "1"
+      ]
+    ],
+    "messages": [
+      "Invalid type. Expected: string, given: integer"
+    ],
+    "error": "Invalid type. Expected: string, given: integer"
+  },
+  {
+    "name": "ctx-ok",
+    "kind": "context.json",
+    "yaml": "k9s:\n  cluster: c1\n  readOnly: false\n  namespace:\n    active: default\n    lockFavorites: false\n    favorites: [default]\n  view:\n    active: po\n  featureGates:\n    nodeShell: false\n",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "ctx-proxy-null",
+    "kind": "context.json",
+    "yaml": "k9s:\n  proxy: ~\n",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "ctx-proxy-bad",
+    "kind": "context.json",
+    "yaml": "k9s:\n  proxy:\n    address: 1\n    port: 2\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "k9s",
+        "proxy"
+      ],
+      [
+        "k9s",
+        "proxy",
+        "address"
+      ]
+    ],
+    "messages": [
+      "Additional property port is not allowed",
+      "Invalid type. Expected: string, given: integer",
+      "Must validate one and only one schema (oneOf)"
+    ],
+    "error": "Additional property port is not allowed\nInvalid type. Expected: string, given: integer\nMust validate one and only one schema (oneOf)"
+  },
+  {
+    "name": "ctx-proxy-string",
+    "kind": "context.json",
+    "yaml": "k9s:\n  proxy: http://p\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "k9s",
+        "proxy"
+      ]
+    ],
+    "messages": [
+      "Invalid type. Expected: null, given: string",
+      "Must validate one and only one schema (oneOf)"
+    ],
+    "error": "Invalid type. Expected: null, given: string\nMust validate one and only one schema (oneOf)"
+  },
+  {
+    "name": "ctx-missing",
+    "kind": "context.json",
+    "yaml": "cluster: c1\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      []
+    ],
+    "messages": [
+      "Additional property cluster is not allowed",
+      "k9s is required"
+    ],
+    "error": "Additional property cluster is not allowed\nk9s is required"
+  },
+  {
+    "name": "ctx-bad-fav",
+    "kind": "context.json",
+    "yaml": "k9s:\n  namespace:\n    favorites: [a, [b]]\n    fred: 1\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "k9s",
+        "namespace"
+      ],
+      [
+        "k9s",
+        "namespace",
+        "favorites",
+        "1"
+      ]
+    ],
+    "messages": [
+      "Additional property fred is not allowed",
+      "Invalid type. Expected: string, given: array"
+    ],
+    "error": "Additional property fred is not allowed\nInvalid type. Expected: string, given: array"
+  },
+  {
+    "name": "aliases-ok",
+    "kind": "aliases.json",
+    "yaml": "aliases:\n  pp: v1/pods\n  dp: apps/v1/deployments\n",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "aliases-missing",
+    "kind": "aliases.json",
+    "yaml": "alias:\n  pp: v1/pods\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      []
+    ],
+    "messages": [
+      "Additional property alias is not allowed",
+      "aliases is required"
+    ],
+    "error": "Additional property alias is not allowed\naliases is required"
+  },
+  {
+    "name": "aliases-bad-value",
+    "kind": "aliases.json",
+    "yaml": "aliases:\n  pp: [v1/pods]\n  n: 1\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "aliases",
+        "n"
+      ],
+      [
+        "aliases",
+        "pp"
+      ]
+    ],
+    "messages": [
+      "Invalid type. Expected: string, given: array",
+      "Invalid type. Expected: string, given: integer"
+    ],
+    "error": "Invalid type. Expected: string, given: array\nInvalid type. Expected: string, given: integer"
+  },
+  {
+    "name": "aliases-null",
+    "kind": "aliases.json",
+    "yaml": "aliases: ~\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "aliases"
+      ]
+    ],
+    "messages": [
+      "Invalid type. Expected: object, given: null"
+    ],
+    "error": "Invalid type. Expected: object, given: null"
+  },
+  {
+    "name": "hotkeys-ok",
+    "kind": "hotkeys.json",
+    "yaml": "hotKeys:\n  shift-0:\n    shortCut: Shift-0\n    description: pods\n    command: pods\n    keepHistory: true\n",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "hotkeys-bad",
+    "kind": "hotkeys.json",
+    "yaml": "hotKeys:\n  shift-0:\n    shortCut: 0\n    override: maybe\n  shift-1: hello\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "hotKeys",
+        "shift-0",
+        "override"
+      ],
+      [
+        "hotKeys",
+        "shift-0",
+        "shortCut"
+      ],
+      [
+        "hotKeys",
+        "shift-1"
+      ]
+    ],
+    "messages": [
+      "Invalid type. Expected: boolean, given: string",
+      "Invalid type. Expected: object, given: string",
+      "Invalid type. Expected: string, given: integer"
+    ],
+    "error": "Invalid type. Expected: boolean, given: string\nInvalid type. Expected: object, given: string\nInvalid type. Expected: string, given: integer"
+  },
+  {
+    "name": "views-ok",
+    "kind": "views.json",
+    "yaml": "views:\n  v1/pods:\n    sortColumn: AGE:desc\n    columns: [AGE, NAME]\n",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "views-bad",
+    "kind": "views.json",
+    "yaml": "views:\n  v1/pods:\n    sortColumn: 1\n  v1/svc:\n    columns: [1, a]\n    extra: true\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "views",
+        "v1/pods"
+      ],
+      [
+        "views",
+        "v1/pods",
+        "sortColumn"
+      ],
+      [
+        "views",
+        "v1/svc"
+      ],
+      [
+        "views",
+        "v1/svc",
+        "columns",
+        "0"
+      ]
+    ],
+    "messages": [
+      "Additional property extra is not allowed",
+      "Invalid type. Expected: string, given: integer",
+      "Invalid type. Expected: string, given: integer",
+      "columns is required"
+    ],
+    "error": "Additional property extra is not allowed\nInvalid type. Expected: string, given: integer\nInvalid type. Expected: string, given: integer\ncolumns is required"
+  },
+  {
+    "name": "jumps-ok",
+    "kind": "jumps.json",
+    "yaml": "jumps:\n  v1/pods:\n    targetGVR: v1/nodes\n    fieldSelector: metadata.name={{.spec.nodeName}}\n",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "jumps-bad",
+    "kind": "jumps.json",
+    "yaml": "jumps:\n  v1/pods:\n    labelSelector: a=b\n    bogus: 1\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "jumps",
+        "v1/pods"
+      ]
+    ],
+    "messages": [
+      "Additional property bogus is not allowed",
+      "targetGVR is required"
+    ],
+    "error": "Additional property bogus is not allowed\ntargetGVR is required"
+  },
+  {
+    "name": "skin-ok",
+    "kind": "skin.json",
+    "yaml": "k9s:\n  body:\n    fgColor: red\n",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skin-extra-top",
+    "kind": "skin.json",
+    "yaml": "foreground: \u0026fg red\nk9s:\n  body:\n    fgColor: *fg\n",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skin-bad",
+    "kind": "skin.json",
+    "yaml": "k9s:\n  body:\n    fgColor: 1\n  bogus: {}\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "k9s"
+      ],
+      [
+        "k9s",
+        "body",
+        "fgColor"
+      ]
+    ],
+    "messages": [
+      "Additional property bogus is not allowed",
+      "Invalid type. Expected: string, given: integer"
+    ],
+    "error": "Additional property bogus is not allowed\nInvalid type. Expected: string, given: integer"
+  },
+  {
+    "name": "skin-charts",
+    "kind": "skin.json",
+    "yaml": "k9s:\n  views:\n    charts:\n      defaultDialColors: [red, 1]\n      resourceColors:\n        cpu: [a, b]\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "k9s",
+        "views",
+        "charts",
+        "defaultDialColors",
+        "1"
+      ]
+    ],
+    "messages": [
+      "Invalid type. Expected: string, given: integer"
+    ],
+    "error": "Invalid type. Expected: string, given: integer"
+  },
+  {
+    "name": "plugin-single",
+    "kind": "plugins",
+    "yaml": "shortCut: Ctrl-L\ndescription: logs\nscopes: [po]\ncommand: kubectl\nargs: [logs, 1]\n",
+    "valid": true,
+    "chosen": "plugin.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugin-wrapped",
+    "kind": "plugins",
+    "yaml": "plugins:\n  blee:\n    shortCut: Ctrl-L\n    description: logs\n    scopes: [po]\n    command: kubectl\n",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugin-multi",
+    "kind": "plugins",
+    "yaml": "blee:\n  shortCut: Ctrl-L\n  description: logs\n  scopes: [po]\n  command: kubectl\nfred:\n  shortCut: Ctrl-F\n  description: f\n  scopes: [all]\n  command: echo\n",
+    "valid": true,
+    "chosen": "plugin-multi.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugin-missing-fields",
+    "kind": "plugins",
+    "yaml": "plugins:\n  blee:\n    shortCut: Ctrl-L\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "plugins",
+        "blee"
+      ],
+      [],
+      [
+        "plugins"
+      ]
+    ],
+    "messages": [
+      "command is required",
+      "description is required",
+      "scopes is required",
+      "Additional property plugins is not allowed",
+      "command is required",
+      "description is required",
+      "scopes is required",
+      "shortCut is required",
+      "command is required",
+      "description is required",
+      "scopes is required",
+      "shortCut is required"
+    ],
+    "error": "command is required\ndescription is required\nscopes is required\nAdditional property plugins is not allowed\ncommand is required\ndescription is required\nscopes is required\nshortCut is required\ncommand is required\ndescription is required\nscopes is required\nshortCut is required"
+  },
+  {
+    "name": "plugin-inputs",
+    "kind": "plugins",
+    "yaml": "plugins:\n  blee:\n    shortCut: Ctrl-L\n    description: logs\n    scopes: [po]\n    command: kubectl\n    inputs:\n      - name: a\n        type: string\n        default: x\n      - name: b\n        type: color\n      - label: c\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "plugins",
+        "blee",
+        "inputs",
+        "0"
+      ],
+      [
+        "plugins",
+        "blee",
+        "inputs",
+        "1",
+        "type"
+      ],
+      [
+        "plugins",
+        "blee",
+        "inputs",
+        "2"
+      ],
+      [],
+      [
+        "plugins"
+      ]
+    ],
+    "messages": [
+      "Must validate \"then\" as \"if\" was valid",
+      "name is required",
+      "plugins.blee.inputs.1.type must be one of the following: \"string\", \"number\", \"bool\", \"dropdown\"",
+      "required is required",
+      "type is required",
+      "Additional property plugins is not allowed",
+      "command is required",
+      "description is required",
+      "scopes is required",
+      "shortCut is required",
+      "command is required",
+      "description is required",
+      "scopes is required",
+      "shortCut is required"
+    ],
+    "error": "Must validate \"then\" as \"if\" was valid\nname is required\nplugins.blee.inputs.1.type must be one of the following: \"string\", \"number\", \"bool\", \"dropdown\"\nrequired is required\ntype is required\nAdditional property plugins is not allowed\ncommand is required\ndescription is required\nscopes is required\nshortCut is required\ncommand is required\ndescription is required\nscopes is required\nshortCut is required"
+  },
+  {
+    "name": "plugin-inputs-ok",
+    "kind": "plugins",
+    "yaml": "plugins:\n  blee:\n    shortCut: Ctrl-L\n    description: logs\n    scopes: [po]\n    command: kubectl\n    inputs:\n      - name: a\n        type: string\n        default: x\n        required: true\n      - name: b\n        type: bool\n        default: true\n",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugin-too-many-inputs",
+    "kind": "plugins",
+    "yaml": "shortCut: a\ndescription: b\nscopes: [c]\ncommand: d\ninputs: [{name: a, type: bool}, {name: b, type: bool}, {name: c, type: bool}, {name: d, type: bool}, {name: e, type: bool}, {name: f, type: bool}]\n",
+    "valid": true,
+    "chosen": "plugin-multi.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugin-garbage",
+    "kind": "plugins",
+    "yaml": "- a\n",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [],
+      [],
+      []
+    ],
+    "messages": [
+      "Invalid type. Expected: object, given: array",
+      "Invalid type. Expected: object, given: array",
+      "Invalid type. Expected: object, given: array"
+    ],
+    "error": "Invalid type. Expected: object, given: array\nInvalid type. Expected: object, given: array\nInvalid type. Expected: object, given: array"
+  },
+  {
+    "name": "plugin-empty",
+    "kind": "plugins",
+    "yaml": "",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [],
+      [],
+      []
+    ],
+    "messages": [
+      "Invalid type. Expected: object, given: null",
+      "Invalid type. Expected: object, given: null",
+      "Invalid type. Expected: object, given: null"
+    ],
+    "error": "Invalid type. Expected: object, given: null\nInvalid type. Expected: object, given: null\nInvalid type. Expected: object, given: null"
+  },
+  {
+    "name": "internal/config/json/testdata/aliases/cool.yaml",
+    "kind": "aliases.json",
+    "file": "internal/config/json/testdata/aliases/cool.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "internal/config/json/testdata/aliases/toast.yaml",
+    "kind": "aliases.json",
+    "file": "internal/config/json/testdata/aliases/toast.yaml",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      []
+    ],
+    "messages": [
+      "Additional property alias is not allowed",
+      "aliases is required"
+    ],
+    "error": "Additional property alias is not allowed\naliases is required"
+  },
+  {
+    "name": "internal/config/json/testdata/context/cool.yaml",
+    "kind": "context.json",
+    "file": "internal/config/json/testdata/context/cool.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "internal/config/json/testdata/context/toast.yaml",
+    "kind": "context.json",
+    "file": "internal/config/json/testdata/context/toast.yaml",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "k9s"
+      ]
+    ],
+    "messages": [
+      "Additional property fred is not allowed",
+      "Additional property namespaces is not allowed"
+    ],
+    "error": "Additional property fred is not allowed\nAdditional property namespaces is not allowed"
+  },
+  {
+    "name": "internal/config/json/testdata/hotkeys/cool.yaml",
+    "kind": "hotkeys.json",
+    "file": "internal/config/json/testdata/hotkeys/cool.yaml",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      []
+    ],
+    "messages": [
+      "Additional property hotKey is not allowed",
+      "hotKeys is required"
+    ],
+    "error": "Additional property hotKey is not allowed\nhotKeys is required"
+  },
+  {
+    "name": "internal/config/json/testdata/k9s/cool.yaml",
+    "kind": "k9s.json",
+    "file": "internal/config/json/testdata/k9s/cool.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "internal/config/json/testdata/k9s/toast.yaml",
+    "kind": "k9s.json",
+    "file": "internal/config/json/testdata/k9s/toast.yaml",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "k9s"
+      ]
+    ],
+    "messages": [
+      "Additional property shellPods is not allowed"
+    ],
+    "error": "Additional property shellPods is not allowed"
+  },
+  {
+    "name": "internal/config/json/testdata/plugins/cool.yaml",
+    "kind": "plugins",
+    "file": "internal/config/json/testdata/plugins/cool.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "internal/config/json/testdata/plugins/snippet.yaml",
+    "kind": "plugins",
+    "file": "internal/config/json/testdata/plugins/snippet.yaml",
+    "valid": true,
+    "chosen": "plugin.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "internal/config/json/testdata/plugins/snippets.yaml",
+    "kind": "plugins",
+    "file": "internal/config/json/testdata/plugins/snippets.yaml",
+    "valid": true,
+    "chosen": "plugin-multi.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "internal/config/json/testdata/plugins/toast.yaml",
+    "kind": "plugins",
+    "file": "internal/config/json/testdata/plugins/toast.yaml",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "plugins",
+        "blee"
+      ],
+      [
+        "plugins",
+        "duh"
+      ],
+      [],
+      [
+        "plugins"
+      ]
+    ],
+    "messages": [
+      "scopes is required",
+      "shortCut is required",
+      "Additional property plugins is not allowed",
+      "command is required",
+      "description is required",
+      "scopes is required",
+      "shortCut is required",
+      "command is required",
+      "description is required",
+      "scopes is required",
+      "shortCut is required"
+    ],
+    "error": "scopes is required\nshortCut is required\nAdditional property plugins is not allowed\ncommand is required\ndescription is required\nscopes is required\nshortCut is required\ncommand is required\ndescription is required\nscopes is required\nshortCut is required"
+  },
+  {
+    "name": "internal/config/json/testdata/skins/cool.yaml",
+    "kind": "skin.json",
+    "file": "internal/config/json/testdata/skins/cool.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "internal/config/json/testdata/skins/toast.yaml",
+    "kind": "skin.json",
+    "file": "internal/config/json/testdata/skins/toast.yaml",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "k9s"
+      ]
+    ],
+    "messages": [
+      "Additional property bodys is not allowed"
+    ],
+    "error": "Additional property bodys is not allowed"
+  },
+  {
+    "name": "internal/config/json/testdata/views/cool.yaml",
+    "kind": "views.json",
+    "file": "internal/config/json/testdata/views/cool.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "internal/config/json/testdata/views/toast.yaml",
+    "kind": "views.json",
+    "file": "internal/config/json/testdata/views/toast.yaml",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "views",
+        "v1/endpoints"
+      ],
+      [
+        "views",
+        "v1/nodes"
+      ]
+    ],
+    "messages": [
+      "Additional property cols is not allowed",
+      "Additional property sortCol is not allowed",
+      "Invalid type. Expected: object, given: null",
+      "columns is required"
+    ],
+    "error": "Additional property cols is not allowed\nAdditional property sortCol is not allowed\nInvalid type. Expected: object, given: null\ncolumns is required"
+  },
+  {
+    "name": "internal/config/testdata/aliases/aliases.yaml",
+    "kind": "aliases.json",
+    "file": "internal/config/testdata/aliases/aliases.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "internal/config/testdata/aliases/plain.yaml",
+    "kind": "aliases.json",
+    "file": "internal/config/testdata/aliases/plain.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "internal/config/testdata/configs/default.yaml",
+    "kind": "k9s.json",
+    "file": "internal/config/testdata/configs/default.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "internal/config/testdata/configs/expected.yaml",
+    "kind": "k9s.json",
+    "file": "internal/config/testdata/configs/expected.yaml",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "k9s",
+        "gpuVendors",
+        "bozo"
+      ]
+    ],
+    "messages": [
+      "Invalid type. Expected: object, given: string"
+    ],
+    "error": "Invalid type. Expected: object, given: string"
+  },
+  {
+    "name": "internal/config/testdata/configs/k9s.yaml",
+    "kind": "k9s.json",
+    "file": "internal/config/testdata/configs/k9s.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "internal/config/testdata/configs/k9s_toast.yaml",
+    "kind": "k9s.json",
+    "file": "internal/config/testdata/configs/k9s_toast.yaml",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "k9s"
+      ],
+      [
+        "k9s",
+        "skipLatestRevCheck"
+      ]
+    ],
+    "messages": [
+      "Additional property disablePodCounts is not allowed",
+      "Additional property shellPods is not allowed",
+      "Invalid type. Expected: boolean, given: string"
+    ],
+    "error": "Additional property disablePodCounts is not allowed\nAdditional property shellPods is not allowed\nInvalid type. Expected: boolean, given: string"
+  },
+  {
+    "name": "internal/config/testdata/hotkeys/hotkeys.yaml",
+    "kind": "hotkeys.json",
+    "file": "internal/config/testdata/hotkeys/hotkeys.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "internal/config/testdata/plugins/plugins-toast.yaml",
+    "kind": "plugins",
+    "file": "internal/config/testdata/plugins/plugins-toast.yaml",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "plugins",
+        "blah"
+      ],
+      [],
+      [
+        "plugins"
+      ]
+    ],
+    "messages": [
+      "scopes is required",
+      "Additional property plugins is not allowed",
+      "command is required",
+      "description is required",
+      "scopes is required",
+      "shortCut is required",
+      "command is required",
+      "description is required",
+      "scopes is required",
+      "shortCut is required"
+    ],
+    "error": "scopes is required\nAdditional property plugins is not allowed\ncommand is required\ndescription is required\nscopes is required\nshortCut is required\ncommand is required\ndescription is required\nscopes is required\nshortCut is required"
+  },
+  {
+    "name": "internal/config/testdata/plugins/plugins.yaml",
+    "kind": "plugins",
+    "file": "internal/config/testdata/plugins/plugins.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "internal/config/testdata/plugins/dir/snippet.1.yaml",
+    "kind": "plugins",
+    "file": "internal/config/testdata/plugins/dir/snippet.1.yaml",
+    "valid": true,
+    "chosen": "plugin.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "internal/config/testdata/plugins/dir/snippet.2.yaml",
+    "kind": "plugins",
+    "file": "internal/config/testdata/plugins/dir/snippet.2.yaml",
+    "valid": true,
+    "chosen": "plugin.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "internal/config/testdata/plugins/dir/snippet.multi.yaml",
+    "kind": "plugins",
+    "file": "internal/config/testdata/plugins/dir/snippet.multi.yaml",
+    "valid": true,
+    "chosen": "plugin-multi.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "internal/config/testdata/skins/black-and-wtf.yaml",
+    "kind": "skin.json",
+    "file": "internal/config/testdata/skins/black-and-wtf.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "internal/config/testdata/skins/boarked.yaml",
+    "kind": "skin.json",
+    "file": "internal/config/testdata/skins/boarked.yaml",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "k9s"
+      ],
+      [
+        "k9s",
+        "info"
+      ]
+    ],
+    "messages": [
+      "Additional property bgColor is not allowed",
+      "Additional property fgColor is not allowed",
+      "Additional property logoColor is not allowed",
+      "Invalid type. Expected: object, given: array"
+    ],
+    "error": "Additional property bgColor is not allowed\nAdditional property fgColor is not allowed\nAdditional property logoColor is not allowed\nInvalid type. Expected: object, given: array"
+  },
+  {
+    "name": "internal/config/testdata/skins/empty.yaml",
+    "kind": "skin.json",
+    "file": "internal/config/testdata/skins/empty.yaml",
+    "valid": false,
+    "yamlError": false,
+    "paths": [
+      [
+        "k9s",
+        "body"
+      ]
+    ],
+    "messages": [
+      "Invalid type. Expected: object, given: null"
+    ],
+    "error": "Invalid type. Expected: object, given: null"
+  },
+  {
+    "name": "internal/config/testdata/views/views.yaml",
+    "kind": "views.json",
+    "file": "internal/config/testdata/views/views.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "internal/config/data/testdata/configs/aws_ct.yaml",
+    "kind": "context.json",
+    "file": "internal/config/data/testdata/configs/aws_ct.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "internal/config/data/testdata/configs/ct-1-1.yaml",
+    "kind": "context.json",
+    "file": "internal/config/data/testdata/configs/ct-1-1.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "internal/config/data/testdata/configs/ct-1-2.yaml",
+    "kind": "context.json",
+    "file": "internal/config/data/testdata/configs/ct-1-2.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "internal/config/data/testdata/configs/ct-2-1.yaml",
+    "kind": "context.json",
+    "file": "internal/config/data/testdata/configs/ct-2-1.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "internal/config/data/testdata/configs/def_ct.yaml",
+    "kind": "context.json",
+    "file": "internal/config/data/testdata/configs/def_ct.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/911.yaml",
+    "kind": "skin.json",
+    "file": "skins/911.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/axual.yaml",
+    "kind": "skin.json",
+    "file": "skins/axual.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/black-and-wtf.yaml",
+    "kind": "skin.json",
+    "file": "skins/black-and-wtf.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/dracula.yaml",
+    "kind": "skin.json",
+    "file": "skins/dracula.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/everforest-dark.yaml",
+    "kind": "skin.json",
+    "file": "skins/everforest-dark.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/everforest-light.yaml",
+    "kind": "skin.json",
+    "file": "skins/everforest-light.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/gruvbox-dark-hard.yaml",
+    "kind": "skin.json",
+    "file": "skins/gruvbox-dark-hard.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/gruvbox-dark.yaml",
+    "kind": "skin.json",
+    "file": "skins/gruvbox-dark.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/gruvbox-light-hard.yaml",
+    "kind": "skin.json",
+    "file": "skins/gruvbox-light-hard.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/gruvbox-light.yaml",
+    "kind": "skin.json",
+    "file": "skins/gruvbox-light.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/gruvbox-material-dark-hard.yaml",
+    "kind": "skin.json",
+    "file": "skins/gruvbox-material-dark-hard.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/gruvbox-material-dark-medium.yaml",
+    "kind": "skin.json",
+    "file": "skins/gruvbox-material-dark-medium.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/gruvbox-material-dark-soft.yaml",
+    "kind": "skin.json",
+    "file": "skins/gruvbox-material-dark-soft.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/gruvbox-material-light-hard.yaml",
+    "kind": "skin.json",
+    "file": "skins/gruvbox-material-light-hard.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/gruvbox-material-light-medium.yaml",
+    "kind": "skin.json",
+    "file": "skins/gruvbox-material-light-medium.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/gruvbox-material-light-soft.yaml",
+    "kind": "skin.json",
+    "file": "skins/gruvbox-material-light-soft.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/in-the-navy.yaml",
+    "kind": "skin.json",
+    "file": "skins/in-the-navy.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/kanagawa.yaml",
+    "kind": "skin.json",
+    "file": "skins/kanagawa.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/kiss.yaml",
+    "kind": "skin.json",
+    "file": "skins/kiss.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/modus-operandi-deuteranopia.yaml",
+    "kind": "skin.json",
+    "file": "skins/modus-operandi-deuteranopia.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/modus-operandi-tinted.yaml",
+    "kind": "skin.json",
+    "file": "skins/modus-operandi-tinted.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/modus-operandi-tritanopia.yaml",
+    "kind": "skin.json",
+    "file": "skins/modus-operandi-tritanopia.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/modus-operandi.yaml",
+    "kind": "skin.json",
+    "file": "skins/modus-operandi.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/modus-vivendi-deuteranopia.yaml",
+    "kind": "skin.json",
+    "file": "skins/modus-vivendi-deuteranopia.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/modus-vivendi-tinted.yaml",
+    "kind": "skin.json",
+    "file": "skins/modus-vivendi-tinted.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/modus-vivendi-tritanopia.yaml",
+    "kind": "skin.json",
+    "file": "skins/modus-vivendi-tritanopia.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/modus-vivendi.yaml",
+    "kind": "skin.json",
+    "file": "skins/modus-vivendi.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/monokai.yaml",
+    "kind": "skin.json",
+    "file": "skins/monokai.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/narsingh.yaml",
+    "kind": "skin.json",
+    "file": "skins/narsingh.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/nightfox.yaml",
+    "kind": "skin.json",
+    "file": "skins/nightfox.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/nord.yaml",
+    "kind": "skin.json",
+    "file": "skins/nord.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/one-dark.yaml",
+    "kind": "skin.json",
+    "file": "skins/one-dark.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/one-light.yaml",
+    "kind": "skin.json",
+    "file": "skins/one-light.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/red.yaml",
+    "kind": "skin.json",
+    "file": "skins/red.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/rose-pine-dawn.yaml",
+    "kind": "skin.json",
+    "file": "skins/rose-pine-dawn.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/rose-pine-moon.yaml",
+    "kind": "skin.json",
+    "file": "skins/rose-pine-moon.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/rose-pine.yaml",
+    "kind": "skin.json",
+    "file": "skins/rose-pine.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/snazzy.yaml",
+    "kind": "skin.json",
+    "file": "skins/snazzy.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/solarized-16.yaml",
+    "kind": "skin.json",
+    "file": "skins/solarized-16.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/solarized-dark.yaml",
+    "kind": "skin.json",
+    "file": "skins/solarized-dark.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/solarized-light.yaml",
+    "kind": "skin.json",
+    "file": "skins/solarized-light.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/stock.yaml",
+    "kind": "skin.json",
+    "file": "skins/stock.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/transparent.yaml",
+    "kind": "skin.json",
+    "file": "skins/transparent.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "skins/vercel.yaml",
+    "kind": "skin.json",
+    "file": "skins/vercel.yaml",
+    "valid": true,
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/ai-incident-investigation.yaml",
+    "kind": "plugins",
+    "file": "plugins/ai-incident-investigation.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/argo-rollouts-powershell.yaml",
+    "kind": "plugins",
+    "file": "plugins/argo-rollouts-powershell.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/argo-rollouts.yaml",
+    "kind": "plugins",
+    "file": "plugins/argo-rollouts.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/argo-workflows.yaml",
+    "kind": "plugins",
+    "file": "plugins/argo-workflows.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/argocd.yaml",
+    "kind": "plugins",
+    "file": "plugins/argocd.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/blame.yaml",
+    "kind": "plugins",
+    "file": "plugins/blame.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/carvel.yaml",
+    "kind": "plugins",
+    "file": "plugins/carvel.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/cert-manager.yaml",
+    "kind": "plugins",
+    "file": "plugins/cert-manager.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/cloudnative-pg.yaml",
+    "kind": "plugins",
+    "file": "plugins/cloudnative-pg.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/crd-wizard.yaml",
+    "kind": "plugins",
+    "file": "plugins/crd-wizard.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/crossplane.yaml",
+    "kind": "plugins",
+    "file": "plugins/crossplane.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/current-ctx-terminal.yaml",
+    "kind": "plugins",
+    "file": "plugins/current-ctx-terminal.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/debug-container.yaml",
+    "kind": "plugins",
+    "file": "plugins/debug-container.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/dive.yaml",
+    "kind": "plugins",
+    "file": "plugins/dive.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/dup.yaml",
+    "kind": "plugins",
+    "file": "plugins/dup.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/duplik8s.yaml",
+    "kind": "plugins",
+    "file": "plugins/duplik8s.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/eks-node-viewer.yaml",
+    "kind": "plugins",
+    "file": "plugins/eks-node-viewer.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/external-secrets.yaml",
+    "kind": "plugins",
+    "file": "plugins/external-secrets.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/flux.yaml",
+    "kind": "plugins",
+    "file": "plugins/flux.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/get-all-namespace-resources.yaml",
+    "kind": "plugins",
+    "file": "plugins/get-all-namespace-resources.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/get-all.yaml",
+    "kind": "plugins",
+    "file": "plugins/get-all.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/helm-default-values.yaml",
+    "kind": "plugins",
+    "file": "plugins/helm-default-values.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/helm-diff.yaml",
+    "kind": "plugins",
+    "file": "plugins/helm-diff.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/helm-purge.yaml",
+    "kind": "plugins",
+    "file": "plugins/helm-purge.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/helm-values.yaml",
+    "kind": "plugins",
+    "file": "plugins/helm-values.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/job-suspend.yaml",
+    "kind": "plugins",
+    "file": "plugins/job-suspend.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/k3d-root-shell.yaml",
+    "kind": "plugins",
+    "file": "plugins/k3d-root-shell.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/karpenter.yaml",
+    "kind": "plugins",
+    "file": "plugins/karpenter.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/keda-toggle.yaml",
+    "kind": "plugins",
+    "file": "plugins/keda-toggle.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/kube-metrics.yaml",
+    "kind": "plugins",
+    "file": "plugins/kube-metrics.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/kubectl-get-in-shell.yaml",
+    "kind": "plugins",
+    "file": "plugins/kubectl-get-in-shell.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/liveMigration.yaml",
+    "kind": "plugins",
+    "file": "plugins/liveMigration.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/log-bunyan.yaml",
+    "kind": "plugins",
+    "file": "plugins/log-bunyan.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/log-full.yaml",
+    "kind": "plugins",
+    "file": "plugins/log-full.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/log-hl.yaml",
+    "kind": "plugins",
+    "file": "plugins/log-hl.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/log-jq.yaml",
+    "kind": "plugins",
+    "file": "plugins/log-jq.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/log-lnav.yaml",
+    "kind": "plugins",
+    "file": "plugins/log-lnav.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/log-loki.yaml",
+    "kind": "plugins",
+    "file": "plugins/log-loki.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/log-stern.yaml",
+    "kind": "plugins",
+    "file": "plugins/log-stern.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/node-root-shell.yaml",
+    "kind": "plugins",
+    "file": "plugins/node-root-shell.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/openssl.yaml",
+    "kind": "plugins",
+    "file": "plugins/openssl.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/pvc-debug-container.yaml",
+    "kind": "plugins",
+    "file": "plugins/pvc-debug-container.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/pvc-resize.yaml",
+    "kind": "plugins",
+    "file": "plugins/pvc-resize.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/remove-finalizers.yaml",
+    "kind": "plugins",
+    "file": "plugins/remove-finalizers.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/resource-recommendations.yaml",
+    "kind": "plugins",
+    "file": "plugins/resource-recommendations.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/rm-ns.yaml",
+    "kind": "plugins",
+    "file": "plugins/rm-ns.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/scale-daemonsets.yaml",
+    "kind": "plugins",
+    "file": "plugins/scale-daemonsets.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/spark-operator.yaml",
+    "kind": "plugins",
+    "file": "plugins/spark-operator.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/start-alpine.yaml",
+    "kind": "plugins",
+    "file": "plugins/start-alpine.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/szero.yaml",
+    "kind": "plugins",
+    "file": "plugins/szero.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/tmux.yaml",
+    "kind": "plugins",
+    "file": "plugins/tmux.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/trace-dns.yaml",
+    "kind": "plugins",
+    "file": "plugins/trace-dns.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/vector-dev-top.yaml",
+    "kind": "plugins",
+    "file": "plugins/vector-dev-top.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  },
+  {
+    "name": "plugins/watch-events.yaml",
+    "kind": "plugins",
+    "file": "plugins/watch-events.yaml",
+    "valid": true,
+    "chosen": "plugins.json",
+    "yamlError": false,
+    "paths": [],
+    "messages": [],
+    "error": ""
+  }
+]

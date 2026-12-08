@@ -1,0 +1,1130 @@
+[
+  {
+    "in": "aliceblue",
+    "string": "#f0f8ff",
+    "hex": 15792383,
+    "invert": "#000000"
+  },
+  {
+    "in": "antiquewhite",
+    "string": "#faebd7",
+    "hex": 16444375,
+    "invert": "#040200"
+  },
+  {
+    "in": "aqua",
+    "string": "#00ffff",
+    "hex": 65535,
+    "invert": "#016464"
+  },
+  {
+    "in": "aquamarine",
+    "string": "#7fffd4",
+    "hex": 8388564,
+    "invert": "#014131"
+  },
+  {
+    "in": "azure",
+    "string": "#f0ffff",
+    "hex": 15794175,
+    "invert": "#000101"
+  },
+  {
+    "in": "beige",
+    "string": "#f5f5dc",
+    "hex": 16119260,
+    "invert": "#020200"
+  },
+  {
+    "in": "bisque",
+    "string": "#ffe4c4",
+    "hex": 16770244,
+    "invert": "#0d0500"
+  },
+  {
+    "in": "black",
+    "string": "#000000",
+    "hex": 0,
+    "invert": "#ffffff"
+  },
+  {
+    "in": "blanchedalmond",
+    "string": "#ffebcd",
+    "hex": 16772045,
+    "invert": "#080400"
+  },
+  {
+    "in": "blue",
+    "string": "#0000ff",
+    "hex": 255,
+    "invert": "#1f5bff"
+  },
+  {
+    "in": "blueviolet",
+    "string": "#8a2be2",
+    "hex": 9055202,
+    "invert": "#7600c9"
+  },
+  {
+    "in": "brown",
+    "string": "#a52a2a",
+    "hex": 10824234,
+    "invert": "#b23735"
+  },
+  {
+    "in": "burlywood",
+    "string": "#deb887",
+    "hex": 14596231,
+    "invert": "#201200"
+  },
+  {
+    "in": "cadetblue",
+    "string": "#5f9ea0",
+    "hex": 6266528,
+    "invert": "#014143"
+  },
+  {
+    "in": "chartreuse",
+    "string": "#7fff00",
+    "hex": 8388352,
+    "invert": "#2e6500"
+  },
+  {
+    "in": "chocolate",
+    "string": "#d2691e",
+    "hex": 13789470,
+    "invert": "#652c00"
+  },
+  {
+    "in": "coral",
+    "string": "#ff7f50",
+    "hex": 16744272,
+    "invert": "#481400"
+  },
+  {
+    "in": "cornflowerblue",
+    "string": "#6495ed",
+    "hex": 6591981,
+    "invert": "#012c7b"
+  },
+  {
+    "in": "cornsilk",
+    "string": "#fff8dc",
+    "hex": 16775388,
+    "invert": "#040300"
+  },
+  {
+    "in": "crimson",
+    "string": "#dc143c",
+    "hex": 14423100,
+    "invert": "#970124"
+  },
+  {
+    "in": "darkblue",
+    "string": "#00008b",
+    "hex": 139,
+    "invert": "#729fff"
+  },
+  {
+    "in": "darkcyan",
+    "string": "#008b8b",
+    "hex": 35723,
+    "invert": "#015a5a"
+  },
+  {
+    "in": "darkgoldenrod",
+    "string": "#b8860b",
+    "hex": 12092939,
+    "invert": "#4c3501"
+  },
+  {
+    "in": "darkgray",
+    "string": "#a9a9a9",
+    "hex": 11119017,
+    "invert": "#252525"
+  },
+  {
+    "in": "darkgreen",
+    "string": "#006400",
+    "hex": 25600,
+    "invert": "#378a33"
+  },
+  {
+    "in": "darkgrey",
+    "string": "#a9a9a9",
+    "hex": 11119017,
+    "invert": "#252525"
+  },
+  {
+    "in": "darkkhaki",
+    "string": "#bdb76b",
+    "hex": 12433259,
+    "invert": "#211e00"
+  },
+  {
+    "in": "darkmagenta",
+    "string": "#8b008b",
+    "hex": 9109643,
+    "invert": "#ae35ad"
+  },
+  {
+    "in": "darkolivegreen",
+    "string": "#556b2f",
+    "hex": 5597999,
+    "invert": "#576e32"
+  },
+  {
+    "in": "darkorange",
+    "string": "#ff8c00",
+    "hex": 16747520,
+    "invert": "#643401"
+  },
+  {
+    "in": "darkorchid",
+    "string": "#9932cc",
+    "hex": 10040012,
+    "invert": "#8005b0"
+  },
+  {
+    "in": "darkred",
+    "string": "#8b0000",
+    "hex": 9109504,
+    "invert": "#d05142"
+  },
+  {
+    "in": "darksalmon",
+    "string": "#e9967a",
+    "hex": 15308410,
+    "invert": "#3f0f00"
+  },
+  {
+    "in": "darkseagreen",
+    "string": "#8fbc8f",
+    "hex": 9419919,
+    "invert": "#002a05"
+  },
+  {
+    "in": "darkslateblue",
+    "string": "#483d8b",
+    "hex": 4734347,
+    "invert": "#776fc2"
+  },
+  {
+    "in": "darkslategray",
+    "string": "#2f4f4f",
+    "hex": 3100495,
+    "invert": "#658787"
+  },
+  {
+    "in": "darkslategrey",
+    "string": "#2f4f4f",
+    "hex": 3100495,
+    "invert": "#658787"
+  },
+  {
+    "in": "darkturquoise",
+    "string": "#00ced1",
+    "hex": 52945,
+    "invert": "#025253"
+  },
+  {
+    "in": "darkviolet",
+    "string": "#9400d3",
+    "hex": 9699539,
+    "invert": "#8801c3"
+  },
+  {
+    "in": "deeppink",
+    "string": "#ff1493",
+    "hex": 16716947,
+    "invert": "#6c003a"
+  },
+  {
+    "in": "deepskyblue",
+    "string": "#00bfff",
+    "hex": 49151,
+    "invert": "#004a66"
+  },
+  {
+    "in": "dimgray",
+    "string": "#696969",
+    "hex": 6908265,
+    "invert": "#5d5d5d"
+  },
+  {
+    "in": "dimgrey",
+    "string": "#696969",
+    "hex": 6908265,
+    "invert": "#5d5d5d"
+  },
+  {
+    "in": "dodgerblue",
+    "string": "#1e90ff",
+    "hex": 2003199,
+    "invert": "#003a70"
+  },
+  {
+    "in": "firebrick",
+    "string": "#b22222",
+    "hex": 11674146,
+    "invert": "#b42524"
+  },
+  {
+    "in": "floralwhite",
+    "string": "#fffaf0",
+    "hex": 16775920,
+    "invert": "#000000"
+  },
+  {
+    "in": "forestgreen",
+    "string": "#228b22",
+    "hex": 2263842,
+    "invert": "#016606"
+  },
+  {
+    "in": "fuchsia",
+    "string": "#ff00ff",
+    "hex": 16711935,
+    "invert": "#660166"
+  },
+  {
+    "in": "gainsboro",
+    "string": "#dcdcdc",
+    "hex": 14474460,
+    "invert": "#040404"
+  },
+  {
+    "in": "ghostwhite",
+    "string": "#f8f8ff",
+    "hex": 16316671,
+    "invert": "#000000"
+  },
+  {
+    "in": "gold",
+    "string": "#ffd700",
+    "hex": 16766720,
+    "invert": "#665500"
+  },
+  {
+    "in": "goldenrod",
+    "string": "#daa520",
+    "hex": 14329120,
+    "invert": "#4f3900"
+  },
+  {
+    "in": "gray",
+    "string": "#808080",
+    "hex": 8421504,
+    "invert": "#484848"
+  },
+  {
+    "in": "green",
+    "string": "#008000",
+    "hex": 32768,
+    "invert": "#007300"
+  },
+  {
+    "in": "greenyellow",
+    "string": "#adff2f",
+    "hex": 11403055,
+    "invert": "#3b5d01"
+  },
+  {
+    "in": "grey",
+    "string": "#808080",
+    "hex": 8421504,
+    "invert": "#484848"
+  },
+  {
+    "in": "honeydew",
+    "string": "#f0fff0",
+    "hex": 15794160,
+    "invert": "#000000"
+  },
+  {
+    "in": "hotpink",
+    "string": "#ff69b4",
+    "hex": 16738740,
+    "invert": "#4b002c"
+  },
+  {
+    "in": "indianred",
+    "string": "#cd5c5c",
+    "hex": 13458524,
+    "invert": "#7f0f1d"
+  },
+  {
+    "in": "indigo",
+    "string": "#4b0082",
+    "hex": 4915330,
+    "invert": "#a773ed"
+  },
+  {
+    "in": "ivory",
+    "string": "#fffff0",
+    "hex": 16777200,
+    "invert": "#010100"
+  },
+  {
+    "in": "khaki",
+    "string": "#f0e68c",
+    "hex": 15787660,
+    "invert": "#2d2900"
+  },
+  {
+    "in": "lavender",
+    "string": "#e6e6fa",
+    "hex": 15132410,
+    "invert": "#010105"
+  },
+  {
+    "in": "lavenderblush",
+    "string": "#fff0f5",
+    "hex": 16773365,
+    "invert": "#000000"
+  },
+  {
+    "in": "lawngreen",
+    "string": "#7cfc00",
+    "hex": 8190976,
+    "invert": "#2d6400"
+  },
+  {
+    "in": "lemonchiffon",
+    "string": "#fffacd",
+    "hex": 16775885,
+    "invert": "#0c0a00"
+  },
+  {
+    "in": "lightblue",
+    "string": "#add8e6",
+    "hex": 11393254,
+    "invert": "#000c11"
+  },
+  {
+    "in": "lightcoral",
+    "string": "#f08080",
+    "hex": 15761536,
+    "invert": "#51000e"
+  },
+  {
+    "in": "lightcyan",
+    "string": "#e0ffff",
+    "hex": 14745599,
+    "invert": "#000505"
+  },
+  {
+    "in": "lightgoldenrodyellow",
+    "string": "#fafad2",
+    "hex": 16448210,
+    "invert": "#070700"
+  },
+  {
+    "in": "lightgray",
+    "string": "#d3d3d3",
+    "hex": 13882323,
+    "invert": "#080808"
+  },
+  {
+    "in": "lightgreen",
+    "string": "#90ee90",
+    "hex": 9498256,
+    "invert": "#002803"
+  },
+  {
+    "in": "lightgrey",
+    "string": "#d3d3d3",
+    "hex": 13882323,
+    "invert": "#080808"
+  },
+  {
+    "in": "lightpink",
+    "string": "#ffb6c1",
+    "hex": 16758465,
+    "invert": "#1f0007"
+  },
+  {
+    "in": "lightsalmon",
+    "string": "#ffa07a",
+    "hex": 16752762,
+    "invert": "#310d00"
+  },
+  {
+    "in": "lightseagreen",
+    "string": "#20b2aa",
+    "hex": 2142890,
+    "invert": "#00413e"
+  },
+  {
+    "in": "lightskyblue",
+    "string": "#87cefa",
+    "hex": 8900346,
+    "invert": "#001d2e"
+  },
+  {
+    "in": "lightslategray",
+    "string": "#778899",
+    "hex": 7833753,
+    "invert": "#354453"
+  },
+  {
+    "in": "lightslategrey",
+    "string": "#778899",
+    "hex": 7833753,
+    "invert": "#354453"
+  },
+  {
+    "in": "lightsteelblue",
+    "string": "#b0c4de",
+    "hex": 11584734,
+    "invert": "#051326"
+  },
+  {
+    "in": "lightyellow",
+    "string": "#ffffe0",
+    "hex": 16777184,
+    "invert": "#040300"
+  },
+  {
+    "in": "lime",
+    "string": "#00ff00",
+    "hex": 65280,
+    "invert": "#006600"
+  },
+  {
+    "in": "limegreen",
+    "string": "#32cd32",
+    "hex": 3329330,
+    "invert": "#014803"
+  },
+  {
+    "in": "linen",
+    "string": "#faf0e6",
+    "hex": 16445670,
+    "invert": "#000000"
+  },
+  {
+    "in": "maroon",
+    "string": "#800000",
+    "hex": 8388608,
+    "invert": "#d45c4d"
+  },
+  {
+    "in": "mediumaquamarine",
+    "string": "#66cdaa",
+    "hex": 6737322,
+    "invert": "#013225"
+  },
+  {
+    "in": "mediumblue",
+    "string": "#0000cd",
+    "hex": 205,
+    "invert": "#437aff"
+  },
+  {
+    "in": "mediumorchid",
+    "string": "#ba55d3",
+    "hex": 12211667,
+    "invert": "#66017b"
+  },
+  {
+    "in": "mediumpurple",
+    "string": "#9370db",
+    "hex": 9662683,
+    "invert": "#4c2288"
+  },
+  {
+    "in": "mediumseagreen",
+    "string": "#3cb371",
+    "hex": 3978097,
+    "invert": "#013d20"
+  },
+  {
+    "in": "mediumslateblue",
+    "string": "#7b68ee",
+    "hex": 8087790,
+    "invert": "#4522a7"
+  },
+  {
+    "in": "mediumspringgreen",
+    "string": "#00fa9a",
+    "hex": 64154,
+    "invert": "#00643b"
+  },
+  {
+    "in": "mediumturquoise",
+    "string": "#48d1cc",
+    "hex": 4772300,
+    "invert": "#014240"
+  },
+  {
+    "in": "mediumvioletred",
+    "string": "#c71585",
+    "hex": 13047173,
+    "invert": "#970163"
+  },
+  {
+    "in": "midnightblue",
+    "string": "#191970",
+    "hex": 1644912,
+    "invert": "#859afb"
+  },
+  {
+    "in": "mintcream",
+    "string": "#f5fffa",
+    "hex": 16121850,
+    "invert": "#000000"
+  },
+  {
+    "in": "mistyrose",
+    "string": "#ffe4e1",
+    "hex": 16770273,
+    "invert": "#030000"
+  },
+  {
+    "in": "moccasin",
+    "string": "#ffe4b5",
+    "hex": 16770229,
+    "invert": "#170e00"
+  },
+  {
+    "in": "navajowhite",
+    "string": "#ffdead",
+    "hex": 16768685,
+    "invert": "#1c1000"
+  },
+  {
+    "in": "navy",
+    "string": "#000080",
+    "hex": 128,
+    "invert": "#7aa5ff"
+  },
+  {
+    "in": "oldlace",
+    "string": "#fdf5e6",
+    "hex": 16643558,
+    "invert": "#010100"
+  },
+  {
+    "in": "olive",
+    "string": "#808000",
+    "hex": 8421376,
+    "invert": "#515100"
+  },
+  {
+    "in": "olivedrab",
+    "string": "#6b8e23",
+    "hex": 7048739,
+    "invert": "#3a5100"
+  },
+  {
+    "in": "orange",
+    "string": "#ffa500",
+    "hex": 16753920,
+    "invert": "#674001"
+  },
+  {
+    "in": "orangered",
+    "string": "#ff4500",
+    "hex": 16729344,
+    "invert": "#671600"
+  },
+  {
+    "in": "orchid",
+    "string": "#da70d6",
+    "hex": 14315734,
+    "invert": "#4e014e"
+  },
+  {
+    "in": "palegoldenrod",
+    "string": "#eee8aa",
+    "hex": 15657130,
+    "invert": "#191600"
+  },
+  {
+    "in": "palegreen",
+    "string": "#98fb98",
+    "hex": 10025880,
+    "invert": "#002d04"
+  },
+  {
+    "in": "paleturquoise",
+    "string": "#afeeee",
+    "hex": 11529966,
+    "invert": "#001919"
+  },
+  {
+    "in": "palevioletred",
+    "string": "#db7093",
+    "hex": 14381203,
+    "invert": "#620130"
+  },
+  {
+    "in": "papayawhip",
+    "string": "#ffefd5",
+    "hex": 16773077,
+    "invert": "#060300"
+  },
+  {
+    "in": "peachpuff",
+    "string": "#ffdab9",
+    "hex": 16767673,
+    "invert": "#120600"
+  },
+  {
+    "in": "peru",
+    "string": "#cd853f",
+    "hex": 13468991,
+    "invert": "#4d2901"
+  },
+  {
+    "in": "pink",
+    "string": "#ffc0cb",
+    "hex": 16761035,
+    "invert": "#170005"
+  },
+  {
+    "in": "plum",
+    "string": "#dda0dd",
+    "hex": 14524637,
+    "invert": "#2f0031"
+  },
+  {
+    "in": "powderblue",
+    "string": "#b0e0e6",
+    "hex": 11591910,
+    "invert": "#000f11"
+  },
+  {
+    "in": "purple",
+    "string": "#800080",
+    "hex": 8388736,
+    "invert": "#b444b2"
+  },
+  {
+    "in": "rebeccapurple",
+    "string": "#663399",
+    "hex": 6697881,
+    "invert": "#8957c0"
+  },
+  {
+    "in": "red",
+    "string": "#ff0000",
+    "hex": 16711680,
+    "invert": "#7e0000"
+  },
+  {
+    "in": "rosybrown",
+    "string": "#bc8f8f",
+    "hex": 12357519,
+    "invert": "#472325"
+  },
+  {
+    "in": "royalblue",
+    "string": "#4169e1",
+    "hex": 4286945,
+    "invert": "#2343b8"
+  },
+  {
+    "in": "saddlebrown",
+    "string": "#8b4513",
+    "hex": 9127187,
+    "invert": "#9e5627"
+  },
+  {
+    "in": "salmon",
+    "string": "#fa8072",
+    "hex": 16416882,
+    "invert": "#4d0002"
+  },
+  {
+    "in": "sandybrown",
+    "string": "#f4a460",
+    "hex": 16032864,
+    "invert": "#3e1f00"
+  },
+  {
+    "in": "seagreen",
+    "string": "#2e8b57",
+    "hex": 3050327,
+    "invert": "#016135"
+  },
+  {
+    "in": "seashell",
+    "string": "#fff5ee",
+    "hex": 16774638,
+    "invert": "#000000"
+  },
+  {
+    "in": "sienna",
+    "string": "#a0522d",
+    "hex": 10506797,
+    "invert": "#8f431d"
+  },
+  {
+    "in": "silver",
+    "string": "#c0c0c0",
+    "hex": 12632256,
+    "invert": "#141414"
+  },
+  {
+    "in": "skyblue",
+    "string": "#87ceeb",
+    "hex": 8900331,
+    "invert": "#00202b"
+  },
+  {
+    "in": "slateblue",
+    "string": "#6a5acd",
+    "hex": 6970061,
+    "invert": "#533fb0"
+  },
+  {
+    "in": "slategray",
+    "string": "#708090",
+    "hex": 7372944,
+    "invert": "#3d4b5a"
+  },
+  {
+    "in": "slategrey",
+    "string": "#708090",
+    "hex": 7372944,
+    "invert": "#3d4b5a"
+  },
+  {
+    "in": "snow",
+    "string": "#fffafa",
+    "hex": 16775930,
+    "invert": "#000000"
+  },
+  {
+    "in": "springgreen",
+    "string": "#00ff7f",
+    "hex": 65407,
+    "invert": "#00662f"
+  },
+  {
+    "in": "steelblue",
+    "string": "#4682b4",
+    "hex": 4620980,
+    "invert": "#0b4e7d"
+  },
+  {
+    "in": "tan",
+    "string": "#d2b48c",
+    "hex": 13808780,
+    "invert": "#251600"
+  },
+  {
+    "in": "teal",
+    "string": "#008080",
+    "hex": 32896,
+    "invert": "#026464"
+  },
+  {
+    "in": "thistle",
+    "string": "#d8bfd8",
+    "hex": 14204888,
+    "invert": "#180719"
+  },
+  {
+    "in": "tomato",
+    "string": "#ff6347",
+    "hex": 16737095,
+    "invert": "#5b0a00"
+  },
+  {
+    "in": "turquoise",
+    "string": "#40e0d0",
+    "hex": 4251856,
+    "invert": "#004d46"
+  },
+  {
+    "in": "violet",
+    "string": "#ee82ee",
+    "hex": 15631086,
+    "invert": "#370039"
+  },
+  {
+    "in": "wheat",
+    "string": "#f5deb3",
+    "hex": 16113331,
+    "invert": "#140c00"
+  },
+  {
+    "in": "white",
+    "string": "#ffffff",
+    "hex": 16777215,
+    "invert": "#000000"
+  },
+  {
+    "in": "whitesmoke",
+    "string": "#f5f5f5",
+    "hex": 16119285,
+    "invert": "#000000"
+  },
+  {
+    "in": "yellow",
+    "string": "#ffff00",
+    "hex": 16776960,
+    "invert": "#656501"
+  },
+  {
+    "in": "yellowgreen",
+    "string": "#9acd32",
+    "hex": 10145074,
+    "invert": "#314700"
+  },
+  {
+    "in": "",
+    "string": "-",
+    "hex": -1,
+    "invert": ""
+  },
+  {
+    "in": "default",
+    "string": "-",
+    "hex": -1,
+    "invert": "default"
+  },
+  {
+    "in": "-",
+    "string": "-",
+    "hex": -1,
+    "invert": "-"
+  },
+  {
+    "in": "transparent",
+    "string": "-",
+    "hex": -1,
+    "invert": "transparent"
+  },
+  {
+    "in": "Red",
+    "string": "-",
+    "hex": -1,
+    "invert": "Red"
+  },
+  {
+    "in": "RED",
+    "string": "-",
+    "hex": -1,
+    "invert": "RED"
+  },
+  {
+    "in": " red",
+    "string": "-",
+    "hex": -1,
+    "invert": " red"
+  },
+  {
+    "in": "blue ",
+    "string": "-",
+    "hex": -1,
+    "invert": "blue "
+  },
+  {
+    "in": "#000000",
+    "string": "#000000",
+    "hex": 0,
+    "invert": "#ffffff"
+  },
+  {
+    "in": "#ffffff",
+    "string": "#ffffff",
+    "hex": 16777215,
+    "invert": "#000000"
+  },
+  {
+    "in": "#FFFFFF",
+    "string": "#FFFFFF",
+    "hex": 16777215,
+    "invert": "#000000"
+  },
+  {
+    "in": "#ff0000",
+    "string": "#ff0000",
+    "hex": 16711680,
+    "invert": "#7e0000"
+  },
+  {
+    "in": "#00ff00",
+    "string": "#00ff00",
+    "hex": 65280,
+    "invert": "#006600"
+  },
+  {
+    "in": "#0000ff",
+    "string": "#0000ff",
+    "hex": 255,
+    "invert": "#1f5bff"
+  },
+  {
+    "in": "#808080",
+    "string": "#808080",
+    "hex": 8421504,
+    "invert": "#484848"
+  },
+  {
+    "in": "#5f9ea0",
+    "string": "#5f9ea0",
+    "hex": 6266528,
+    "invert": "#014143"
+  },
+  {
+    "in": "#123456",
+    "string": "#123456",
+    "hex": 1193046,
+    "invert": "#779cc4"
+  },
+  {
+    "in": "#abcdef",
+    "string": "#abcdef",
+    "hex": 11259375,
+    "invert": "#000f20"
+  },
+  {
+    "in": "#AbCdEf",
+    "string": "#AbCdEf",
+    "hex": 11259375,
+    "invert": "#000f20"
+  },
+  {
+    "in": "#fedcba",
+    "string": "#fedcba",
+    "hex": 16702650,
+    "invert": "#100600"
+  },
+  {
+    "in": "#010101",
+    "string": "#010101",
+    "hex": 65793,
+    "invert": "#e9e9e9"
+  },
+  {
+    "in": "#fefefe",
+    "string": "#fefefe",
+    "hex": 16711422,
+    "invert": "#000000"
+  },
+  {
+    "in": "#7f7f7f",
+    "string": "#7f7f7f",
+    "hex": 8355711,
+    "invert": "#484848"
+  },
+  {
+    "in": "#ff8800",
+    "string": "#ff8800",
+    "hex": 16746496,
+    "invert": "#643200"
+  },
+  {
+    "in": "#00ffff",
+    "string": "#00ffff",
+    "hex": 65535,
+    "invert": "#016464"
+  },
+  {
+    "in": "#ff00ff",
+    "string": "#ff00ff",
+    "hex": 16711935,
+    "invert": "#660166"
+  },
+  {
+    "in": "#ffff00",
+    "string": "#ffff00",
+    "hex": 16776960,
+    "invert": "#656501"
+  },
+  {
+    "in": "#330033",
+    "string": "#330033",
+    "hex": 3342387,
+    "invert": "#da9ed7"
+  },
+  {
+    "in": "#ccffcc",
+    "string": "#ccffcc",
+    "hex": 13434828,
+    "invert": "#000d01"
+  },
+  {
+    "in": "#abc",
+    "string": "-",
+    "hex": -1,
+    "invert": "#abc"
+  },
+  {
+    "in": "#zzzzzz",
+    "string": "#zzzzzz",
+    "hex": -1,
+    "invert": "#zzzzzz"
+  },
+  {
+    "in": "#-00001",
+    "string": "#-00001",
+    "hex": 16777215,
+    "invert": "#000000"
+  },
+  {
+    "in": "#+fffff",
+    "string": "#+fffff",
+    "hex": 1048575,
+    "invert": "#016364"
+  },
+  {
+    "in": "#1234567",
+    "string": "-",
+    "hex": -1,
+    "invert": "#1234567"
+  },
+  {
+    "in": "123456",
+    "string": "-",
+    "hex": -1,
+    "invert": "123456"
+  },
+  {
+    "in": "#12345",
+    "string": "-",
+    "hex": -1,
+    "invert": "#12345"
+  },
+  {
+    "in": "color1",
+    "string": "-",
+    "hex": -1,
+    "invert": "color1"
+  },
+  {
+    "in": "color255",
+    "string": "-",
+    "hex": -1,
+    "invert": "color255"
+  },
+  {
+    "in": "reset",
+    "string": "-",
+    "hex": -1,
+    "invert": "reset"
+  },
+  {
+    "in": "none",
+    "string": "-",
+    "hex": -1,
+    "invert": "none"
+  },
+  {
+    "in": "black",
+    "string": "#000000",
+    "hex": 0,
+    "invert": "#ffffff"
+  },
+  {
+    "in": "white",
+    "string": "#ffffff",
+    "hex": 16777215,
+    "invert": "#000000"
+  }
+]

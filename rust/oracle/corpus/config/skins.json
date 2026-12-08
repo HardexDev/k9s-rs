@@ -1,0 +1,13 @@
+[
+  {"name": "partial-body", "yaml": "k9s:\n  body:\n    fgColor: '#ff0000'\n    bgColor: default\n"},
+  {"name": "anchors", "yaml": "fg: &fg dodgerblue\nbg: &bg '#112233'\nk9s:\n  body:\n    fgColor: *fg\n    bgColor: *bg\n  frame:\n    border:\n      fgColor: *fg\n      focusColor: *bg\n    menu:\n      fgStyle: bold\n"},
+  {"name": "charts-colors", "yaml": "k9s:\n  views:\n    charts:\n      defaultDialColors: [red, blue]\n      resourceColors:\n        gpu: ['#00ff00', '#000000']\n        cpu: [white]\n"},
+  {"name": "charts-null-resources", "yaml": "k9s:\n  views:\n    charts:\n      resourceColors: ~\n      defaultChartColors: ~\n"},
+  {"name": "null-sections", "yaml": "k9s:\n  body: ~\n  prompt:\n    fgColor: ~\n"},
+  {"name": "schema-error", "yaml": "k9s:\n  body:\n    fgColor: 12\n"},
+  {"name": "unknown-section", "yaml": "k9s:\n  bogus: {}\n"},
+  {"name": "syntax-error", "yaml": "k9s: [\n"},
+  {"name": "empty", "yaml": ""},
+  {"name": "menu-styles", "yaml": "k9s:\n  frame:\n    menu:\n      fgStyle: dim\n      fgColor: transparent\n      keyColor: '-'\n"},
+  {"name": "odd-colors", "yaml": "k9s:\n  body:\n    fgColor: '#fff'\n    bgColor: '#GGHHII'\n    logoColor: '#7fffffff'\n    logoColorMsg: Red\n    logoColorInfo: ''\n"}
+]

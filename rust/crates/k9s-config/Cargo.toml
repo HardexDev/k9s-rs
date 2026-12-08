@@ -1,0 +1,25 @@
+[package]
+name = "k9s-config"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+k9s-cmd = { path = "../k9s-cmd" }
+jsonschema = { version = "0.65", default-features = false }
+regex = "1"
+serde_json = "1"
+serde-saphyr = "3"
+thiserror = "2"
+tracing = "0.1"
+walkdir = "2"
+
+[dev-dependencies]
+k9s-cmd = { path = "../k9s-cmd" }
+tempfile = "3"
+walkdir = "2"
+
+[lints]
+workspace = true

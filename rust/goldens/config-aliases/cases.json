@@ -1,0 +1,2122 @@
+[
+  {
+    "aliases": {
+      "aliases": {
+        "?": "help",
+        "Q": "quit",
+        "a": "aliases",
+        "alias": "aliases",
+        "aliases": "aliases",
+        "bench": "benchmarks",
+        "benchmark": "benchmarks",
+        "benchmarks": "benchmarks",
+        "chart": "helm",
+        "charts": "helm",
+        "context": "contexts",
+        "contexts": "contexts",
+        "cr": "clusterroles",
+        "crb": "clusterrolebindings",
+        "ctx": "contexts",
+        "d": "dirs",
+        "dir": "dirs",
+        "dirs": "dirs",
+        "dp": "deployments",
+        "group": "groups",
+        "groups": "groups",
+        "grp": "groups",
+        "h": "help",
+        "helm": "helm",
+        "help": "help",
+        "hm": "helm",
+        "hz": "pulses",
+        "jo": "jobs",
+        "np": "networkpolicies",
+        "pf": "portforwards",
+        "portforward": "portforwards",
+        "portforwards": "portforwards",
+        "pu": "pulses",
+        "pulse": "pulses",
+        "pulses": "pulses",
+        "q": "quit",
+        "q!": "quit",
+        "qa": "quit",
+        "quit": "quit",
+        "rb": "rolebindings",
+        "ro": "roles",
+        "screendump": "screendumps",
+        "screendumps": "screendumps",
+        "sd": "screendumps",
+        "sec": "v1/secrets",
+        "user": "users",
+        "users": "users",
+        "usr": "users",
+        "wk": "workloads",
+        "workload": "workloads",
+        "workloads": "workloads",
+        "x": "xrays",
+        "xray": "xrays",
+        "xrays": "xrays"
+      }
+    },
+    "aliasesFor": {},
+    "error": false,
+    "name": "defaults-only",
+    "resolve": [
+      {
+        "cmd": "quit",
+        "gvr": "quit",
+        "in": "q",
+        "line": "quit",
+        "ok": true
+      },
+      {
+        "cmd": "contexts",
+        "gvr": "contexts",
+        "in": "ctx",
+        "line": "contexts",
+        "ok": true
+      },
+      {
+        "cmd": "portforwards",
+        "gvr": "portforwards",
+        "in": "pf",
+        "line": "portforwards",
+        "ok": true
+      },
+      {
+        "cmd": "xrays",
+        "gvr": "xrays",
+        "in": "x",
+        "line": "xrays",
+        "ok": true
+      },
+      {
+        "cmd": "pods",
+        "gvr": null,
+        "in": "pods",
+        "line": "pods",
+        "ok": false
+      },
+      {
+        "cmd": "help",
+        "gvr": "help",
+        "in": "h",
+        "line": "help",
+        "ok": true
+      }
+    ],
+    "shortNames": {
+      "aliases": [
+        "a",
+        "alias",
+        "aliases"
+      ],
+      "benchmarks": [
+        "bench",
+        "benchmark",
+        "benchmarks"
+      ],
+      "clusterrolebindings": [
+        "crb"
+      ],
+      "clusterroles": [
+        "cr"
+      ],
+      "contexts": [
+        "context",
+        "contexts",
+        "ctx"
+      ],
+      "deployments": [
+        "dp"
+      ],
+      "dirs": [
+        "d",
+        "dir",
+        "dirs"
+      ],
+      "groups": [
+        "group",
+        "groups",
+        "grp"
+      ],
+      "helm": [
+        "chart",
+        "charts",
+        "helm",
+        "hm"
+      ],
+      "help": [
+        "?",
+        "h",
+        "help"
+      ],
+      "jobs": [
+        "jo"
+      ],
+      "networkpolicies": [
+        "np"
+      ],
+      "portforwards": [
+        "pf",
+        "portforward",
+        "portforwards"
+      ],
+      "pulses": [
+        "hz",
+        "pu",
+        "pulse",
+        "pulses"
+      ],
+      "quit": [
+        "Q",
+        "q",
+        "q!",
+        "qa",
+        "quit"
+      ],
+      "rolebindings": [
+        "rb"
+      ],
+      "roles": [
+        "ro"
+      ],
+      "screendumps": [
+        "screendump",
+        "screendumps",
+        "sd"
+      ],
+      "users": [
+        "user",
+        "users",
+        "usr"
+      ],
+      "v1/secrets": [
+        "sec"
+      ],
+      "workloads": [
+        "wk",
+        "workload",
+        "workloads"
+      ],
+      "xrays": [
+        "x",
+        "xray",
+        "xrays"
+      ]
+    },
+    "tree": {
+      "cfg": "d0744",
+      "cfg/aliases.yaml": "f0600:155",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "aliases": {
+      "aliases": {
+        "?": "help",
+        "Q": "quit",
+        "a": "aliases",
+        "alias": "aliases",
+        "aliases": "aliases",
+        "bench": "benchmarks",
+        "benchmark": "benchmarks",
+        "benchmarks": "benchmarks",
+        "chart": "helm",
+        "charts": "helm",
+        "context": "contexts",
+        "contexts": "contexts",
+        "cr": "clusterroles",
+        "crb": "clusterrolebindings",
+        "ctx": "contexts",
+        "d": "dirs",
+        "dir": "dirs",
+        "dirs": "dirs",
+        "dp": "deployments",
+        "group": "groups",
+        "groups": "groups",
+        "grp": "groups",
+        "h": "help",
+        "helm": "helm",
+        "help": "help",
+        "hm": "helm",
+        "hz": "pulses",
+        "jo": "jobs",
+        "np": "networkpolicies",
+        "pf": "portforwards",
+        "portforward": "portforwards",
+        "portforwards": "portforwards",
+        "pu": "pulses",
+        "pulse": "pulses",
+        "pulses": "pulses",
+        "q": "quit",
+        "q!": "quit",
+        "qa": "quit",
+        "quit": "quit",
+        "rb": "rolebindings",
+        "ro": "roles",
+        "screendump": "screendumps",
+        "screendumps": "screendumps",
+        "sd": "screendumps",
+        "sec": "v1/secrets",
+        "user": "users",
+        "users": "users",
+        "usr": "users",
+        "wk": "workloads",
+        "workload": "workloads",
+        "workloads": "workloads",
+        "x": "xrays",
+        "xray": "xrays",
+        "xrays": "xrays"
+      }
+    },
+    "aliasesFor": {},
+    "error": false,
+    "name": "global-template",
+    "resolve": [
+      {
+        "cmd": "dp",
+        "gvr": null,
+        "in": "dp",
+        "line": "dp",
+        "ok": false
+      },
+      {
+        "cmd": "v1/secrets",
+        "gvr": "v1/secrets",
+        "in": "sec",
+        "line": "v1/secrets",
+        "ok": true
+      },
+      {
+        "cmd": "jo",
+        "gvr": null,
+        "in": "jo",
+        "line": "jo",
+        "ok": false
+      },
+      {
+        "cmd": "crb",
+        "gvr": null,
+        "in": "crb",
+        "line": "crb",
+        "ok": false
+      },
+      {
+        "cmd": "cr",
+        "gvr": null,
+        "in": "cr",
+        "line": "cr",
+        "ok": false
+      },
+      {
+        "cmd": "rb",
+        "gvr": null,
+        "in": "rb",
+        "line": "rb",
+        "ok": false
+      },
+      {
+        "cmd": "np",
+        "gvr": null,
+        "in": "np",
+        "line": "np",
+        "ok": false
+      },
+      {
+        "cmd": "ro",
+        "gvr": null,
+        "in": "ro",
+        "line": "ro",
+        "ok": false
+      },
+      {
+        "cmd": "fred",
+        "gvr": null,
+        "in": "fred",
+        "line": "fred",
+        "ok": false
+      }
+    ],
+    "shortNames": {
+      "aliases": [
+        "a",
+        "alias",
+        "aliases"
+      ],
+      "benchmarks": [
+        "bench",
+        "benchmark",
+        "benchmarks"
+      ],
+      "clusterrolebindings": [
+        "crb"
+      ],
+      "clusterroles": [
+        "cr"
+      ],
+      "contexts": [
+        "context",
+        "contexts",
+        "ctx"
+      ],
+      "deployments": [
+        "dp"
+      ],
+      "dirs": [
+        "d",
+        "dir",
+        "dirs"
+      ],
+      "groups": [
+        "group",
+        "groups",
+        "grp"
+      ],
+      "helm": [
+        "chart",
+        "charts",
+        "helm",
+        "hm"
+      ],
+      "help": [
+        "?",
+        "h",
+        "help"
+      ],
+      "jobs": [
+        "jo"
+      ],
+      "networkpolicies": [
+        "np"
+      ],
+      "portforwards": [
+        "pf",
+        "portforward",
+        "portforwards"
+      ],
+      "pulses": [
+        "hz",
+        "pu",
+        "pulse",
+        "pulses"
+      ],
+      "quit": [
+        "Q",
+        "q",
+        "q!",
+        "qa",
+        "quit"
+      ],
+      "rolebindings": [
+        "rb"
+      ],
+      "roles": [
+        "ro"
+      ],
+      "screendumps": [
+        "screendump",
+        "screendumps",
+        "sd"
+      ],
+      "users": [
+        "user",
+        "users",
+        "usr"
+      ],
+      "v1/secrets": [
+        "sec"
+      ],
+      "workloads": [
+        "wk",
+        "workload",
+        "workloads"
+      ],
+      "xrays": [
+        "x",
+        "xray",
+        "xrays"
+      ]
+    },
+    "tree": {
+      "cfg": "d0744",
+      "cfg/aliases.yaml": "f0600:155",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "aliases": {
+      "aliases": {
+        "?": "help",
+        "Q": "quit",
+        "a": "aliases",
+        "alias": "aliases",
+        "aliases": "aliases",
+        "bench": "benchmarks",
+        "benchmark": "benchmarks",
+        "benchmarks": "benchmarks",
+        "chain": "ns-pods app=fred",
+        "chart": "helm",
+        "charts": "helm",
+        "context": "contexts",
+        "contexts": "contexts",
+        "ctx": "contexts",
+        "d": "dirs",
+        "dir": "dirs",
+        "dirs": "dirs",
+        "dp": "apps/v1/deployments",
+        "fred": "pp",
+        "group": "groups",
+        "groups": "groups",
+        "grp": "groups",
+        "h": "help",
+        "helm": "helm",
+        "help": "help",
+        "hm": "helm",
+        "hz": "pulses",
+        "ns-pods": "pp -n kube-system",
+        "pf": "portforwards",
+        "portforward": "portforwards",
+        "portforwards": "portforwards",
+        "pp": "v1/services",
+        "pu": "pulses",
+        "pulse": "pulses",
+        "pulses": "pulses",
+        "q": "quit",
+        "q!": "quit",
+        "qa": "quit",
+        "quit": "quit",
+        "screendump": "screendumps",
+        "screendumps": "screendumps",
+        "sd": "screendumps",
+        "user": "users",
+        "users": "users",
+        "usr": "users",
+        "wk": "workloads",
+        "workload": "workloads",
+        "workloads": "workloads",
+        "x": "xrays",
+        "xray": "xrays",
+        "xrays": "xrays"
+      }
+    },
+    "aliasesFor": {
+      "apps/v1/deployments": [
+        "dp"
+      ],
+      "contexts": [
+        "context",
+        "contexts",
+        "ctx"
+      ],
+      "v1/pods": [],
+      "v1/services": [
+        "pp"
+      ]
+    },
+    "error": false,
+    "name": "global-and-context",
+    "resolve": [
+      {
+        "cmd": "v1/services",
+        "gvr": "v1/services",
+        "in": "pp",
+        "line": "v1/services",
+        "ok": true
+      },
+      {
+        "cmd": "apps/v1/deployments",
+        "gvr": "apps/v1/deployments",
+        "in": "dp",
+        "line": "apps/v1/deployments",
+        "ok": true
+      },
+      {
+        "cmd": "v1/services",
+        "gvr": "v1/services",
+        "in": "fred",
+        "line": "v1/services",
+        "ok": true
+      },
+      {
+        "cmd": "v1/services",
+        "gvr": "v1/services",
+        "in": "ns-pods",
+        "line": "v1/services kube-system",
+        "ok": true
+      },
+      {
+        "cmd": "v1/services",
+        "gvr": "v1/services",
+        "in": "ns-pods -n default",
+        "line": "v1/services default",
+        "ok": true
+      },
+      {
+        "cmd": "v1/services",
+        "gvr": "v1/services",
+        "in": "chain",
+        "line": "v1/services 'app=fred' kube-system",
+        "ok": true
+      },
+      {
+        "cmd": "v1/services",
+        "gvr": "v1/services",
+        "in": "chain /foo",
+        "line": "v1/services /foo 'app=fred' kube-system",
+        "ok": true
+      },
+      {
+        "cmd": "v1/services",
+        "gvr": "v1/services",
+        "in": "pp /blee",
+        "line": "v1/services /blee",
+        "ok": true
+      },
+      {
+        "cmd": "v1/services",
+        "gvr": "v1/services",
+        "in": "pp app=x @ctx1",
+        "line": "v1/services app=x @ctx1",
+        "ok": true
+      },
+      {
+        "cmd": "nope",
+        "gvr": null,
+        "in": "nope",
+        "line": "nope",
+        "ok": false
+      },
+      {
+        "cmd": "contexts",
+        "gvr": "contexts",
+        "in": "ctx",
+        "line": "contexts",
+        "ok": true
+      },
+      {
+        "cmd": "apps/v1/deployments",
+        "gvr": "apps/v1/deployments",
+        "in": "dp kube-system",
+        "line": "apps/v1/deployments kube-system",
+        "ok": true
+      }
+    ],
+    "shortNames": {
+      "aliases": [
+        "a",
+        "alias",
+        "aliases"
+      ],
+      "apps/v1/deployments": [
+        "dp"
+      ],
+      "benchmarks": [
+        "bench",
+        "benchmark",
+        "benchmarks"
+      ],
+      "contexts": [
+        "context",
+        "contexts",
+        "ctx"
+      ],
+      "dirs": [
+        "d",
+        "dir",
+        "dirs"
+      ],
+      "groups": [
+        "group",
+        "groups",
+        "grp"
+      ],
+      "helm": [
+        "chart",
+        "charts",
+        "helm",
+        "hm"
+      ],
+      "help": [
+        "?",
+        "h",
+        "help"
+      ],
+      "ns-pods app=fred": [
+        "chain"
+      ],
+      "portforwards": [
+        "pf",
+        "portforward",
+        "portforwards"
+      ],
+      "pp": [
+        "fred"
+      ],
+      "pp -n kube-system": [
+        "ns-pods"
+      ],
+      "pulses": [
+        "hz",
+        "pu",
+        "pulse",
+        "pulses"
+      ],
+      "quit": [
+        "Q",
+        "q",
+        "q!",
+        "qa",
+        "quit"
+      ],
+      "screendumps": [
+        "screendump",
+        "screendumps",
+        "sd"
+      ],
+      "users": [
+        "user",
+        "users",
+        "usr"
+      ],
+      "v1/services": [
+        "pp"
+      ],
+      "workloads": [
+        "wk",
+        "workload",
+        "workloads"
+      ],
+      "xrays": [
+        "x",
+        "xray",
+        "xrays"
+      ]
+    },
+    "tree": {
+      "cfg": "d0755",
+      "cfg/aliases.yaml": "f0644:60",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "ctx": "d0755",
+      "ctx/aliases.yaml": "f0644:82",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "aliases": {
+      "aliases": {
+        "?": "help",
+        "Q": "quit",
+        "a": "aliases",
+        "alias": "aliases",
+        "aliases": "aliases",
+        "bench": "benchmarks",
+        "benchmark": "benchmarks",
+        "benchmarks": "benchmarks",
+        "chart": "helm",
+        "charts": "helm",
+        "context": "contexts",
+        "contexts": "contexts",
+        "cr": "rbac.authorization.k8s.io/v1/clusterroles",
+        "crb": "rbac.authorization.k8s.io/v1/clusterrolebindings",
+        "ctx": "contexts",
+        "d": "dirs",
+        "dir": "dirs",
+        "dirs": "dirs",
+        "dp": "apps/v1/deployments",
+        "group": "groups",
+        "groups": "groups",
+        "grp": "groups",
+        "h": "help",
+        "helm": "helm",
+        "help": "help",
+        "hm": "helm",
+        "hz": "pulses",
+        "jo": "batch/v1/jobs",
+        "np": "networking.k8s.io/v1/networkpolicies",
+        "pf": "portforwards",
+        "portforward": "portforwards",
+        "portforwards": "portforwards",
+        "pu": "pulses",
+        "pulse": "pulses",
+        "pulses": "pulses",
+        "q": "quit",
+        "q!": "quit",
+        "qa": "quit",
+        "quit": "quit",
+        "rb": "rbac.authorization.k8s.io/v1/rolebindings",
+        "ro": "rbac.authorization.k8s.io/v1/roles",
+        "screendump": "screendumps",
+        "screendumps": "screendumps",
+        "sd": "screendumps",
+        "sec": "v1/secrets",
+        "user": "users",
+        "users": "users",
+        "usr": "users",
+        "wk": "workloads",
+        "workload": "workloads",
+        "workloads": "workloads",
+        "x": "xrays",
+        "xray": "xrays",
+        "xrays": "xrays"
+      }
+    },
+    "aliasesFor": {},
+    "error": false,
+    "name": "testdata-aliases",
+    "resolve": [
+      {
+        "cmd": "pod",
+        "gvr": null,
+        "in": "pod",
+        "line": "pod",
+        "ok": false
+      },
+      {
+        "cmd": "pulses",
+        "gvr": "pulses",
+        "in": "pu",
+        "line": "pulses",
+        "ok": true
+      },
+      {
+        "cmd": "dirs",
+        "gvr": "dirs",
+        "in": "dir",
+        "line": "dirs",
+        "ok": true
+      }
+    ],
+    "shortNames": {
+      "aliases": [
+        "a",
+        "alias",
+        "aliases"
+      ],
+      "apps/v1/deployments": [
+        "dp"
+      ],
+      "batch/v1/jobs": [
+        "jo"
+      ],
+      "benchmarks": [
+        "bench",
+        "benchmark",
+        "benchmarks"
+      ],
+      "contexts": [
+        "context",
+        "contexts",
+        "ctx"
+      ],
+      "dirs": [
+        "d",
+        "dir",
+        "dirs"
+      ],
+      "groups": [
+        "group",
+        "groups",
+        "grp"
+      ],
+      "helm": [
+        "chart",
+        "charts",
+        "helm",
+        "hm"
+      ],
+      "help": [
+        "?",
+        "h",
+        "help"
+      ],
+      "networking.k8s.io/v1/networkpolicies": [
+        "np"
+      ],
+      "portforwards": [
+        "pf",
+        "portforward",
+        "portforwards"
+      ],
+      "pulses": [
+        "hz",
+        "pu",
+        "pulse",
+        "pulses"
+      ],
+      "quit": [
+        "Q",
+        "q",
+        "q!",
+        "qa",
+        "quit"
+      ],
+      "rbac.authorization.k8s.io/v1/clusterrolebindings": [
+        "crb"
+      ],
+      "rbac.authorization.k8s.io/v1/clusterroles": [
+        "cr"
+      ],
+      "rbac.authorization.k8s.io/v1/rolebindings": [
+        "rb"
+      ],
+      "rbac.authorization.k8s.io/v1/roles": [
+        "ro"
+      ],
+      "screendumps": [
+        "screendump",
+        "screendumps",
+        "sd"
+      ],
+      "users": [
+        "user",
+        "users",
+        "usr"
+      ],
+      "v1/secrets": [
+        "sec"
+      ],
+      "workloads": [
+        "wk",
+        "workload",
+        "workloads"
+      ],
+      "xrays": [
+        "x",
+        "xray",
+        "xrays"
+      ]
+    },
+    "tree": {
+      "cfg": "d0744",
+      "cfg/aliases.yaml": "f0600:155",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "ctx": "d0755",
+      "ctx/aliases.yaml": "f0644:309",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "aliases": {
+      "aliases": {
+        "?": "help",
+        "Q": "quit",
+        "a": "aliases",
+        "alias": "aliases",
+        "aliases": "aliases",
+        "bench": "benchmarks",
+        "benchmark": "benchmarks",
+        "benchmarks": "benchmarks",
+        "chart": "helm",
+        "charts": "helm",
+        "context": "contexts",
+        "contexts": "contexts",
+        "cr": "clusterroles",
+        "crb": "clusterrolebindings",
+        "ctx": "contexts",
+        "d": "dirs",
+        "dir": "dirs",
+        "dirs": "dirs",
+        "dp": "apps/v1/deployments",
+        "group": "groups",
+        "groups": "groups",
+        "grp": "groups",
+        "h": "help",
+        "helm": "helm",
+        "help": "help",
+        "hm": "helm",
+        "hz": "pulses",
+        "jo": "jobs",
+        "np": "networkpolicies",
+        "pe": "v1/pods",
+        "pf": "portforwards",
+        "portforward": "portforwards",
+        "portforwards": "portforwards",
+        "pu": "pulses",
+        "pulse": "pulses",
+        "pulses": "pulses",
+        "q": "quit",
+        "q!": "quit",
+        "qa": "quit",
+        "quit": "quit",
+        "rb": "rolebindings",
+        "ro": "roles",
+        "screendump": "screendumps",
+        "screendumps": "screendumps",
+        "sd": "screendumps",
+        "sec": "v1/secrets",
+        "user": "users",
+        "users": "users",
+        "usr": "users",
+        "wk": "workloads",
+        "workload": "workloads",
+        "workloads": "workloads",
+        "x": "xrays",
+        "xray": "xrays",
+        "xrays": "xrays"
+      }
+    },
+    "aliasesFor": {},
+    "error": false,
+    "name": "testdata-plain",
+    "resolve": [],
+    "shortNames": {
+      "aliases": [
+        "a",
+        "alias",
+        "aliases"
+      ],
+      "apps/v1/deployments": [
+        "dp"
+      ],
+      "benchmarks": [
+        "bench",
+        "benchmark",
+        "benchmarks"
+      ],
+      "clusterrolebindings": [
+        "crb"
+      ],
+      "clusterroles": [
+        "cr"
+      ],
+      "contexts": [
+        "context",
+        "contexts",
+        "ctx"
+      ],
+      "dirs": [
+        "d",
+        "dir",
+        "dirs"
+      ],
+      "groups": [
+        "group",
+        "groups",
+        "grp"
+      ],
+      "helm": [
+        "chart",
+        "charts",
+        "helm",
+        "hm"
+      ],
+      "help": [
+        "?",
+        "h",
+        "help"
+      ],
+      "jobs": [
+        "jo"
+      ],
+      "networkpolicies": [
+        "np"
+      ],
+      "portforwards": [
+        "pf",
+        "portforward",
+        "portforwards"
+      ],
+      "pulses": [
+        "hz",
+        "pu",
+        "pulse",
+        "pulses"
+      ],
+      "quit": [
+        "Q",
+        "q",
+        "q!",
+        "qa",
+        "quit"
+      ],
+      "rolebindings": [
+        "rb"
+      ],
+      "roles": [
+        "ro"
+      ],
+      "screendumps": [
+        "screendump",
+        "screendumps",
+        "sd"
+      ],
+      "users": [
+        "user",
+        "users",
+        "usr"
+      ],
+      "v1/pods": [
+        "pe"
+      ],
+      "v1/secrets": [
+        "sec"
+      ],
+      "workloads": [
+        "wk",
+        "workload",
+        "workloads"
+      ],
+      "xrays": [
+        "x",
+        "xray",
+        "xrays"
+      ]
+    },
+    "tree": {
+      "cfg": "d0744",
+      "cfg/aliases.yaml": "f0600:155",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "ctx": "d0755",
+      "ctx/aliases.yaml": "f0644:53",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "aliases": {
+      "aliases": {
+        "?": "help",
+        "Q": "quit",
+        "a": "aliases",
+        "alias": "aliases",
+        "aliases": "aliases",
+        "bench": "benchmarks",
+        "benchmark": "benchmarks",
+        "benchmarks": "benchmarks",
+        "bool": "true",
+        "chart": "helm",
+        "charts": "helm",
+        "context": "contexts",
+        "contexts": "contexts",
+        "cr": "clusterroles",
+        "crb": "clusterrolebindings",
+        "ctx": "contexts",
+        "d": "dirs",
+        "dir": "dirs",
+        "dirs": "dirs",
+        "dp": "deployments",
+        "group": "groups",
+        "groups": "groups",
+        "grp": "groups",
+        "h": "help",
+        "helm": "helm",
+        "help": "help",
+        "hm": "helm",
+        "hz": "pulses",
+        "jo": "jobs",
+        "map": "",
+        "np": "networkpolicies",
+        "num": "1",
+        "pf": "portforwards",
+        "portforward": "portforwards",
+        "portforwards": "portforwards",
+        "pu": "pulses",
+        "pulse": "pulses",
+        "pulses": "pulses",
+        "q": "quit",
+        "q!": "quit",
+        "qa": "quit",
+        "quit": "quit",
+        "quoted": "v1/pods",
+        "rb": "rolebindings",
+        "ro": "roles",
+        "screendump": "screendumps",
+        "screendumps": "screendumps",
+        "sd": "screendumps",
+        "sec": "v1/secrets",
+        "seq": "",
+        "user": "users",
+        "users": "users",
+        "usr": "users",
+        "wk": "workloads",
+        "workload": "workloads",
+        "workloads": "workloads",
+        "x": "xrays",
+        "xray": "xrays",
+        "xrays": "xrays"
+      }
+    },
+    "aliasesFor": {},
+    "error": false,
+    "name": "odd-values",
+    "resolve": [
+      {
+        "cmd": "num",
+        "gvr": null,
+        "in": "num",
+        "line": "num",
+        "ok": false
+      },
+      {
+        "cmd": "map",
+        "gvr": null,
+        "in": "map",
+        "line": "map",
+        "ok": false
+      },
+      {
+        "cmd": "seq",
+        "gvr": null,
+        "in": "seq",
+        "line": "seq",
+        "ok": false
+      },
+      {
+        "cmd": "v1/pods",
+        "gvr": "v1/pods",
+        "in": "quoted",
+        "line": "v1/pods",
+        "ok": true
+      },
+      {
+        "cmd": "bool",
+        "gvr": null,
+        "in": "bool",
+        "line": "bool",
+        "ok": false
+      }
+    ],
+    "shortNames": {
+      "": [
+        "map",
+        "seq"
+      ],
+      "1": [
+        "num"
+      ],
+      "aliases": [
+        "a",
+        "alias",
+        "aliases"
+      ],
+      "benchmarks": [
+        "bench",
+        "benchmark",
+        "benchmarks"
+      ],
+      "clusterrolebindings": [
+        "crb"
+      ],
+      "clusterroles": [
+        "cr"
+      ],
+      "contexts": [
+        "context",
+        "contexts",
+        "ctx"
+      ],
+      "deployments": [
+        "dp"
+      ],
+      "dirs": [
+        "d",
+        "dir",
+        "dirs"
+      ],
+      "groups": [
+        "group",
+        "groups",
+        "grp"
+      ],
+      "helm": [
+        "chart",
+        "charts",
+        "helm",
+        "hm"
+      ],
+      "help": [
+        "?",
+        "h",
+        "help"
+      ],
+      "jobs": [
+        "jo"
+      ],
+      "networkpolicies": [
+        "np"
+      ],
+      "portforwards": [
+        "pf",
+        "portforward",
+        "portforwards"
+      ],
+      "pulses": [
+        "hz",
+        "pu",
+        "pulse",
+        "pulses"
+      ],
+      "quit": [
+        "Q",
+        "q",
+        "q!",
+        "qa",
+        "quit"
+      ],
+      "rolebindings": [
+        "rb"
+      ],
+      "roles": [
+        "ro"
+      ],
+      "screendumps": [
+        "screendump",
+        "screendumps",
+        "sd"
+      ],
+      "true": [
+        "bool"
+      ],
+      "users": [
+        "user",
+        "users",
+        "usr"
+      ],
+      "v1/pods": [
+        "quoted"
+      ],
+      "v1/secrets": [
+        "sec"
+      ],
+      "workloads": [
+        "wk",
+        "workload",
+        "workloads"
+      ],
+      "xrays": [
+        "x",
+        "xray",
+        "xrays"
+      ]
+    },
+    "tree": {
+      "cfg": "d0744",
+      "cfg/aliases.yaml": "f0600:155",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "ctx": "d0755",
+      "ctx/aliases.yaml": "f0644:82",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "aliases": {
+      "aliases": {}
+    },
+    "aliasesFor": {},
+    "error": false,
+    "name": "null-aliases",
+    "resolve": [
+      {
+        "cmd": "q",
+        "gvr": null,
+        "in": "q",
+        "line": "q",
+        "ok": false
+      },
+      {
+        "cmd": "dp",
+        "gvr": null,
+        "in": "dp",
+        "line": "dp",
+        "ok": false
+      }
+    ],
+    "shortNames": {},
+    "tree": {
+      "cfg": "d0744",
+      "cfg/aliases.yaml": "f0600:155",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "ctx": "d0755",
+      "ctx/aliases.yaml": "f0644:11",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "aliases": {
+      "aliases": {
+        "?": "help",
+        "Q": "quit",
+        "a": "aliases",
+        "alias": "aliases",
+        "aliases": "aliases",
+        "bench": "benchmarks",
+        "benchmark": "benchmarks",
+        "benchmarks": "benchmarks",
+        "chart": "helm",
+        "charts": "helm",
+        "context": "contexts",
+        "contexts": "contexts",
+        "cr": "clusterroles",
+        "crb": "clusterrolebindings",
+        "ctx": "contexts",
+        "d": "dirs",
+        "dir": "dirs",
+        "dirs": "dirs",
+        "dp": "deployments",
+        "group": "groups",
+        "groups": "groups",
+        "grp": "groups",
+        "h": "help",
+        "helm": "helm",
+        "help": "help",
+        "hm": "helm",
+        "hz": "pulses",
+        "jo": "jobs",
+        "np": "networkpolicies",
+        "pf": "portforwards",
+        "portforward": "portforwards",
+        "portforwards": "portforwards",
+        "pu": "pulses",
+        "pulse": "pulses",
+        "pulses": "pulses",
+        "q": "quit",
+        "q!": "quit",
+        "qa": "quit",
+        "quit": "quit",
+        "rb": "rolebindings",
+        "ro": "roles",
+        "screendump": "screendumps",
+        "screendumps": "screendumps",
+        "sd": "screendumps",
+        "sec": "v1/secrets",
+        "user": "users",
+        "users": "users",
+        "usr": "users",
+        "wk": "workloads",
+        "workload": "workloads",
+        "workloads": "workloads",
+        "x": "xrays",
+        "xray": "xrays",
+        "xrays": "xrays"
+      }
+    },
+    "aliasesFor": {},
+    "error": true,
+    "name": "syntax-error",
+    "resolve": [],
+    "shortNames": {
+      "aliases": [
+        "a",
+        "alias",
+        "aliases"
+      ],
+      "benchmarks": [
+        "bench",
+        "benchmark",
+        "benchmarks"
+      ],
+      "clusterrolebindings": [
+        "crb"
+      ],
+      "clusterroles": [
+        "cr"
+      ],
+      "contexts": [
+        "context",
+        "contexts",
+        "ctx"
+      ],
+      "deployments": [
+        "dp"
+      ],
+      "dirs": [
+        "d",
+        "dir",
+        "dirs"
+      ],
+      "groups": [
+        "group",
+        "groups",
+        "grp"
+      ],
+      "helm": [
+        "chart",
+        "charts",
+        "helm",
+        "hm"
+      ],
+      "help": [
+        "?",
+        "h",
+        "help"
+      ],
+      "jobs": [
+        "jo"
+      ],
+      "networkpolicies": [
+        "np"
+      ],
+      "portforwards": [
+        "pf",
+        "portforward",
+        "portforwards"
+      ],
+      "pulses": [
+        "hz",
+        "pu",
+        "pulse",
+        "pulses"
+      ],
+      "quit": [
+        "Q",
+        "q",
+        "q!",
+        "qa",
+        "quit"
+      ],
+      "rolebindings": [
+        "rb"
+      ],
+      "roles": [
+        "ro"
+      ],
+      "screendumps": [
+        "screendump",
+        "screendumps",
+        "sd"
+      ],
+      "users": [
+        "user",
+        "users",
+        "usr"
+      ],
+      "v1/secrets": [
+        "sec"
+      ],
+      "workloads": [
+        "wk",
+        "workload",
+        "workloads"
+      ],
+      "xrays": [
+        "x",
+        "xray",
+        "xrays"
+      ]
+    },
+    "tree": {
+      "cfg": "d0744",
+      "cfg/aliases.yaml": "f0600:155",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "ctx": "d0755",
+      "ctx/aliases.yaml": "f0644:11",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "aliases": {
+      "aliases": {
+        "?": "help",
+        "Q": "quit",
+        "a": "aliases",
+        "alias": "aliases",
+        "aliases": "aliases",
+        "bench": "benchmarks",
+        "benchmark": "benchmarks",
+        "benchmarks": "benchmarks",
+        "chart": "helm",
+        "charts": "helm",
+        "context": "contexts",
+        "contexts": "contexts",
+        "cr": "clusterroles",
+        "crb": "clusterrolebindings",
+        "ctx": "contexts",
+        "d": "dirs",
+        "dir": "dirs",
+        "dirs": "dirs",
+        "dp": "deployments",
+        "group": "groups",
+        "groups": "groups",
+        "grp": "groups",
+        "h": "help",
+        "helm": "helm",
+        "help": "help",
+        "hm": "helm",
+        "hz": "pulses",
+        "jo": "jobs",
+        "np": "networkpolicies",
+        "pf": "portforwards",
+        "portforward": "portforwards",
+        "portforwards": "portforwards",
+        "pu": "pulses",
+        "pulse": "pulses",
+        "pulses": "pulses",
+        "q": "quit",
+        "q!": "quit",
+        "qa": "quit",
+        "quit": "quit",
+        "rb": "rolebindings",
+        "ro": "roles",
+        "screendump": "screendumps",
+        "screendumps": "screendumps",
+        "sd": "screendumps",
+        "sec": "v1/secrets",
+        "user": "users",
+        "users": "users",
+        "usr": "users",
+        "wk": "workloads",
+        "workload": "workloads",
+        "workloads": "workloads",
+        "x": "xrays",
+        "xray": "xrays",
+        "xrays": "xrays"
+      }
+    },
+    "aliasesFor": {},
+    "error": true,
+    "name": "type-error",
+    "resolve": [],
+    "shortNames": {
+      "aliases": [
+        "a",
+        "alias",
+        "aliases"
+      ],
+      "benchmarks": [
+        "bench",
+        "benchmark",
+        "benchmarks"
+      ],
+      "clusterrolebindings": [
+        "crb"
+      ],
+      "clusterroles": [
+        "cr"
+      ],
+      "contexts": [
+        "context",
+        "contexts",
+        "ctx"
+      ],
+      "deployments": [
+        "dp"
+      ],
+      "dirs": [
+        "d",
+        "dir",
+        "dirs"
+      ],
+      "groups": [
+        "group",
+        "groups",
+        "grp"
+      ],
+      "helm": [
+        "chart",
+        "charts",
+        "helm",
+        "hm"
+      ],
+      "help": [
+        "?",
+        "h",
+        "help"
+      ],
+      "jobs": [
+        "jo"
+      ],
+      "networkpolicies": [
+        "np"
+      ],
+      "portforwards": [
+        "pf",
+        "portforward",
+        "portforwards"
+      ],
+      "pulses": [
+        "hz",
+        "pu",
+        "pulse",
+        "pulses"
+      ],
+      "quit": [
+        "Q",
+        "q",
+        "q!",
+        "qa",
+        "quit"
+      ],
+      "rolebindings": [
+        "rb"
+      ],
+      "roles": [
+        "ro"
+      ],
+      "screendumps": [
+        "screendump",
+        "screendumps",
+        "sd"
+      ],
+      "users": [
+        "user",
+        "users",
+        "usr"
+      ],
+      "v1/secrets": [
+        "sec"
+      ],
+      "workloads": [
+        "wk",
+        "workload",
+        "workloads"
+      ],
+      "xrays": [
+        "x",
+        "xray",
+        "xrays"
+      ]
+    },
+    "tree": {
+      "cfg": "d0744",
+      "cfg/aliases.yaml": "f0600:155",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "ctx": "d0755",
+      "ctx/aliases.yaml": "f0644:16",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "aliases": {
+      "aliases": {
+        "?": "help",
+        "Q": "quit",
+        "a": "aliases",
+        "alias": "aliases",
+        "aliases": "aliases",
+        "bench": "benchmarks",
+        "benchmark": "benchmarks",
+        "benchmarks": "benchmarks",
+        "chart": "helm",
+        "charts": "helm",
+        "context": "contexts",
+        "contexts": "contexts",
+        "cr": "clusterroles",
+        "crb": "clusterrolebindings",
+        "ctx": "contexts",
+        "d": "dirs",
+        "dir": "dirs",
+        "dirs": "dirs",
+        "dp": "deployments",
+        "group": "groups",
+        "groups": "groups",
+        "grp": "groups",
+        "h": "help",
+        "helm": "helm",
+        "help": "help",
+        "hm": "helm",
+        "hz": "pulses",
+        "jo": "jobs",
+        "np": "networkpolicies",
+        "pf": "portforwards",
+        "portforward": "portforwards",
+        "portforwards": "portforwards",
+        "pu": "pulses",
+        "pulse": "pulses",
+        "pulses": "pulses",
+        "q": "quit",
+        "q!": "quit",
+        "qa": "quit",
+        "quit": "quit",
+        "rb": "rolebindings",
+        "ro": "roles",
+        "screendump": "screendumps",
+        "screendumps": "screendumps",
+        "sd": "screendumps",
+        "sec": "v1/secrets",
+        "user": "users",
+        "users": "users",
+        "usr": "users",
+        "wk": "workloads",
+        "workload": "workloads",
+        "workloads": "workloads",
+        "x": "xrays",
+        "xray": "xrays",
+        "xrays": "xrays"
+      }
+    },
+    "aliasesFor": {},
+    "error": true,
+    "name": "dup-keys",
+    "resolve": [],
+    "shortNames": {
+      "aliases": [
+        "a",
+        "alias",
+        "aliases"
+      ],
+      "benchmarks": [
+        "bench",
+        "benchmark",
+        "benchmarks"
+      ],
+      "clusterrolebindings": [
+        "crb"
+      ],
+      "clusterroles": [
+        "cr"
+      ],
+      "contexts": [
+        "context",
+        "contexts",
+        "ctx"
+      ],
+      "deployments": [
+        "dp"
+      ],
+      "dirs": [
+        "d",
+        "dir",
+        "dirs"
+      ],
+      "groups": [
+        "group",
+        "groups",
+        "grp"
+      ],
+      "helm": [
+        "chart",
+        "charts",
+        "helm",
+        "hm"
+      ],
+      "help": [
+        "?",
+        "h",
+        "help"
+      ],
+      "jobs": [
+        "jo"
+      ],
+      "networkpolicies": [
+        "np"
+      ],
+      "portforwards": [
+        "pf",
+        "portforward",
+        "portforwards"
+      ],
+      "pulses": [
+        "hz",
+        "pu",
+        "pulse",
+        "pulses"
+      ],
+      "quit": [
+        "Q",
+        "q",
+        "q!",
+        "qa",
+        "quit"
+      ],
+      "rolebindings": [
+        "rb"
+      ],
+      "roles": [
+        "ro"
+      ],
+      "screendumps": [
+        "screendump",
+        "screendumps",
+        "sd"
+      ],
+      "users": [
+        "user",
+        "users",
+        "usr"
+      ],
+      "v1/secrets": [
+        "sec"
+      ],
+      "workloads": [
+        "wk",
+        "workload",
+        "workloads"
+      ],
+      "xrays": [
+        "x",
+        "xray",
+        "xrays"
+      ]
+    },
+    "tree": {
+      "cfg": "d0744",
+      "cfg/aliases.yaml": "f0600:155",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "ctx": "d0755",
+      "ctx/aliases.yaml": "f0644:34",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "aliases": {
+      "aliases": {
+        "?": "help",
+        "Q": "quit",
+        "a": "aliases",
+        "alias": "aliases",
+        "aliases": "aliases",
+        "bench": "benchmarks",
+        "benchmark": "benchmarks",
+        "benchmarks": "benchmarks",
+        "chart": "helm",
+        "charts": "helm",
+        "context": "contexts",
+        "contexts": "contexts",
+        "cr": "clusterroles",
+        "crb": "clusterrolebindings",
+        "ctx": "contexts",
+        "d": "dirs",
+        "dir": "dirs",
+        "dirs": "dirs",
+        "dp": "deployments",
+        "group": "groups",
+        "groups": "groups",
+        "grp": "groups",
+        "h": "help",
+        "helm": "helm",
+        "help": "help",
+        "hh": "helm-history",
+        "hm": "helm",
+        "hz": "pulses",
+        "jo": "jobs",
+        "np": "networkpolicies",
+        "pf": "portforwards",
+        "pol": "policy",
+        "portforward": "portforwards",
+        "portforwards": "portforwards",
+        "pu": "pulses",
+        "pulse": "pulses",
+        "pulses": "pulses",
+        "q": "quit",
+        "q!": "quit",
+        "qa": "quit",
+        "quit": "quit",
+        "rb": "rolebindings",
+        "ro": "roles",
+        "screendump": "screendumps",
+        "screendumps": "screendumps",
+        "sd": "screendumps",
+        "sec": "v1/secrets",
+        "sp": "v1/pods spaced",
+        "user": "users",
+        "users": "users",
+        "usr": "users",
+        "w": "workloads",
+        "wk": "workloads",
+        "workload": "workloads",
+        "workloads": "workloads",
+        "x": "xrays",
+        "xray": "xrays",
+        "xrays": "xrays"
+      }
+    },
+    "aliasesFor": {},
+    "error": false,
+    "name": "reserved-targets",
+    "resolve": [
+      {
+        "cmd": "workloads",
+        "gvr": "workloads",
+        "in": "w",
+        "line": "workloads",
+        "ok": true
+      },
+      {
+        "cmd": "helm-history",
+        "gvr": "helm-history",
+        "in": "hh",
+        "line": "helm-history",
+        "ok": true
+      },
+      {
+        "cmd": "policy",
+        "gvr": "policy",
+        "in": "pol",
+        "line": "policy",
+        "ok": true
+      },
+      {
+        "cmd": "sp",
+        "gvr": null,
+        "in": "sp",
+        "line": "sp",
+        "ok": false
+      }
+    ],
+    "shortNames": {
+      "aliases": [
+        "a",
+        "alias",
+        "aliases"
+      ],
+      "benchmarks": [
+        "bench",
+        "benchmark",
+        "benchmarks"
+      ],
+      "clusterrolebindings": [
+        "crb"
+      ],
+      "clusterroles": [
+        "cr"
+      ],
+      "contexts": [
+        "context",
+        "contexts",
+        "ctx"
+      ],
+      "deployments": [
+        "dp"
+      ],
+      "dirs": [
+        "d",
+        "dir",
+        "dirs"
+      ],
+      "groups": [
+        "group",
+        "groups",
+        "grp"
+      ],
+      "helm": [
+        "chart",
+        "charts",
+        "helm",
+        "hm"
+      ],
+      "helm-history": [
+        "hh"
+      ],
+      "help": [
+        "?",
+        "h",
+        "help"
+      ],
+      "jobs": [
+        "jo"
+      ],
+      "networkpolicies": [
+        "np"
+      ],
+      "policy": [
+        "pol"
+      ],
+      "portforwards": [
+        "pf",
+        "portforward",
+        "portforwards"
+      ],
+      "pulses": [
+        "hz",
+        "pu",
+        "pulse",
+        "pulses"
+      ],
+      "quit": [
+        "Q",
+        "q",
+        "q!",
+        "qa",
+        "quit"
+      ],
+      "rolebindings": [
+        "rb"
+      ],
+      "roles": [
+        "ro"
+      ],
+      "screendumps": [
+        "screendump",
+        "screendumps",
+        "sd"
+      ],
+      "users": [
+        "user",
+        "users",
+        "usr"
+      ],
+      "v1/pods spaced": [
+        "sp"
+      ],
+      "v1/secrets": [
+        "sec"
+      ],
+      "workloads": [
+        "w",
+        "wk",
+        "workload",
+        "workloads"
+      ],
+      "xrays": [
+        "x",
+        "xray",
+        "xrays"
+      ]
+    },
+    "tree": {
+      "cfg": "d0744",
+      "cfg/aliases.yaml": "f0600:155",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "ctx": "d0755",
+      "ctx/aliases.yaml": "f0644:80",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  }
+]

@@ -1,0 +1,6105 @@
+[
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "2m0s",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "screenDumpDir": "$ROOT/cfg/screen-dumps",
+        "shellPod": {
+          "image": "busybox:1.37.0",
+          "limits": {
+            "cpu": "100m",
+            "memory": "100Mi"
+          },
+          "namespace": "default"
+        },
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "2m0s",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "screenDumpDir": "$ROOT/cfg/screen-dumps",
+        "shellPod": {
+          "image": "busybox:1.37.0",
+          "limits": {
+            "cpu": "100m",
+            "memory": "100Mi"
+          },
+          "namespace": "default"
+        },
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {},
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "open $ROOT/cfg/config.yaml: no such file or directory",
+    "name": "fresh-no-context",
+    "proxies": [],
+    "state": {
+      "activeContextName": "",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/na",
+      "currentContext": null,
+      "currentContextError": "no active context available",
+      "favNamespaces": null,
+      "logo": "",
+      "readOnly": false
+    },
+    "tree": {
+      "cfg": "d0744",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "2m0s",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "screenDumpDir": "$ROOT/cfg/screen-dumps",
+        "shellPod": {
+          "image": "busybox:1.37.0",
+          "limits": {
+            "cpu": "100m",
+            "memory": "100Mi"
+          },
+          "namespace": "default"
+        },
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "2m0s",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "screenDumpDir": "$ROOT/cfg/screen-dumps",
+        "shellPod": {
+          "image": "busybox:1.37.0",
+          "limits": {
+            "cpu": "100m",
+            "memory": "100Mi"
+          },
+          "namespace": "default"
+        },
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/clusters/cl-1/ct-1/config.yaml": "k9s:\n  cluster: cl-1\n  namespace:\n    active: ns-1\n    lockFavorites: false\n    favorites:\n      - ns-1\n      - default\n  view:\n    active: po\n  featureGates:\n    nodeShell: false\n  proxy: null\n",
+      "cfg/config.yaml": "k9s:\n  liveViewAutoRefresh: false\n  gpuVendors: {}\n  screenDumpDir: $ROOT/cfg/screen-dumps\n  refreshRate: 2\n  apiServerTimeout: 2m0s\n  maxConnRetry: 5\n  readOnly: false\n  noExitOnCtrlC: false\n  portForwardAddress: localhost\n  ui:\n    enableMouse: false\n    headless: false\n    logoless: false\n    crumbsless: false\n    splashless: false\n    reactive: false\n    noIcons: false\n    invert: false\n    defaultsToFullScreen: false\n    useFullGVRTitle: false\n  skipLatestRevCheck: false\n  disablePodCounting: false\n  shellPod:\n    image: busybox:1.37.0\n    namespace: default\n    limits:\n      cpu: 100m\n      memory: 100Mi\n  imageScans:\n    enable: false\n    exclusions:\n      namespaces: []\n      labels: {}\n  logger:\n    tail: 100\n    buffer: 5000\n    sinceSeconds: -1\n    textWrap: false\n    disableAutoscroll: false\n    columnLock: false\n    showTime: false\n    logBufferSize: 50\n  thresholds:\n    cpu:\n      critical: 90\n      warn: 70\n    memory:\n      critical: 90\n      warn: 70\n  defaultView: \"\"\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "open $ROOT/cfg/config.yaml: no such file or directory",
+    "name": "fresh-with-context",
+    "proxies": [],
+    "refineError": "",
+    "saveError": "",
+    "state": {
+      "activeContextName": "ct-1",
+      "activeNamespace": "ns-1",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/cl-1/ct-1",
+      "currentContext": {
+        "cluster": "cl-1",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "ns-1",
+          "favorites": [
+            "ns-1",
+            "default"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "view": {
+          "active": "po"
+        }
+      },
+      "favNamespaces": [
+        "ns-1",
+        "default"
+      ],
+      "logo": "",
+      "readOnly": false
+    },
+    "timeout": "2m0s",
+    "tree": {
+      "cfg": "d0744",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/clusters/cl-1": "d0744",
+      "cfg/clusters/cl-1/ct-1": "d0744",
+      "cfg/clusters/cl-1/ct-1/config.yaml": "f0600:194",
+      "cfg/config.yaml": "f0600:1000",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "2m0s",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "screenDumpDir": "$ROOT/cfg/screen-dumps",
+        "shellPod": {
+          "image": "busybox:1.37.0",
+          "limits": {
+            "cpu": "100m",
+            "memory": "100Mi"
+          },
+          "namespace": "default"
+        },
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "2m0s",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "screenDumpDir": "$ROOT/cfg/screen-dumps",
+        "shellPod": {
+          "image": "busybox:1.37.0",
+          "limits": {
+            "cpu": "100m",
+            "memory": "100Mi"
+          },
+          "namespace": "default"
+        },
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/clusters/cl-1/ct-1/config.yaml": "k9s:\n  cluster: cl-1\n  namespace:\n    active: default\n    lockFavorites: false\n    favorites:\n      - default\n  view:\n    active: po\n  featureGates:\n    nodeShell: false\n  proxy: null\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "open $ROOT/cfg/config.yaml: no such file or directory",
+    "name": "fresh-blank-ns",
+    "proxies": [],
+    "refineError": "",
+    "state": {
+      "activeContextName": "ct-1",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/cl-1/ct-1",
+      "currentContext": {
+        "cluster": "cl-1",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "default",
+          "favorites": [
+            "default"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "view": {
+          "active": "po"
+        }
+      },
+      "favNamespaces": [
+        "default"
+      ],
+      "logo": "",
+      "readOnly": false
+    },
+    "timeout": "2m0s",
+    "tree": {
+      "cfg": "d0744",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/clusters/cl-1": "d0744",
+      "cfg/clusters/cl-1/ct-1": "d0744",
+      "cfg/clusters/cl-1/ct-1/config.yaml": "f0600:184",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "10s",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": true,
+        "logger": {
+          "buffer": 2000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 200,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "screenDumpDir": "/tmp/k9s-test/screen-dumps",
+        "shellPod": {
+          "image": "busybox:1.37.0",
+          "limits": {
+            "cpu": "100m",
+            "memory": "100Mi"
+          },
+          "namespace": "default"
+        },
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "10s",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": true,
+        "logger": {
+          "buffer": 2000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 200,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "screenDumpDir": "/tmp/k9s-test/screen-dumps",
+        "shellPod": {
+          "image": "busybox:1.37.0",
+          "limits": {
+            "cpu": "100m",
+            "memory": "100Mi"
+          },
+          "namespace": "default"
+        },
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/clusters/cl-1/ct-1-1/config.yaml": "k9s:\n  cluster: cl-1\n  namespace:\n    active: default\n    lockFavorites: false\n    favorites:\n      - default\n  view:\n    active: po\n  featureGates:\n    nodeShell: false\n  proxy: null\n",
+      "cfg/config.yaml": "k9s:\n  liveViewAutoRefresh: true\n  gpuVendors: {}\n  screenDumpDir: /tmp/k9s-test/screen-dumps\n  refreshRate: 2\n  apiServerTimeout: 10s\n  maxConnRetry: 5\n  readOnly: false\n  noExitOnCtrlC: false\n  portForwardAddress: localhost\n  ui:\n    enableMouse: false\n    headless: false\n    logoless: false\n    crumbsless: false\n    splashless: false\n    reactive: false\n    noIcons: false\n    invert: false\n    defaultsToFullScreen: false\n    useFullGVRTitle: false\n  skipLatestRevCheck: false\n  disablePodCounting: false\n  shellPod:\n    image: busybox:1.37.0\n    namespace: default\n    limits:\n      cpu: 100m\n      memory: 100Mi\n  imageScans:\n    enable: false\n    exclusions:\n      namespaces: []\n      labels: {}\n  logger:\n    tail: 200\n    buffer: 2000\n    sinceSeconds: -1\n    textWrap: false\n    disableAutoscroll: false\n    columnLock: false\n    showTime: false\n    logBufferSize: 50\n  thresholds:\n    cpu:\n      critical: 90\n      warn: 70\n    memory:\n      critical: 90\n      warn: 70\n  defaultView: \"\"\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "",
+    "name": "testdata-k9s",
+    "proxies": [],
+    "refineError": "",
+    "saveError": "",
+    "state": {
+      "activeContextName": "ct-1-1",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "/tmp/k9s-test/screen-dumps/cl-1/ct-1-1",
+      "currentContext": {
+        "cluster": "cl-1",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "default",
+          "favorites": [
+            "default"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "view": {
+          "active": "po"
+        }
+      },
+      "favNamespaces": [
+        "default"
+      ],
+      "logo": "",
+      "readOnly": false
+    },
+    "timeout": "10s",
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/clusters/cl-1": "d0744",
+      "cfg/clusters/cl-1/ct-1-1": "d0744",
+      "cfg/clusters/cl-1/ct-1-1/config.yaml": "f0600:184",
+      "cfg/config.yaml": "f0644:1002",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": true,
+        "logger": {
+          "buffer": 2000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 200,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 2,
+        "screenDumpDir": "/tmp/screen-dumps",
+        "shellPod": null,
+        "skipLatestRevCheck": true,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": true,
+        "logger": {
+          "buffer": 2000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 200,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 2,
+        "screenDumpDir": "/tmp/screen-dumps",
+        "shellPod": null,
+        "skipLatestRevCheck": true,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/config.yaml": "k9s:\n  liveViewAutoRefresh: true\n  screenDumpDir: /tmp/screen-dumps\n  refreshRate: 2\n  maxConnRetry: 5\n  readOnly: false\n  noExitOnCtrlC: false\n  ui:\n    enableMouse: false\n    headless: false\n    logoless: false\n    crumbsless: false\n    splashless: false\n    noIcons: false\n    invert: false\n  skipLatestRevCheck: yes\n  disablePodCounts: false\n  shellPods:\n    image: busybox:1.37.0\n    namespace: default\n    limits:\n      cpu: 100m\n      memory: 100Mi\n  imageScans:\n    enable: false\n    exclusions:\n      namespaces: []\n      labels: {}\n  logger:\n    tail: 200\n    buffer: 2000\n    sinceSeconds: -1\n    textWrap: false\n    disableAutoscroll: false\n    columnLock: false\n    showTime: false\n  thresholds:\n    cpu:\n      critical: 90\n      warn: 70\n    memory:\n      critical: 90\n      warn: 70\n  defaultView: \"\"\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "k9s config file \"$ROOT/cfg/config.yaml\" load failed:\nAdditional property disablePodCounts is not allowed\nAdditional property shellPods is not allowed\nInvalid type. Expected: boolean, given: string",
+    "name": "testdata-toast",
+    "proxies": [],
+    "state": {
+      "activeContextName": "",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "/tmp/screen-dumps/na",
+      "currentContext": null,
+      "currentContextError": "no active context available",
+      "favNamespaces": null,
+      "logo": "",
+      "readOnly": false
+    },
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/config.yaml": "f0644:816",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "2m0s",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "screenDumpDir": "/tmp/k9s-test/screen-dumps",
+        "shellPod": {
+          "image": "busybox:1.37.0",
+          "limits": {
+            "cpu": "100m",
+            "memory": "100Mi"
+          },
+          "namespace": "default"
+        },
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "2m0s",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "screenDumpDir": "/tmp/k9s-test/screen-dumps",
+        "shellPod": {
+          "image": "busybox:1.37.0",
+          "limits": {
+            "cpu": "100m",
+            "memory": "100Mi"
+          },
+          "namespace": "default"
+        },
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/clusters/cl-1/ct-1-1/config.yaml": "k9s:\n  cluster: cl-1\n  namespace:\n    active: default\n    lockFavorites: false\n    favorites:\n      - default\n  view:\n    active: po\n  featureGates:\n    nodeShell: false\n  proxy: null\n",
+      "cfg/config.yaml": "k9s:\n  liveViewAutoRefresh: false\n  gpuVendors: {}\n  screenDumpDir: /tmp/k9s-test/screen-dumps\n  refreshRate: 2\n  apiServerTimeout: 2m0s\n  maxConnRetry: 5\n  readOnly: false\n  noExitOnCtrlC: false\n  portForwardAddress: localhost\n  ui:\n    enableMouse: false\n    headless: false\n    logoless: false\n    crumbsless: false\n    splashless: false\n    reactive: false\n    noIcons: false\n    invert: false\n    defaultsToFullScreen: false\n    useFullGVRTitle: false\n  skipLatestRevCheck: false\n  disablePodCounting: false\n  shellPod:\n    image: busybox:1.37.0\n    namespace: default\n    limits:\n      cpu: 100m\n      memory: 100Mi\n  imageScans:\n    enable: false\n    exclusions:\n      namespaces: []\n      labels: {}\n  logger:\n    tail: 100\n    buffer: 5000\n    sinceSeconds: -1\n    textWrap: false\n    disableAutoscroll: false\n    columnLock: false\n    showTime: false\n    logBufferSize: 50\n  thresholds:\n    cpu:\n      critical: 90\n      warn: 70\n    memory:\n      critical: 90\n      warn: 70\n  defaultView: \"\"\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "",
+    "name": "testdata-default",
+    "proxies": [],
+    "refineError": "",
+    "state": {
+      "activeContextName": "ct-1-1",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "/tmp/k9s-test/screen-dumps/cl-1/ct-1-1",
+      "currentContext": {
+        "cluster": "cl-1",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "default",
+          "favorites": [
+            "default"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "view": {
+          "active": "po"
+        }
+      },
+      "favNamespaces": [
+        "default"
+      ],
+      "logo": "",
+      "readOnly": false
+    },
+    "timeout": "2m0s",
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/clusters/cl-1": "d0744",
+      "cfg/clusters/cl-1/ct-1-1": "d0744",
+      "cfg/clusters/cl-1/ct-1-1/config.yaml": "f0600:184",
+      "cfg/config.yaml": "f0644:1004",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "30s",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": true,
+        "logger": {
+          "buffer": 800,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 500,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": true,
+        "refreshRate": 100,
+        "screenDumpDir": "/tmp/k9s-test/screen-dumps",
+        "shellPod": {
+          "image": "busybox:1.37.0",
+          "limits": {
+            "cpu": "100m",
+            "memory": "100Mi"
+          },
+          "namespace": "default"
+        },
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": true
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "30s",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": true,
+        "logger": {
+          "buffer": 800,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 500,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": true,
+        "refreshRate": 100,
+        "screenDumpDir": "/tmp/k9s-test/screen-dumps",
+        "shellPod": {
+          "image": "busybox:1.37.0",
+          "limits": {
+            "cpu": "100m",
+            "memory": "100Mi"
+          },
+          "namespace": "default"
+        },
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": true
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": true,
+      "refreshRate": 100,
+      "splashless": false
+    },
+    "files": {
+      "cfg/clusters/cl-1/ct-1-1/config.yaml": "k9s:\n  cluster: cl-1\n  namespace:\n    active: default\n    lockFavorites: false\n    favorites:\n      - default\n  view:\n    active: po\n  featureGates:\n    nodeShell: false\n  proxy: null\n",
+      "cfg/config.yaml": "k9s:\n  liveViewAutoRefresh: true\n  gpuVendors:\n    bozo: bozo/gpu.com\n  screenDumpDir: /tmp/k9s-test/screen-dumps\n  refreshRate: 100\n  apiServerTimeout: 30s\n  maxConnRetry: 5\n  readOnly: true\n  noExitOnCtrlC: false\n  portForwardAddress: localhost\n  ui:\n    enableMouse: false\n    headless: false\n    logoless: false\n    crumbsless: false\n    splashless: false\n    reactive: false\n    noIcons: false\n    invert: false\n    defaultsToFullScreen: false\n    useFullGVRTitle: true\n  skipLatestRevCheck: false\n  disablePodCounting: false\n  shellPod:\n    image: busybox:1.37.0\n    namespace: default\n    limits:\n      cpu: 100m\n      memory: 100Mi\n  imageScans:\n    enable: false\n    exclusions:\n      namespaces: []\n      labels: {}\n  logger:\n    tail: 500\n    buffer: 800\n    sinceSeconds: -1\n    textWrap: false\n    disableAutoscroll: false\n    columnLock: false\n    showTime: false\n    logBufferSize: 50\n  thresholds:\n    cpu:\n      critical: 90\n      warn: 70\n    memory:\n      critical: 90\n      warn: 70\n  defaultView: \"\"\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "bozo": "bozo/gpu.com",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "k9s config file \"$ROOT/cfg/config.yaml\" load failed:\nInvalid type. Expected: object, given: string",
+    "name": "testdata-expected",
+    "proxies": [],
+    "refineError": "",
+    "state": {
+      "activeContextName": "ct-1-1",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "/tmp/k9s-test/screen-dumps/cl-1/ct-1-1",
+      "currentContext": {
+        "cluster": "cl-1",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "default",
+          "favorites": [
+            "default"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "view": {
+          "active": "po"
+        }
+      },
+      "favNamespaces": [
+        "default"
+      ],
+      "logo": "",
+      "readOnly": true
+    },
+    "timeout": "30s",
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/clusters/cl-1": "d0744",
+      "cfg/clusters/cl-1/ct-1-1": "d0744",
+      "cfg/clusters/cl-1/ct-1-1/config.yaml": "f0600:184",
+      "cfg/config.yaml": "f0644:1021",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "2m0s",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "screenDumpDir": "$ROOT/cfg/screen-dumps",
+        "shellPod": {
+          "image": "busybox:1.37.0",
+          "limits": {
+            "cpu": "100m",
+            "memory": "100Mi"
+          },
+          "namespace": "default"
+        },
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "2m0s",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "screenDumpDir": "$ROOT/cfg/screen-dumps",
+        "shellPod": {
+          "image": "busybox:1.37.0",
+          "limits": {
+            "cpu": "100m",
+            "memory": "100Mi"
+          },
+          "namespace": "default"
+        },
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/config.yaml": ""
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "k9s config file \"$ROOT/cfg/config.yaml\" load failed:\nInvalid type. Expected: object, given: null",
+    "name": "empty-file",
+    "proxies": [],
+    "state": {
+      "activeContextName": "",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/na",
+      "currentContext": null,
+      "currentContextError": "no active context available",
+      "favNamespaces": null,
+      "logo": "",
+      "readOnly": false
+    },
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/config.yaml": "f0644:0",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "2m0s",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "screenDumpDir": "$ROOT/cfg/screen-dumps",
+        "shellPod": {
+          "image": "busybox:1.37.0",
+          "limits": {
+            "cpu": "100m",
+            "memory": "100Mi"
+          },
+          "namespace": "default"
+        },
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "2m0s",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "screenDumpDir": "$ROOT/cfg/screen-dumps",
+        "shellPod": {
+          "image": "busybox:1.37.0",
+          "limits": {
+            "cpu": "100m",
+            "memory": "100Mi"
+          },
+          "namespace": "default"
+        },
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/config.yaml": "k9s: ~\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "",
+    "name": "null-k9s",
+    "proxies": [],
+    "state": {
+      "activeContextName": "",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/na",
+      "currentContext": null,
+      "currentContextError": "no active context available",
+      "favNamespaces": null,
+      "logo": "",
+      "readOnly": false
+    },
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/config.yaml": "f0644:7",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "2m0s",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "screenDumpDir": "$ROOT/cfg/screen-dumps",
+        "shellPod": {
+          "image": "busybox:1.37.0",
+          "limits": {
+            "cpu": "100m",
+            "memory": "100Mi"
+          },
+          "namespace": "default"
+        },
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "2m0s",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "screenDumpDir": "$ROOT/cfg/screen-dumps",
+        "shellPod": {
+          "image": "busybox:1.37.0",
+          "limits": {
+            "cpu": "100m",
+            "memory": "100Mi"
+          },
+          "namespace": "default"
+        },
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/config.yaml": "k9s: [\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "k9s config file \"$ROOT/cfg/config.yaml\" load failed:\nyaml: line 1: did not find expected node content\nmain config.yaml load failed: yaml: line 1: did not find expected node content",
+    "name": "syntax-error",
+    "proxies": [],
+    "state": {
+      "activeContextName": "",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/na",
+      "currentContext": null,
+      "currentContextError": "no active context available",
+      "favNamespaces": null,
+      "logo": "",
+      "readOnly": false
+    },
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/config.yaml": "f0644:7",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 3,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": true,
+        "refreshRate": 0,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": true,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 3,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": true,
+        "refreshRate": 0,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": true,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": true,
+      "readOnly": true,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/config.yaml": "k9s:\n  refreshRate: fast\n  readOnly: true\n  maxConnRetry: 3\n  ui:\n    headless: maybe\n    logoless: true\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "k9s config file \"$ROOT/cfg/config.yaml\" load failed:\nInvalid type. Expected: boolean, given: string\nInvalid type. Expected: number, given: string\nmain config.yaml load failed: yaml: unmarshal errors:\n  line 2: cannot unmarshal !!str `fast` into float32\n  line 6: cannot unmarshal !!str `maybe` into bool",
+    "name": "type-errors-partial",
+    "proxies": [],
+    "state": {
+      "activeContextName": "",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/na",
+      "currentContext": null,
+      "currentContextError": "no active context available",
+      "favNamespaces": null,
+      "logo": "",
+      "readOnly": true
+    },
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/config.yaml": "f0644:105",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "30s",
+        "defaultView": "dp",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 2,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": true,
+        "refreshRate": 1.5,
+        "screenDumpDir": "/tmp/dumps",
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "30s",
+        "defaultView": "dp",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 2,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": true,
+        "refreshRate": 1.5,
+        "screenDumpDir": "/tmp/dumps",
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": true,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/config.yaml": "k9s:\n  readOnly: yes\n  refreshRate: 1.5\n  maxConnRetry: 2.9\n  apiServerTimeout: 30s\n  screenDumpDir: /tmp/dumps\n  defaultView: dp\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "k9s config file \"$ROOT/cfg/config.yaml\" load failed:\nInvalid type. Expected: boolean, given: string\nInvalid type. Expected: integer, given: number",
+    "name": "yaml11-values",
+    "proxies": [],
+    "state": {
+      "activeContextName": "",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "/tmp/dumps/na",
+      "currentContext": null,
+      "currentContextError": "no active context available",
+      "favNamespaces": null,
+      "logo": "",
+      "readOnly": true
+    },
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/config.yaml": "f0644:130",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 0,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 0,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/config.yaml": "k9s:\n  gpuVendors:\n    acme: acme.io/gpu\n    nvidia: other.com/gpu\n"
+    },
+    "gpuVendors": {
+      "acme": "acme.io/gpu",
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "other.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "k9s config file \"$ROOT/cfg/config.yaml\" load failed:\nInvalid type. Expected: object, given: string\nInvalid type. Expected: object, given: string",
+    "name": "gpu-vendors",
+    "proxies": [],
+    "state": {
+      "activeContextName": "",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/na",
+      "currentContext": null,
+      "currentContextError": "no active context available",
+      "favNamespaces": null,
+      "logo": "",
+      "readOnly": false
+    },
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/config.yaml": "f0644:67",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 0,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 0,
+            "warn": 101
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/clusters/cl-1/ct-1/config.yaml": "k9s:\n  cluster: cl-1\n  namespace:\n    active: default\n    lockFavorites: false\n    favorites:\n      - default\n  view:\n    active: po\n  featureGates:\n    nodeShell: false\n  proxy: null\n",
+      "cfg/config.yaml": "k9s:\n  thresholds:\n    cpu:\n      critical: 0\n      warn: 101\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "",
+    "name": "thresholds-partial",
+    "proxies": [],
+    "refineError": "",
+    "saveError": "",
+    "state": {
+      "activeContextName": "ct-1",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/cl-1/ct-1",
+      "currentContext": {
+        "cluster": "cl-1",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "default",
+          "favorites": [
+            "default"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "view": {
+          "active": "po"
+        }
+      },
+      "favNamespaces": [
+        "default"
+      ],
+      "logo": "",
+      "readOnly": false
+    },
+    "timeout": "2m0s",
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/clusters/cl-1": "d0744",
+      "cfg/clusters/cl-1/ct-1": "d0744",
+      "cfg/clusters/cl-1/ct-1/config.yaml": "f0600:184",
+      "cfg/config.yaml": "f0644:62",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": true,
+          "exclusions": {
+            "labels": {
+              "app": [
+                "a",
+                "b"
+              ]
+            },
+            "namespaces": [
+              "kube-system"
+            ]
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": -1,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 10000,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 0,
+        "shellPod": {
+          "image": "",
+          "labels": {
+            "a": "b"
+          },
+          "namespace": "",
+          "tty": true
+        },
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": true,
+          "exclusions": {
+            "labels": {
+              "app": [
+                "a",
+                "b"
+              ]
+            },
+            "namespaces": [
+              "kube-system"
+            ]
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 5000,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "shellPod": {
+          "image": "busybox:1.37.0",
+          "labels": {
+            "a": "b"
+          },
+          "limits": {
+            "cpu": "100m",
+            "memory": "100Mi"
+          },
+          "namespace": "",
+          "tty": true
+        },
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/clusters/cl-1/ct-1/config.yaml": "k9s:\n  cluster: cl-1\n  namespace:\n    active: default\n    lockFavorites: false\n    favorites:\n      - default\n  view:\n    active: po\n  featureGates:\n    nodeShell: false\n  proxy: null\n",
+      "cfg/config.yaml": "k9s:\n  shellPod:\n    image: ''\n    labels:\n      a: b\n    tty: true\n  logger:\n    tail: 10000\n    buffer: -1\n    sinceSeconds: 0\n    logBufferSize: 0\n  imageScans:\n    enable: true\n    exclusions:\n      namespaces: [kube-system]\n      labels:\n        app: [a, b]\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "k9s config file \"$ROOT/cfg/config.yaml\" load failed:\nlimits is required\nnamespace is required",
+    "name": "shellpod-logger",
+    "proxies": [],
+    "refineError": "",
+    "saveError": "",
+    "state": {
+      "activeContextName": "ct-1",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/cl-1/ct-1",
+      "currentContext": {
+        "cluster": "cl-1",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "default",
+          "favorites": [
+            "default"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "view": {
+          "active": "po"
+        }
+      },
+      "favNamespaces": [
+        "default"
+      ],
+      "logo": "",
+      "readOnly": false
+    },
+    "timeout": "2m0s",
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/clusters/cl-1": "d0744",
+      "cfg/clusters/cl-1/ct-1": "d0744",
+      "cfg/clusters/cl-1/ct-1/config.yaml": "f0600:184",
+      "cfg/config.yaml": "f0644:263",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 0.5,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 0.5,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/config.yaml": "k9s:\n  refreshRate: 0.5\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "",
+    "name": "refresh-flags",
+    "proxies": [],
+    "state": {
+      "activeContextName": "",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/na",
+      "currentContext": null,
+      "currentContextError": "no active context available",
+      "favNamespaces": null,
+      "logo": "",
+      "readOnly": false
+    },
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/config.yaml": "f0644:24",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 5,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 5,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 5,
+      "splashless": false
+    },
+    "files": {
+      "cfg/config.yaml": "k9s:\n  refreshRate: 5\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "",
+    "name": "refresh-flag-default",
+    "proxies": [],
+    "state": {
+      "activeContextName": "",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/na",
+      "currentContext": null,
+      "currentContextError": "no active context available",
+      "favNamespaces": null,
+      "logo": "",
+      "readOnly": false
+    },
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/config.yaml": "f0644:22",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 5,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 5,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 10,
+      "splashless": false
+    },
+    "files": {
+      "cfg/config.yaml": "k9s:\n  refreshRate: 5\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "",
+    "name": "refresh-flag-override",
+    "proxies": [],
+    "state": {
+      "activeContextName": "",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/na",
+      "currentContext": null,
+      "currentContextError": "no active context available",
+      "favNamespaces": null,
+      "logo": "",
+      "readOnly": false
+    },
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/config.yaml": "f0644:22",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 0,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": true,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 0,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": true,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": true,
+      "headless": true,
+      "invert": true,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": true
+    },
+    "files": {
+      "cfg/config.yaml": "k9s:\n  ui:\n    headless: false\n    invert: true\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "",
+    "name": "ui-flags",
+    "proxies": [],
+    "state": {
+      "activeContextName": "",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/na",
+      "currentContext": null,
+      "currentContextError": "no active context available",
+      "favNamespaces": null,
+      "logo": "",
+      "readOnly": false
+    },
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/config.yaml": "f0644:48",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 0,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 0,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": true,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/config.yaml": "k9s:\n  readOnly: false\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "",
+    "name": "read-only-flag",
+    "proxies": [],
+    "state": {
+      "activeContextName": "",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/na",
+      "currentContext": null,
+      "currentContextError": "no active context available",
+      "favNamespaces": null,
+      "logo": "",
+      "readOnly": true
+    },
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/config.yaml": "f0644:23",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": true,
+        "refreshRate": 0,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": true,
+        "refreshRate": 0,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/config.yaml": "k9s:\n  readOnly: true\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "",
+    "name": "write-flag",
+    "proxies": [],
+    "state": {
+      "activeContextName": "",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/na",
+      "currentContext": null,
+      "currentContextError": "no active context available",
+      "favNamespaces": null,
+      "logo": "",
+      "readOnly": false
+    },
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/config.yaml": "f0644:22",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 0,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/clusters/cl-1/ct-1/config.yaml": "k9s:\n  cluster: cl-1\n  namespace:\n    active: default\n    lockFavorites: false\n    favorites:\n      - default\n  view:\n    active: po\n  featureGates:\n    nodeShell: false\n  proxy: null\n",
+      "cfg/config.yaml": "k9s: {}\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "",
+    "name": "command-flag",
+    "proxies": [],
+    "refineError": "",
+    "state": {
+      "activeContextName": "ct-1",
+      "activeNamespace": "fred",
+      "activeView": "svc",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/cl-1/ct-1",
+      "currentContext": {
+        "cluster": "cl-1",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "fred",
+          "favorites": [
+            "fred",
+            "default"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "view": {
+          "active": "po"
+        }
+      },
+      "favNamespaces": [
+        "fred",
+        "default"
+      ],
+      "logo": "",
+      "readOnly": false
+    },
+    "timeout": "2m0s",
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/clusters/cl-1": "d0744",
+      "cfg/clusters/cl-1/ct-1": "d0744",
+      "cfg/clusters/cl-1/ct-1/config.yaml": "f0600:184",
+      "cfg/config.yaml": "f0644:8",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 0,
+        "screenDumpDir": "$ROOT/dumps-cfg",
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "screenDumpDir": "$ROOT/dumps-flag",
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/clusters/cl-1/ct-1/config.yaml": "k9s:\n  cluster: cl-1\n  namespace:\n    active: default\n    lockFavorites: false\n    favorites:\n      - default\n  view:\n    active: po\n  featureGates:\n    nodeShell: false\n  proxy: null\n",
+      "cfg/config.yaml": "k9s:\n  screenDumpDir: $ROOT/dumps-cfg\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "",
+    "name": "screen-dump-flag",
+    "proxies": [],
+    "refineError": "",
+    "saveError": "",
+    "state": {
+      "activeContextName": "ct-1",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/dumps-flag/cl-1/ct-1",
+      "currentContext": {
+        "cluster": "cl-1",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "default",
+          "favorites": [
+            "default"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "view": {
+          "active": "po"
+        }
+      },
+      "favNamespaces": [
+        "default"
+      ],
+      "logo": "",
+      "readOnly": false
+    },
+    "timeout": "2m0s",
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/clusters/cl-1": "d0744",
+      "cfg/clusters/cl-1/ct-1": "d0744",
+      "cfg/clusters/cl-1/ct-1/config.yaml": "f0600:184",
+      "cfg/config.yaml": "f0644:38",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 0,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/clusters/cl-1/ct-1/config.yaml": "k9s:\n  namespace:\n    active: blee\n    favorites: [blee]\n  view:\n    active: dp kube-system\n",
+      "cfg/config.yaml": "k9s: {}\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "",
+    "name": "refine-namespace-resets-view",
+    "proxies": [],
+    "refineError": "",
+    "state": {
+      "activeContextName": "ct-1",
+      "activeNamespace": "zorg",
+      "activeView": "dp",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/cl-1/ct-1",
+      "currentContext": {
+        "cluster": "cl-1",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "zorg",
+          "favorites": [
+            "zorg",
+            "blee"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "view": {
+          "active": "dp"
+        }
+      },
+      "favNamespaces": [
+        "zorg",
+        "blee"
+      ],
+      "logo": "",
+      "readOnly": false
+    },
+    "timeout": "2m0s",
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0755",
+      "cfg/clusters/cl-1": "d0755",
+      "cfg/clusters/cl-1/ct-1": "d0755",
+      "cfg/clusters/cl-1/ct-1/config.yaml": "f0644:92",
+      "cfg/config.yaml": "f0644:8",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 0,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/clusters/cl-1/ct-1/config.yaml": "k9s:\n  view:\n    active: po fred\n",
+      "cfg/config.yaml": "k9s: {}\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "",
+    "name": "refine-all-namespaces",
+    "proxies": [],
+    "refineError": "",
+    "state": {
+      "activeContextName": "ct-1",
+      "activeNamespace": "all",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/cl-1/ct-1",
+      "currentContext": {
+        "cluster": "cl-1",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "all",
+          "favorites": [
+            "all",
+            "default"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "view": {
+          "active": "po"
+        }
+      },
+      "favNamespaces": [
+        "all",
+        "default"
+      ],
+      "logo": "",
+      "readOnly": false
+    },
+    "timeout": "2m0s",
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0755",
+      "cfg/clusters/cl-1": "d0755",
+      "cfg/clusters/cl-1/ct-1": "d0755",
+      "cfg/clusters/cl-1/ct-1/config.yaml": "f0644:33",
+      "cfg/config.yaml": "f0644:8",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 0,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/clusters/cl-2/ct-2/config.yaml": "k9s:\n  cluster: cl-2\n  namespace:\n    active: ns-2\n    lockFavorites: false\n    favorites:\n      - ns-2\n      - default\n  view:\n    active: po\n  featureGates:\n    nodeShell: false\n  proxy: null\n",
+      "cfg/config.yaml": "k9s: {}\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "",
+    "name": "refine-context-flag",
+    "proxies": [],
+    "refineError": "",
+    "saveError": "",
+    "state": {
+      "activeContextName": "ct-2",
+      "activeNamespace": "ns-2",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/cl-2/ct-2",
+      "currentContext": {
+        "cluster": "cl-2",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "ns-2",
+          "favorites": [
+            "ns-2",
+            "default"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "view": {
+          "active": "po"
+        }
+      },
+      "favNamespaces": [
+        "ns-2",
+        "default"
+      ],
+      "logo": "",
+      "readOnly": false
+    },
+    "timeout": "2m0s",
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/clusters/cl-2": "d0744",
+      "cfg/clusters/cl-2/ct-2": "d0744",
+      "cfg/clusters/cl-2/ct-2/config.yaml": "f0600:194",
+      "cfg/config.yaml": "f0644:8",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 0,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 0,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/config.yaml": "k9s: {}\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "",
+    "name": "refine-unknown-context",
+    "proxies": [],
+    "refineError": "k8sflags. unable to activate context \"nope\": no context found for: \"nope\"",
+    "state": {
+      "activeContextName": "nope",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/na",
+      "currentContext": null,
+      "currentContextError": "no context found for: \"nope\"",
+      "favNamespaces": null,
+      "logo": "",
+      "readOnly": false
+    },
+    "timeout": "2m0s",
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/config.yaml": "f0644:8",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 0,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 0,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/config.yaml": "k9s: {}\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "",
+    "name": "refine-no-current",
+    "proxies": [],
+    "refineError": "",
+    "state": {
+      "activeContextName": "",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/na",
+      "currentContext": null,
+      "currentContextError": "no active context available",
+      "favNamespaces": null,
+      "logo": "",
+      "readOnly": false
+    },
+    "timeout": "2m0s",
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/config.yaml": "f0644:8",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "90s",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 0,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "90s",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/clusters/cl-1/ct-1/config.yaml": "k9s:\n  cluster: cl-1\n  namespace:\n    active: default\n    lockFavorites: false\n    favorites:\n      - default\n  view:\n    active: po\n  featureGates:\n    nodeShell: false\n  proxy: null\n",
+      "cfg/config.yaml": "k9s:\n  apiServerTimeout: 90s\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "",
+    "name": "refine-timeout-config",
+    "proxies": [],
+    "refineError": "",
+    "state": {
+      "activeContextName": "ct-1",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/cl-1/ct-1",
+      "currentContext": {
+        "cluster": "cl-1",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "default",
+          "favorites": [
+            "default"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "view": {
+          "active": "po"
+        }
+      },
+      "favNamespaces": [
+        "default"
+      ],
+      "logo": "",
+      "readOnly": false
+    },
+    "timeout": "1m30s",
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/clusters/cl-1": "d0744",
+      "cfg/clusters/cl-1/ct-1": "d0744",
+      "cfg/clusters/cl-1/ct-1/config.yaml": "f0600:184",
+      "cfg/config.yaml": "f0644:29",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "soon",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 0,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "soon",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/clusters/cl-1/ct-1/config.yaml": "k9s:\n  cluster: cl-1\n  namespace:\n    active: default\n    lockFavorites: false\n    favorites:\n      - default\n  view:\n    active: po\n  featureGates:\n    nodeShell: false\n  proxy: null\n",
+      "cfg/config.yaml": "k9s:\n  apiServerTimeout: soon\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "",
+    "name": "refine-timeout-invalid",
+    "proxies": [],
+    "refineError": "",
+    "state": {
+      "activeContextName": "ct-1",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/cl-1/ct-1",
+      "currentContext": {
+        "cluster": "cl-1",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "default",
+          "favorites": [
+            "default"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "view": {
+          "active": "po"
+        }
+      },
+      "favNamespaces": [
+        "default"
+      ],
+      "logo": "",
+      "readOnly": false
+    },
+    "timeout": "2m0s",
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/clusters/cl-1": "d0744",
+      "cfg/clusters/cl-1/ct-1": "d0744",
+      "cfg/clusters/cl-1/ct-1/config.yaml": "f0600:184",
+      "cfg/config.yaml": "f0644:30",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "90s",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 0,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "90s",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/clusters/cl-1/ct-1/config.yaml": "k9s:\n  cluster: cl-1\n  namespace:\n    active: default\n    lockFavorites: false\n    favorites:\n      - default\n  view:\n    active: po\n  featureGates:\n    nodeShell: false\n  proxy: null\n",
+      "cfg/config.yaml": "k9s:\n  apiServerTimeout: 90s\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "",
+    "name": "refine-timeout-flag",
+    "proxies": [],
+    "refineError": "",
+    "state": {
+      "activeContextName": "ct-1",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/cl-1/ct-1",
+      "currentContext": {
+        "cluster": "cl-1",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "default",
+          "favorites": [
+            "default"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "view": {
+          "active": "po"
+        }
+      },
+      "favNamespaces": [
+        "default"
+      ],
+      "logo": "",
+      "readOnly": false
+    },
+    "timeout": "5s",
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/clusters/cl-1": "d0744",
+      "cfg/clusters/cl-1/ct-1": "d0744",
+      "cfg/clusters/cl-1/ct-1/config.yaml": "f0600:184",
+      "cfg/config.yaml": "f0644:29",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "127.0.0.1",
+        "readOnly": false,
+        "refreshRate": 0,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "0.0.0.0",
+        "readOnly": false,
+        "refreshRate": 2,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/clusters/cl-1/ct-1/config.yaml": "k9s:\n  cluster: cl-1\n  namespace:\n    active: default\n    lockFavorites: false\n    favorites:\n      - default\n  view:\n    active: po\n  featureGates:\n    nodeShell: false\n  proxy: null\n",
+      "cfg/config.yaml": "k9s:\n  portForwardAddress: 127.0.0.1\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "",
+    "name": "env-pf-address",
+    "proxies": [],
+    "refineError": "",
+    "saveError": "",
+    "state": {
+      "activeContextName": "ct-1",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/cl-1/ct-1",
+      "currentContext": {
+        "cluster": "cl-1",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "default",
+          "favorites": [
+            "default"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "view": {
+          "active": "po"
+        }
+      },
+      "favNamespaces": [
+        "default"
+      ],
+      "logo": "",
+      "readOnly": false
+    },
+    "timeout": "2m0s",
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/clusters/cl-1": "d0744",
+      "cfg/clusters/cl-1/ct-1": "d0744",
+      "cfg/clusters/cl-1/ct-1/config.yaml": "f0600:184",
+      "cfg/config.yaml": "f0644:37",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 0,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/clusters/cl-1/ct-1/config.yaml": "k9s:\n  cluster: cl-1\n  namespace:\n    active: default\n    lockFavorites: false\n    favorites:\n      - default\n  view:\n    active: po\n  featureGates:\n    nodeShell: true\n  proxy: null\n",
+      "cfg/config.yaml": "k9s: {}\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "",
+    "name": "env-node-shell",
+    "proxies": [],
+    "refineError": "",
+    "saveError": "",
+    "state": {
+      "activeContextName": "ct-1",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/cl-1/ct-1",
+      "currentContext": {
+        "cluster": "cl-1",
+        "featureGates": {
+          "nodeShell": true
+        },
+        "namespace": {
+          "active": "default",
+          "favorites": [
+            "default"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "view": {
+          "active": "po"
+        }
+      },
+      "favNamespaces": [
+        "default"
+      ],
+      "logo": "",
+      "readOnly": false
+    },
+    "timeout": "2m0s",
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0744",
+      "cfg/clusters/cl-1": "d0744",
+      "cfg/clusters/cl-1/ct-1": "d0744",
+      "cfg/clusters/cl-1/ct-1/config.yaml": "f0600:183",
+      "cfg/config.yaml": "f0644:8",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 0,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 0,
+          "showTime": false,
+          "sinceSeconds": 0,
+          "tail": 0,
+          "textWrap": false
+        },
+        "maxConnRetry": 0,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "",
+        "readOnly": false,
+        "refreshRate": 0,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logo": "global",
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "shellPod": null,
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logo": "global",
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "cfg/clusters/cl-1/ct-1/config.yaml": "k9s:\n  cluster: cl-1\n  readOnly: true\n  logo: ctx logo\n  namespace:\n    active: default\n    lockFavorites: false\n    favorites:\n      - default\n      - a\n      - b\n      - c\n      - d\n      - e\n      - f\n      - g\n      - h\n  view:\n    active: po\n  featureGates:\n    nodeShell: false\n  proxy:\n    address: http://proxy:3128\n",
+      "cfg/config.yaml": "k9s:\n  readOnly: false\n  ui:\n    logo: global\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "",
+    "name": "context-overrides",
+    "proxies": [
+      "http://proxy:3128"
+    ],
+    "refineError": "",
+    "saveError": "",
+    "state": {
+      "activeContextName": "ct-1",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/cfg/screen-dumps/cl-1/ct-1",
+      "currentContext": {
+        "cluster": "cl-1",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "logo": "ctx logo",
+        "namespace": {
+          "active": "default",
+          "favorites": [
+            "default",
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": {
+          "address": "http://proxy:3128"
+        },
+        "readOnly": true,
+        "view": {
+          "active": "po"
+        }
+      },
+      "favNamespaces": [
+        "default",
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "logo": "ctx logo",
+      "readOnly": true
+    },
+    "timeout": "2m0s",
+    "tree": {
+      "cfg": "d0755",
+      "cfg/benchmarks": "d0744",
+      "cfg/clusters": "d0755",
+      "cfg/clusters/cl-1": "d0755",
+      "cfg/clusters/cl-1/ct-1": "d0755",
+      "cfg/clusters/cl-1/ct-1/config.yaml": "f0644:324",
+      "cfg/config.yaml": "f0644:46",
+      "cfg/screen-dumps": "d0744",
+      "cfg/skins": "d0744",
+      "tmp": "d0744",
+      "tmp/$USER": "d0744",
+      "tmp/$USER/k9s": "d0744"
+    }
+  },
+  {
+    "afterLoad": {
+      "k9s": {
+        "apiServerTimeout": "2m0s",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "screenDumpDir": "$ROOT/home/.local/state/k9s/screen-dumps",
+        "shellPod": {
+          "image": "busybox:1.37.0",
+          "limits": {
+            "cpu": "100m",
+            "memory": "100Mi"
+          },
+          "namespace": "default"
+        },
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "afterRefine": {
+      "k9s": {
+        "apiServerTimeout": "2m0s",
+        "defaultView": "",
+        "disablePodCounting": false,
+        "gpuVendors": {},
+        "imageScans": {
+          "enable": false,
+          "exclusions": {
+            "labels": {},
+            "namespaces": []
+          }
+        },
+        "liveViewAutoRefresh": false,
+        "logger": {
+          "buffer": 5000,
+          "columnLock": false,
+          "disableAutoscroll": false,
+          "logBufferSize": 50,
+          "showTime": false,
+          "sinceSeconds": -1,
+          "tail": 100,
+          "textWrap": false
+        },
+        "maxConnRetry": 5,
+        "noExitOnCtrlC": false,
+        "portForwardAddress": "localhost",
+        "readOnly": false,
+        "refreshRate": 2,
+        "screenDumpDir": "$ROOT/home/.local/state/k9s/screen-dumps",
+        "shellPod": {
+          "image": "busybox:1.37.0",
+          "limits": {
+            "cpu": "100m",
+            "memory": "100Mi"
+          },
+          "namespace": "default"
+        },
+        "skipLatestRevCheck": false,
+        "thresholds": {
+          "cpu": {
+            "critical": 90,
+            "warn": 70
+          },
+          "memory": {
+            "critical": 90,
+            "warn": 70
+          }
+        },
+        "ui": {
+          "crumbsless": false,
+          "defaultsToFullScreen": false,
+          "enableMouse": false,
+          "headless": false,
+          "invert": false,
+          "logoless": false,
+          "noIcons": false,
+          "reactive": false,
+          "splashless": false,
+          "useFullGVRTitle": false
+        }
+      }
+    },
+    "derived": {
+      "crumbsless": false,
+      "headless": false,
+      "invert": false,
+      "logoless": false,
+      "readOnly": false,
+      "refreshRate": 2,
+      "splashless": false
+    },
+    "files": {
+      "home/.config/k9s/config.yaml": "k9s:\n  liveViewAutoRefresh: false\n  gpuVendors: {}\n  screenDumpDir: $ROOT/home/.local/state/k9s/screen-dumps\n  refreshRate: 2\n  apiServerTimeout: 2m0s\n  maxConnRetry: 5\n  readOnly: false\n  noExitOnCtrlC: false\n  portForwardAddress: localhost\n  ui:\n    enableMouse: false\n    headless: false\n    logoless: false\n    crumbsless: false\n    splashless: false\n    reactive: false\n    noIcons: false\n    invert: false\n    defaultsToFullScreen: false\n    useFullGVRTitle: false\n  skipLatestRevCheck: false\n  disablePodCounting: false\n  shellPod:\n    image: busybox:1.37.0\n    namespace: default\n    limits:\n      cpu: 100m\n      memory: 100Mi\n  imageScans:\n    enable: false\n    exclusions:\n      namespaces: []\n      labels: {}\n  logger:\n    tail: 100\n    buffer: 5000\n    sinceSeconds: -1\n    textWrap: false\n    disableAutoscroll: false\n    columnLock: false\n    showTime: false\n    logBufferSize: 50\n  thresholds:\n    cpu:\n      critical: 90\n      warn: 70\n    memory:\n      critical: 90\n      warn: 70\n  defaultView: \"\"\n",
+      "xdg-data/k9s/clusters/cl-1/ct-1/config.yaml": "k9s:\n  cluster: cl-1\n  namespace:\n    active: default\n    lockFavorites: false\n    favorites:\n      - default\n  view:\n    active: po\n  featureGates:\n    nodeShell: false\n  proxy: null\n"
+    },
+    "gpuVendors": {
+      "amd": "amd.com/gpu",
+      "intel": "gpu.intel.com/i915",
+      "nvidia": "nvidia.com/gpu",
+      "nvidia-shared": "nvidia.com/gpu.shared"
+    },
+    "loadError": "open $ROOT/home/.config/k9s/config.yaml: no such file or directory",
+    "name": "xdg-layout",
+    "proxies": [],
+    "refineError": "",
+    "saveError": "",
+    "state": {
+      "activeContextName": "ct-1",
+      "activeNamespace": "default",
+      "activeView": "po",
+      "contextScreenDumpDir": "$ROOT/home/.local/state/k9s/screen-dumps/cl-1/ct-1",
+      "currentContext": {
+        "cluster": "cl-1",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "default",
+          "favorites": [
+            "default"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "view": {
+          "active": "po"
+        }
+      },
+      "favNamespaces": [
+        "default"
+      ],
+      "logo": "",
+      "readOnly": false
+    },
+    "timeout": "2m0s",
+    "tree": {
+      "home": "d0700",
+      "home/.config": "d0700",
+      "home/.config/k9s": "d0700",
+      "home/.config/k9s/config.yaml": "f0600:1018",
+      "home/.config/k9s/skins": "d0744",
+      "home/.local": "d0700",
+      "home/.local/state": "d0700",
+      "home/.local/state/k9s": "d0744",
+      "xdg-data": "d0700",
+      "xdg-data/k9s": "d0744",
+      "xdg-data/k9s/clusters": "d0744",
+      "xdg-data/k9s/clusters/cl-1": "d0744",
+      "xdg-data/k9s/clusters/cl-1/ct-1": "d0744",
+      "xdg-data/k9s/clusters/cl-1/ct-1/config.yaml": "f0600:184"
+    }
+  }
+]

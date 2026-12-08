@@ -1,0 +1,461 @@
+[
+  {
+    "config": {
+      "k9s": {
+        "cluster": "cl-1",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "ns-1",
+          "favorites": [
+            "default"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "view": {
+          "active": "po"
+        }
+      }
+    },
+    "error": "",
+    "file": "k9s:\n  cluster: cl-1\n  namespace:\n    active: ns-1\n    lockFavorites: false\n    favorites:\n      - default\n  view:\n    active: po\n  featureGates:\n    nodeShell: false\n  proxy: null\n",
+    "name": "missing-generated",
+    "tree": {
+      "clusters": "d0744",
+      "clusters/cl-1": "d0744",
+      "clusters/cl-1/ct-1": "d0744",
+      "clusters/cl-1/ct-1/config.yaml": "f0600:181"
+    }
+  },
+  {
+    "config": {
+      "k9s": {
+        "cluster": "cl-1",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "default",
+          "favorites": [
+            "default"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "view": {
+          "active": "po"
+        }
+      }
+    },
+    "error": "",
+    "file": "k9s:\n  cluster: cl-1\n  namespace:\n    active: default\n    lockFavorites: false\n    favorites:\n      - default\n  view:\n    active: po\n  featureGates:\n    nodeShell: false\n  proxy: null\n",
+    "name": "missing-blank-ns",
+    "tree": {
+      "clusters": "d0744",
+      "clusters/cl-1": "d0744",
+      "clusters/cl-1/ct-1": "d0744",
+      "clusters/cl-1/ct-1/config.yaml": "f0600:184"
+    }
+  },
+  {
+    "config": {
+      "k9s": {
+        "cluster": "arn:aws:eks:eu-west-1:1:cluster/fred",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "kube-system",
+          "favorites": [
+            "default"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "view": {
+          "active": "po"
+        }
+      }
+    },
+    "error": "",
+    "file": "k9s:\n  cluster: arn:aws:eks:eu-west-1:1:cluster/fred\n  namespace:\n    active: kube-system\n    lockFavorites: false\n    favorites:\n      - default\n  view:\n    active: po\n  featureGates:\n    nodeShell: false\n  proxy: null\n",
+    "name": "sanitized-names",
+    "tree": {
+      "clusters": "d0744",
+      "clusters/arn-aws-eks-eu-west-1-1-cluster-fred": "d0744",
+      "clusters/arn-aws-eks-eu-west-1-1-cluster-fred/arn-aws-eks-eu-west-1-1-cluster-fred": "d0744",
+      "clusters/arn-aws-eks-eu-west-1-1-cluster-fred/arn-aws-eks-eu-west-1-1-cluster-fred/config.yaml": "f0600:220"
+    }
+  },
+  {
+    "config": {
+      "k9s": {
+        "cluster": "cl-1",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "ns-1",
+          "favorites": [
+            "default"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "view": {
+          "active": "po"
+        }
+      }
+    },
+    "error": "",
+    "file": "k9s:\n  cluster: cl-1\n  namespace:\n    active: ns-1\n    lockFavorites: false\n    favorites:\n      - default\n  view:\n    active: po\n  featureGates:\n    nodeShell: false\n  proxy: null\n",
+    "name": "empty-file",
+    "tree": {
+      "clusters": "d0755",
+      "clusters/cl-1": "d0755",
+      "clusters/cl-1/ct-1": "d0755",
+      "clusters/cl-1/ct-1/config.yaml": "f0644:181"
+    }
+  },
+  {
+    "config": {
+      "k9s": {
+        "cluster": "cl-1",
+        "featureGates": {
+          "nodeShell": true
+        },
+        "namespace": {
+          "active": "fred",
+          "favorites": [
+            "fred",
+            "default"
+          ],
+          "lockFavorites": true
+        },
+        "proxy": {
+          "address": "http://localhost:8080"
+        },
+        "readOnly": true,
+        "skin": "dracula",
+        "view": {
+          "active": "dp"
+        }
+      }
+    },
+    "error": "",
+    "file": "k9s:\n  cluster: cl-1\n  readOnly: true\n  skin: dracula\n  namespace:\n    active: fred\n    lockFavorites: true\n    favorites: [fred, default]\n  view:\n    active: dp\n  featureGates:\n    nodeShell: true\n  proxy:\n    address: http://localhost:8080\n",
+    "name": "existing",
+    "tree": {
+      "clusters": "d0755",
+      "clusters/cl-1": "d0755",
+      "clusters/cl-1/ct-1": "d0755",
+      "clusters/cl-1/ct-1/config.yaml": "f0644:242"
+    }
+  },
+  {
+    "config": {
+      "k9s": {
+        "cluster": "cl-1",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "x",
+          "favorites": [],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "view": null
+      }
+    },
+    "error": "",
+    "file": "k9s:\n  cluster: cl-1\n  bogus: 1\n  namespace:\n    active: x\n    blee: [1]\n",
+    "name": "existing-schema-errors",
+    "tree": {
+      "clusters": "d0755",
+      "clusters/cl-1": "d0755",
+      "clusters/cl-1/ct-1": "d0755",
+      "clusters/cl-1/ct-1/config.yaml": "f0644:73"
+    }
+  },
+  {
+    "config": {
+      "k9s": null
+    },
+    "error": "",
+    "file": "k9s: ~\n",
+    "name": "existing-null-context",
+    "tree": {
+      "clusters": "d0755",
+      "clusters/cl-1": "d0755",
+      "clusters/cl-1/ct-1": "d0755",
+      "clusters/cl-1/ct-1/config.yaml": "f0644:7"
+    }
+  },
+  {
+    "config": {
+      "k9s": null
+    },
+    "error": "",
+    "file": "foo: bar\n",
+    "name": "existing-no-k9s-key",
+    "tree": {
+      "clusters": "d0755",
+      "clusters/cl-1": "d0755",
+      "clusters/cl-1/ct-1": "d0755",
+      "clusters/cl-1/ct-1/config.yaml": "f0644:9"
+    }
+  },
+  {
+    "config": null,
+    "error": "context-config yaml load failed: yaml: line 1: did not find expected node content\nk9s: [\n",
+    "file": "k9s: [\n",
+    "name": "existing-syntax-error",
+    "tree": {
+      "clusters": "d0755",
+      "clusters/cl-1": "d0755",
+      "clusters/cl-1/ct-1": "d0755",
+      "clusters/cl-1/ct-1/config.yaml": "f0644:7"
+    }
+  },
+  {
+    "config": null,
+    "error": "context-config yaml load failed: yaml: unmarshal errors:\n  line 3: cannot unmarshal !!str `fred` into []string\nk9s:\n  namespace:\n    favorites: fred\n    active: x\n",
+    "file": "k9s:\n  namespace:\n    favorites: fred\n    active: x\n",
+    "name": "existing-type-error",
+    "tree": {
+      "clusters": "d0755",
+      "clusters/cl-1": "d0755",
+      "clusters/cl-1/ct-1": "d0755",
+      "clusters/cl-1/ct-1/config.yaml": "f0644:52"
+    }
+  },
+  {
+    "config": {
+      "k9s": {
+        "featureGates": {
+          "nodeShell": false
+        },
+        "logo": "line 1\nline 2\n",
+        "namespace": null,
+        "proxy": null,
+        "readOnly": true,
+        "view": null
+      }
+    },
+    "error": "",
+    "file": "k9s:\n  readOnly: yes\n  logo: |\n    line 1\n    line 2\n",
+    "name": "existing-read-only-yaml11",
+    "tree": {
+      "clusters": "d0755",
+      "clusters/cl-1": "d0755",
+      "clusters/cl-1/ct-1": "d0755",
+      "clusters/cl-1/ct-1/config.yaml": "f0644:53"
+    }
+  },
+  {
+    "config": {
+      "k9s": {
+        "cluster": "cl-1",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "x",
+          "favorites": [
+            "x",
+            "a",
+            "b",
+            "c"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "view": {
+          "active": "po"
+        }
+      }
+    },
+    "error": "",
+    "file": "k9s:\n  cluster: cl-1\n  namespace:\n    active: x\n    lockFavorites: false\n    favorites:\n      - x\n      - a\n      - b\n      - c\n  view:\n    active: po\n  featureGates:\n    nodeShell: false\n  proxy: null\n",
+    "name": "save-merge-favorites",
+    "tree": {
+      "clusters": "d0755",
+      "clusters/cl-1": "d0755",
+      "clusters/cl-1/ct-1": "d0755",
+      "clusters/cl-1/ct-1/config.yaml": "f0644:202"
+    }
+  },
+  {
+    "config": {
+      "k9s": {
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "x",
+          "favorites": [
+            "x"
+          ],
+          "lockFavorites": true
+        },
+        "proxy": null,
+        "view": null
+      }
+    },
+    "error": "",
+    "file": "k9s:\n  namespace:\n    active: x\n    lockFavorites: true\n    favorites:\n      - x\n  view: null\n  featureGates:\n    nodeShell: false\n  proxy: null\n",
+    "name": "save-locked-favorites",
+    "tree": {
+      "clusters": "d0755",
+      "clusters/cl-1": "d0755",
+      "clusters/cl-1/ct-1": "d0755",
+      "clusters/cl-1/ct-1/config.yaml": "f0644:145"
+    }
+  },
+  {
+    "config": {
+      "k9s": {
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "x",
+          "favorites": [
+            "x",
+            "y",
+            "n1",
+            "n2",
+            "n3",
+            "n4",
+            "n5",
+            "n6",
+            "n7"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "view": null
+      }
+    },
+    "error": "",
+    "file": "k9s:\n  namespace:\n    active: x\n    lockFavorites: false\n    favorites:\n      - x\n      - \"y\"\n      - n1\n      - n2\n      - n3\n      - n4\n      - n5\n      - n6\n      - n7\n  view: null\n  featureGates:\n    nodeShell: false\n  proxy: null\n",
+    "name": "save-trim-favorites",
+    "tree": {
+      "clusters": "d0755",
+      "clusters/cl-1": "d0755",
+      "clusters/cl-1/ct-1": "d0755",
+      "clusters/cl-1/ct-1/config.yaml": "f0644:235"
+    }
+  },
+  {
+    "config": {
+      "k9s": {
+        "cluster": "cl-1",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "default",
+          "favorites": [
+            "default",
+            "a"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "view": null
+      }
+    },
+    "error": "",
+    "file": "k9s:\n  cluster: cl-1\n  namespace:\n    active: default\n    lockFavorites: false\n    favorites:\n      - default\n      - a\n  view: null\n  featureGates:\n    nodeShell: false\n  proxy: null\n",
+    "name": "save-no-namespace",
+    "tree": {
+      "clusters": "d0755",
+      "clusters/cl-1": "d0755",
+      "clusters/cl-1/ct-1": "d0755",
+      "clusters/cl-1/ct-1/config.yaml": "f0644:184"
+    }
+  },
+  {
+    "config": {
+      "k9s": null
+    },
+    "error": "",
+    "file": "k9s: null\n",
+    "name": "save-null-context",
+    "tree": {
+      "clusters": "d0755",
+      "clusters/cl-1": "d0755",
+      "clusters/cl-1/ct-1": "d0755",
+      "clusters/cl-1/ct-1/config.yaml": "f0644:10"
+    }
+  },
+  {
+    "config": {
+      "k9s": {
+        "cluster": "cl-2",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "namespace": {
+          "active": "all",
+          "favorites": [
+            "all"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": {
+          "address": "http://p"
+        },
+        "readOnly": false,
+        "view": null
+      }
+    },
+    "error": "",
+    "file": "k9s:\n  cluster: cl-2\n  readOnly: false\n  namespace:\n    active: all\n    lockFavorites: false\n    favorites:\n      - all\n  view: null\n  featureGates:\n    nodeShell: false\n  proxy:\n    address: http://p\n",
+    "name": "save-new-file",
+    "tree": {
+      "clusters": "d0744",
+      "clusters/cl-2": "d0744",
+      "clusters/cl-2/ct-2": "d0744",
+      "clusters/cl-2/ct-2/config.yaml": "f0600:201"
+    }
+  },
+  {
+    "config": {
+      "k9s": {
+        "cluster": "arn:aws:eks:x",
+        "featureGates": {
+          "nodeShell": false
+        },
+        "logo": "multi\nline\n",
+        "namespace": {
+          "active": "*",
+          "favorites": [
+            "007",
+            "null",
+            "1.5",
+            "a b",
+            "- x"
+          ],
+          "lockFavorites": false
+        },
+        "proxy": null,
+        "skin": "yes",
+        "view": null
+      }
+    },
+    "error": "",
+    "file": "k9s:\n  cluster: arn:aws:eks:x\n  skin: \"yes\"\n  logo: |\n    multi\n    line\n  namespace:\n    active: '*'\n    lockFavorites: false\n    favorites:\n      - \"007\"\n      - \"null\"\n      - \"1.5\"\n      - a b\n      - '- x'\n  view: null\n  featureGates:\n    nodeShell: false\n  proxy: null\n",
+    "name": "save-special-strings",
+    "tree": {
+      "clusters": "d0744",
+      "clusters/cl-2": "d0744",
+      "clusters/cl-2/ct-2": "d0744",
+      "clusters/cl-2/ct-2/config.yaml": "f0600:275"
+    }
+  }
+]

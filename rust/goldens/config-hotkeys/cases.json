@@ -1,0 +1,127 @@
+[
+  {
+    "error": false,
+    "hotkeys": {
+      "hotKeys": {}
+    },
+    "name": "none"
+  },
+  {
+    "error": false,
+    "hotkeys": {
+      "hotKeys": {
+        "shift-0": {
+          "command": "pods",
+          "description": "pods",
+          "keepHistory": false,
+          "override": false,
+          "shortCut": "Shift-0"
+        },
+        "shift-1": {
+          "command": "dp",
+          "description": "dp",
+          "keepHistory": true,
+          "override": true,
+          "shortCut": "Shift-1"
+        }
+      }
+    },
+    "name": "global-only"
+  },
+  {
+    "error": false,
+    "hotkeys": {
+      "hotKeys": {
+        "ctrl-x": {
+          "command": "xray po",
+          "description": "",
+          "keepHistory": false,
+          "override": false,
+          "shortCut": "Ctrl-X"
+        },
+        "shift-0": {
+          "command": "svc",
+          "description": "svc",
+          "keepHistory": false,
+          "override": false,
+          "shortCut": "Shift-9"
+        }
+      }
+    },
+    "name": "global-and-context"
+  },
+  {
+    "error": false,
+    "hotkeys": {
+      "hotKeys": {
+        "pods": {
+          "command": "pods",
+          "description": "Launch pod view",
+          "keepHistory": true,
+          "override": false,
+          "shortCut": "shift-0"
+        }
+      }
+    },
+    "name": "testdata"
+  },
+  {
+    "error": false,
+    "hotkeys": {
+      "hotKeys": {}
+    },
+    "name": "template"
+  },
+  {
+    "error": true,
+    "hotkeys": {
+      "hotKeys": {
+        "shift-0": {
+          "command": "pods",
+          "description": "",
+          "keepHistory": false,
+          "override": false,
+          "shortCut": "Shift-0"
+        }
+      }
+    },
+    "name": "context-type-error"
+  },
+  {
+    "error": true,
+    "hotkeys": {
+      "hotKeys": {}
+    },
+    "name": "global-syntax-error"
+  },
+  {
+    "error": false,
+    "hotkeys": {
+      "hotKeys": {
+        "a": {
+          "command": "svc",
+          "description": "",
+          "keepHistory": false,
+          "override": false,
+          "shortCut": ""
+        }
+      }
+    },
+    "name": "schema-warning-only"
+  },
+  {
+    "error": false,
+    "hotkeys": {
+      "hotKeys": {
+        "a": {
+          "command": "svc",
+          "description": "",
+          "keepHistory": false,
+          "override": false,
+          "shortCut": ""
+        }
+      }
+    },
+    "name": "null-hotkeys"
+  }
+]
