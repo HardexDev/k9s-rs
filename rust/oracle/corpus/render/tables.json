@@ -1,0 +1,955 @@
+[
+ {
+  "name": "configmaps-ns",
+  "ns": "default",
+  "namespaced": true,
+  "table": {
+   "kind": "Table",
+   "apiVersion": "meta.k8s.io/v1",
+   "metadata": {
+    "resourceVersion": "123"
+   },
+   "columnDefinitions": [
+    {
+     "name": "Name",
+     "type": "string",
+     "format": "name",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Data",
+     "type": "integer",
+     "format": "",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Age",
+     "type": "date",
+     "format": "",
+     "description": "",
+     "priority": 0
+    }
+   ],
+   "rows": [
+    {
+     "cells": [
+      "kube-root-ca.crt",
+      1,
+      "125d"
+     ],
+     "object": {
+      "kind": "PartialObjectMetadata",
+      "apiVersion": "meta.k8s.io/v1",
+      "metadata": {
+       "name": "kube-root-ca.crt",
+       "uid": "uid-kube-root-ca.crt",
+       "namespace": "default",
+       "creationTimestamp": "$NOW-3000h"
+      }
+     }
+    },
+    {
+     "cells": [
+      "app-config",
+      3,
+      "5m"
+     ],
+     "object": {
+      "kind": "PartialObjectMetadata",
+      "apiVersion": "meta.k8s.io/v1",
+      "metadata": {
+       "name": "app-config",
+       "uid": "uid-app-config",
+       "namespace": "default",
+       "creationTimestamp": "$NOW-5m"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "configmaps-all",
+  "ns": "",
+  "namespaced": true,
+  "table": {
+   "kind": "Table",
+   "apiVersion": "meta.k8s.io/v1",
+   "metadata": {
+    "resourceVersion": "123"
+   },
+   "columnDefinitions": [
+    {
+     "name": "Name",
+     "type": "string",
+     "format": "name",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Data",
+     "type": "integer",
+     "format": "",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Age",
+     "type": "date",
+     "format": "",
+     "description": "",
+     "priority": 0
+    }
+   ],
+   "rows": [
+    {
+     "cells": [
+      "kube-root-ca.crt",
+      1,
+      "125d"
+     ],
+     "object": {
+      "kind": "PartialObjectMetadata",
+      "apiVersion": "meta.k8s.io/v1",
+      "metadata": {
+       "name": "kube-root-ca.crt",
+       "uid": "uid-kube-root-ca.crt",
+       "namespace": "kube-system",
+       "creationTimestamp": "$NOW-3000h"
+      }
+     }
+    },
+    {
+     "cells": [
+      "app-config",
+      3,
+      "5m"
+     ],
+     "object": {
+      "kind": "PartialObjectMetadata",
+      "apiVersion": "meta.k8s.io/v1",
+      "metadata": {
+       "name": "app-config",
+       "uid": "uid-app-config",
+       "namespace": "default",
+       "creationTimestamp": "$NOW-5m"
+      }
+     }
+    },
+    {
+     "cells": [
+      "no-ts",
+      0,
+      "<unknown>"
+     ],
+     "object": {
+      "kind": "PartialObjectMetadata",
+      "apiVersion": "meta.k8s.io/v1",
+      "metadata": {
+       "name": "no-ts",
+       "uid": "uid-no-ts",
+       "namespace": "default"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "nodes-cluster",
+  "ns": "-",
+  "namespaced": false,
+  "table": {
+   "kind": "Table",
+   "apiVersion": "meta.k8s.io/v1",
+   "metadata": {
+    "resourceVersion": "123"
+   },
+   "columnDefinitions": [
+    {
+     "name": "Name",
+     "type": "string",
+     "format": "name",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Status",
+     "type": "string",
+     "format": "",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Roles",
+     "type": "string",
+     "format": "",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Age",
+     "type": "date",
+     "format": "",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Version",
+     "type": "string",
+     "format": "",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Internal-IP",
+     "type": "string",
+     "format": "",
+     "description": "",
+     "priority": 1
+    },
+    {
+     "name": "Ready",
+     "type": "boolean",
+     "format": "",
+     "description": "",
+     "priority": 1
+    },
+    {
+     "name": "Load",
+     "type": "number",
+     "format": "",
+     "description": "",
+     "priority": 1
+    },
+    {
+     "name": "Extra",
+     "type": "string",
+     "format": "",
+     "description": "",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "cells": [
+      "node-1",
+      "Ready",
+      "control-plane",
+      "10d",
+      "v1.30.0",
+      "172.18.0.2",
+      true,
+      1.5,
+      null
+     ],
+     "object": {
+      "kind": "PartialObjectMetadata",
+      "apiVersion": "meta.k8s.io/v1",
+      "metadata": {
+       "name": "node-1",
+       "uid": "uid-node-1",
+       "creationTimestamp": "$NOW-240h"
+      }
+     }
+    },
+    {
+     "cells": [
+      "node-2",
+      "Ready,SchedulingDisabled",
+      "<none>",
+      "3h",
+      "v1.30.0",
+      "172.18.0.3",
+      false,
+      0.25,
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "object": {
+      "kind": "PartialObjectMetadata",
+      "apiVersion": "meta.k8s.io/v1",
+      "metadata": {
+       "name": "node-2",
+       "uid": "uid-node-2",
+       "creationTimestamp": "$NOW-3h"
+      }
+     }
+    },
+    {
+     "cells": [
+      "node-3",
+      "NotReady",
+      "<none>",
+      "1s",
+      "v1.30.0",
+      "",
+      false,
+      1e+21,
+      {
+       "k": "v",
+       "a": 1
+      }
+     ],
+     "object": {
+      "kind": "PartialObjectMetadata",
+      "apiVersion": "meta.k8s.io/v1",
+      "metadata": {
+       "name": "node-3",
+       "uid": "uid-node-3",
+       "creationTimestamp": "$NOW-1s"
+      }
+     }
+    },
+    {
+     "cells": [
+      "node-4",
+      "Ready",
+      "<none>",
+      "2y",
+      "v1.29.1",
+      "172.18.0.5",
+      true,
+      3,
+      12345678901
+     ],
+     "object": {
+      "kind": "PartialObjectMetadata",
+      "apiVersion": "meta.k8s.io/v1",
+      "metadata": {
+       "name": "node-4",
+       "uid": "uid-node-4",
+       "creationTimestamp": "$NOW-20000h"
+      }
+     }
+    },
+    {
+     "cells": [
+      "node-5",
+      "Ready",
+      "<none>",
+      "5m",
+      "v1.29.1",
+      "172.18.0.6",
+      true,
+      1.2e-05,
+      1.0
+     ],
+     "object": {
+      "kind": "PartialObjectMetadata",
+      "apiVersion": "meta.k8s.io/v1",
+      "metadata": {
+       "name": "node-5",
+       "uid": "uid-node-5",
+       "creationTimestamp": "$NOW-5m"
+      }
+     }
+    },
+    {
+     "cells": [
+      "node-6",
+      "Ready",
+      "<none>",
+      "5m",
+      "v1.29.1",
+      "172.18.0.7",
+      true,
+      123456789.5,
+      -7
+     ],
+     "object": {
+      "kind": "PartialObjectMetadata",
+      "apiVersion": "meta.k8s.io/v1",
+      "metadata": {
+       "name": "node-6",
+       "uid": "uid-node-6",
+       "creationTimestamp": "$NOW-5m"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "events",
+  "ns": "default",
+  "namespaced": true,
+  "table": {
+   "kind": "Table",
+   "apiVersion": "meta.k8s.io/v1",
+   "metadata": {
+    "resourceVersion": "123"
+   },
+   "columnDefinitions": [
+    {
+     "name": "Last Seen",
+     "type": "string",
+     "format": "",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Type",
+     "type": "string",
+     "format": "",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Reason",
+     "type": "string",
+     "format": "",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Object",
+     "type": "string",
+     "format": "",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Message",
+     "type": "string",
+     "format": "",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Source",
+     "type": "string",
+     "format": "",
+     "description": "",
+     "priority": 1
+    },
+    {
+     "name": "First Seen",
+     "type": "string",
+     "format": "",
+     "description": "",
+     "priority": 1
+    },
+    {
+     "name": "Count",
+     "type": "integer",
+     "format": "",
+     "description": "",
+     "priority": 1
+    },
+    {
+     "name": "Name",
+     "type": "string",
+     "format": "",
+     "description": "",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "cells": [
+      "2m",
+      "Normal",
+      "Scheduled",
+      "pod/nginx",
+      "Successfully assigned default/nginx to node-1",
+      "default-scheduler",
+      "2m",
+      1,
+      "nginx.17a"
+     ],
+     "object": {
+      "kind": "PartialObjectMetadata",
+      "apiVersion": "meta.k8s.io/v1",
+      "metadata": {
+       "name": "nginx.17a",
+       "uid": "uid-nginx.17a",
+       "namespace": "default",
+       "creationTimestamp": "$NOW-2m"
+      }
+     }
+    },
+    {
+     "cells": [
+      "10s",
+      "Warning",
+      "BackOff",
+      "pod/api",
+      "Back-off restarting failed container",
+      "kubelet",
+      "1h",
+      42,
+      "api.17b"
+     ],
+     "object": {
+      "kind": "PartialObjectMetadata",
+      "apiVersion": "meta.k8s.io/v1",
+      "metadata": {
+       "name": "api.17b",
+       "uid": "uid-api.17b",
+       "namespace": "default",
+       "creationTimestamp": "$NOW-1h"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "no-object-cluster",
+  "ns": "-",
+  "namespaced": false,
+  "table": {
+   "kind": "Table",
+   "apiVersion": "meta.k8s.io/v1",
+   "metadata": {
+    "resourceVersion": "123"
+   },
+   "columnDefinitions": [
+    {
+     "name": "Name",
+     "type": "string",
+     "format": "name",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Provisioner",
+     "type": "string",
+     "format": "",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Age",
+     "type": "date",
+     "format": "",
+     "description": "",
+     "priority": 0
+    }
+   ],
+   "rows": [
+    {
+     "cells": [
+      "standard",
+      "rancher.io/local-path",
+      "50d"
+     ]
+    },
+    {
+     "cells": [
+      "fast",
+      "ebs.csi.aws.com",
+      "2d"
+     ],
+     "object": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "no-object-namespaced",
+  "ns": "default",
+  "namespaced": true,
+  "table": {
+   "kind": "Table",
+   "apiVersion": "meta.k8s.io/v1",
+   "metadata": {
+    "resourceVersion": "123"
+   },
+   "columnDefinitions": [
+    {
+     "name": "Name",
+     "type": "string",
+     "format": "name",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Age",
+     "type": "date",
+     "format": "",
+     "description": "",
+     "priority": 0
+    }
+   ],
+   "rows": [
+    {
+     "cells": [
+      "solo",
+      "4d"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "no-age",
+  "ns": "default",
+  "namespaced": true,
+  "table": {
+   "kind": "Table",
+   "apiVersion": "meta.k8s.io/v1",
+   "metadata": {
+    "resourceVersion": "123"
+   },
+   "columnDefinitions": [
+    {
+     "name": "Name",
+     "type": "string",
+     "format": "name",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Holder",
+     "type": "string",
+     "format": "",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Phase",
+     "type": "string",
+     "format": "",
+     "description": "",
+     "priority": 0
+    }
+   ],
+   "rows": [
+    {
+     "cells": [
+      "leader",
+      "node-1_abc",
+      null
+     ],
+     "object": {
+      "kind": "PartialObjectMetadata",
+      "apiVersion": "meta.k8s.io/v1",
+      "metadata": {
+       "name": "leader",
+       "uid": "uid-leader",
+       "namespace": "default",
+       "creationTimestamp": "$NOW-1h"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "age-not-string",
+  "ns": "default",
+  "namespaced": true,
+  "table": {
+   "kind": "Table",
+   "apiVersion": "meta.k8s.io/v1",
+   "metadata": {
+    "resourceVersion": "123"
+   },
+   "columnDefinitions": [
+    {
+     "name": "Name",
+     "type": "string",
+     "format": "name",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Age",
+     "type": "date",
+     "format": "",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Ready",
+     "type": "string",
+     "format": "",
+     "description": "",
+     "priority": 0
+    }
+   ],
+   "rows": [
+    {
+     "cells": [
+      "a",
+      null,
+      "1/1"
+     ],
+     "object": {
+      "kind": "PartialObjectMetadata",
+      "apiVersion": "meta.k8s.io/v1",
+      "metadata": {
+       "name": "a",
+       "uid": "uid-a",
+       "namespace": "default",
+       "creationTimestamp": "$NOW-1h"
+      }
+     }
+    },
+    {
+     "cells": [
+      "b",
+      42,
+      "0/1"
+     ],
+     "object": {
+      "kind": "PartialObjectMetadata",
+      "apiVersion": "meta.k8s.io/v1",
+      "metadata": {
+       "name": "b",
+       "uid": "uid-b",
+       "namespace": "default",
+       "creationTimestamp": "$NOW-2h"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "age-first-cluster",
+  "ns": "-",
+  "namespaced": false,
+  "table": {
+   "kind": "Table",
+   "apiVersion": "meta.k8s.io/v1",
+   "metadata": {
+    "resourceVersion": "123"
+   },
+   "columnDefinitions": [
+    {
+     "name": "Age",
+     "type": "date",
+     "format": "",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Name",
+     "type": "string",
+     "format": "name",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Valid",
+     "type": "string",
+     "format": "",
+     "description": "",
+     "priority": 0
+    }
+   ],
+   "rows": [
+    {
+     "cells": [
+      "3d",
+      "x",
+      "false"
+     ],
+     "object": {
+      "kind": "PartialObjectMetadata",
+      "apiVersion": "meta.k8s.io/v1",
+      "metadata": {
+       "name": "x",
+       "uid": "uid-x",
+       "creationTimestamp": "$NOW-72h"
+      }
+     }
+    },
+    {
+     "cells": [
+      "1d",
+      "y",
+      "true"
+     ],
+     "object": {
+      "kind": "PartialObjectMetadata",
+      "apiVersion": "meta.k8s.io/v1",
+      "metadata": {
+       "name": "y",
+       "uid": "uid-y",
+       "creationTimestamp": "$NOW-24h"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "valid-column",
+  "ns": "default",
+  "namespaced": true,
+  "table": {
+   "kind": "Table",
+   "apiVersion": "meta.k8s.io/v1",
+   "metadata": {
+    "resourceVersion": "123"
+   },
+   "columnDefinitions": [
+    {
+     "name": "Name",
+     "type": "string",
+     "format": "name",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Valid",
+     "type": "string",
+     "format": "",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "AGE",
+     "type": "date",
+     "format": "",
+     "description": "",
+     "priority": 0
+    }
+   ],
+   "rows": [
+    {
+     "cells": [
+      "ok",
+      "",
+      "1m"
+     ],
+     "object": {
+      "kind": "PartialObjectMetadata",
+      "apiVersion": "meta.k8s.io/v1",
+      "metadata": {
+       "name": "ok",
+       "uid": "uid-ok",
+       "namespace": "default",
+       "creationTimestamp": "$NOW-1m"
+      }
+     }
+    },
+    {
+     "cells": [
+      "ko",
+      "nope",
+      "1m"
+     ],
+     "object": {
+      "kind": "PartialObjectMetadata",
+      "apiVersion": "meta.k8s.io/v1",
+      "metadata": {
+       "name": "ko",
+       "uid": "uid-ko",
+       "namespace": "default",
+       "creationTimestamp": "$NOW-1m"
+      }
+     }
+    },
+    {
+     "cells": [
+      "yes",
+      "TRUE",
+      "1m"
+     ],
+     "object": {
+      "kind": "PartialObjectMetadata",
+      "apiVersion": "meta.k8s.io/v1",
+      "metadata": {
+       "name": "yes",
+       "uid": "uid-yes",
+       "namespace": "default",
+       "creationTimestamp": "$NOW-1m"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "full-object",
+  "ns": "",
+  "namespaced": true,
+  "table": {
+   "kind": "Table",
+   "apiVersion": "meta.k8s.io/v1",
+   "metadata": {
+    "resourceVersion": "123"
+   },
+   "columnDefinitions": [
+    {
+     "name": "Name",
+     "type": "string",
+     "format": "name",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Ready",
+     "type": "string",
+     "format": "",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Status",
+     "type": "string",
+     "format": "",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Restarts",
+     "type": "string",
+     "format": "",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "Age",
+     "type": "date",
+     "format": "",
+     "description": "",
+     "priority": 0
+    },
+    {
+     "name": "IP",
+     "type": "string",
+     "format": "",
+     "description": "",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "cells": [
+      "nginx",
+      "1/1",
+      "Running",
+      "0",
+      "3h25m",
+      "10.0.0.1"
+     ],
+     "object": {
+      "kind": "Pod",
+      "apiVersion": "v1",
+      "metadata": {
+       "name": "nginx",
+       "namespace": "web",
+       "creationTimestamp": "$NOW-3h25m"
+      },
+      "spec": {
+       "containers": []
+      },
+      "status": {
+       "phase": "Running"
+      }
+     }
+    }
+   ]
+  }
+ }
+]

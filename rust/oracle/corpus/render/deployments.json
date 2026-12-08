@@ -1,0 +1,341 @@
+[
+ {
+  "name": "ready",
+  "ns": "default",
+  "object": {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "nginx",
+    "namespace": "default",
+    "uid": "uid-nginx",
+    "creationTimestamp": "$NOW-26h",
+    "labels": {
+     "app": "nginx",
+     "team": "web"
+    }
+   },
+   "spec": {
+    "selector": {
+     "matchLabels": {
+      "app": "nginx"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "nginx"
+      }
+     },
+     "spec": {
+      "containers": [
+       {
+        "name": "c",
+        "image": "img"
+       }
+      ]
+     }
+    },
+    "replicas": 3
+   },
+   "status": {
+    "replicas": 3,
+    "updatedReplicas": 3,
+    "readyReplicas": 3,
+    "availableReplicas": 3
+   }
+  }
+ },
+ {
+  "name": "scaling-up",
+  "ns": "default",
+  "object": {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "api",
+    "namespace": "default",
+    "uid": "uid-api",
+    "creationTimestamp": "$NOW-26h"
+   },
+   "spec": {
+    "selector": {
+     "matchLabels": {
+      "app": "api"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "api"
+      }
+     },
+     "spec": {
+      "containers": [
+       {
+        "name": "c",
+        "image": "img"
+       }
+      ]
+     }
+    },
+    "replicas": 3
+   },
+   "status": {
+    "replicas": 3,
+    "updatedReplicas": 2,
+    "readyReplicas": 1,
+    "availableReplicas": 1,
+    "unavailableReplicas": 2
+   }
+  }
+ },
+ {
+  "name": "scaled-to-zero",
+  "ns": "default",
+  "object": {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "idle",
+    "namespace": "default",
+    "uid": "uid-idle",
+    "creationTimestamp": "$NOW-26h"
+   },
+   "spec": {
+    "selector": {
+     "matchLabels": {
+      "app": "idle"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "idle"
+      }
+     },
+     "spec": {
+      "containers": [
+       {
+        "name": "c",
+        "image": "img"
+       }
+      ]
+     }
+    },
+    "replicas": 0
+   },
+   "status": {}
+  }
+ },
+ {
+  "name": "replicas-missing",
+  "ns": "default",
+  "object": {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "nospec",
+    "namespace": "default",
+    "uid": "uid-nospec",
+    "creationTimestamp": "$NOW-26h"
+   },
+   "spec": {
+    "selector": {
+     "matchLabels": {
+      "app": "nospec"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "nospec"
+      }
+     },
+     "spec": {
+      "containers": [
+       {
+        "name": "c",
+        "image": "img"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 1,
+    "availableReplicas": 1,
+    "updatedReplicas": 1
+   }
+  }
+ },
+ {
+  "name": "rollout-surge",
+  "ns": "default",
+  "object": {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "web",
+    "namespace": "default",
+    "uid": "uid-web",
+    "creationTimestamp": "$NOW-26h",
+    "labels": {}
+   },
+   "spec": {
+    "selector": {
+     "matchLabels": {
+      "app": "web"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "web"
+      }
+     },
+     "spec": {
+      "containers": [
+       {
+        "name": "c",
+        "image": "img"
+       }
+      ]
+     }
+    },
+    "replicas": 2
+   },
+   "status": {
+    "replicas": 3,
+    "updatedReplicas": 1,
+    "availableReplicas": 2,
+    "readyReplicas": 2
+   }
+  }
+ },
+ {
+  "name": "all-ns",
+  "ns": "",
+  "object": {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "coredns",
+    "namespace": "kube-system",
+    "uid": "uid-coredns",
+    "creationTimestamp": "$NOW-9000h",
+    "labels": {
+     "k8s-app": "kube-dns"
+    }
+   },
+   "spec": {
+    "selector": {
+     "matchLabels": {
+      "app": "coredns"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "coredns"
+      }
+     },
+     "spec": {
+      "containers": [
+       {
+        "name": "c",
+        "image": "img"
+       }
+      ]
+     }
+    },
+    "replicas": 2
+   },
+   "status": {
+    "replicas": 2,
+    "updatedReplicas": 2,
+    "availableReplicas": 2
+   }
+  }
+ },
+ {
+  "name": "no-status",
+  "ns": "default",
+  "object": {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "fresh",
+    "namespace": "default",
+    "uid": "uid-fresh",
+    "creationTimestamp": "$NOW"
+   },
+   "spec": {
+    "selector": {
+     "matchLabels": {
+      "app": "fresh"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "fresh"
+      }
+     },
+     "spec": {
+      "containers": [
+       {
+        "name": "c",
+        "image": "img"
+       }
+      ]
+     }
+    },
+    "replicas": 1
+   },
+   "status": {}
+  }
+ },
+ {
+  "name": "desired-mismatch",
+  "ns": "default",
+  "object": {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "down",
+    "namespace": "default",
+    "uid": "uid-down",
+    "creationTimestamp": "$NOW-26h"
+   },
+   "spec": {
+    "selector": {
+     "matchLabels": {
+      "app": "down"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "down"
+      }
+     },
+     "spec": {
+      "containers": [
+       {
+        "name": "c",
+        "image": "img"
+       }
+      ]
+     }
+    },
+    "replicas": 4
+   },
+   "status": {
+    "replicas": 2,
+    "updatedReplicas": 2,
+    "availableReplicas": 2
+   }
+  }
+ }
+]

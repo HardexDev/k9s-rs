@@ -1,0 +1,1019 @@
+{
+  "cases": [
+    {
+      "pattern": "ngx",
+      "matches": [
+        {
+          "str": "default/n-g-i-n-x",
+          "index": 10,
+          "indexes": [
+            8,
+            10,
+            16
+          ],
+          "score": 31
+        },
+        {
+          "str": "default/ngx",
+          "index": 6,
+          "indexes": [
+            8,
+            9,
+            10
+          ],
+          "score": 17
+        },
+        {
+          "str": "default/nginx",
+          "index": 8,
+          "indexes": [
+            8,
+            9,
+            12
+          ],
+          "score": 0
+        },
+        {
+          "str": "default/nginxNginx",
+          "index": 13,
+          "indexes": [
+            8,
+            9,
+            12
+          ],
+          "score": -5
+        },
+        {
+          "str": "default/NginxController",
+          "index": 3,
+          "indexes": [
+            8,
+            9,
+            12
+          ],
+          "score": -10
+        },
+        {
+          "str": "default/nginx-7c5ddbdf54-abcde",
+          "index": 0,
+          "indexes": [
+            8,
+            9,
+            12
+          ],
+          "score": -17
+        }
+      ]
+    },
+    {
+      "pattern": "nginx",
+      "matches": [
+        {
+          "str": "default/nginx",
+          "index": 8,
+          "indexes": [
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "score": 197
+        },
+        {
+          "str": "default/nginxNginx",
+          "index": 13,
+          "indexes": [
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "score": 192
+        },
+        {
+          "str": "default/NginxController",
+          "index": 3,
+          "indexes": [
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "score": 187
+        },
+        {
+          "str": "default/nginx-7c5ddbdf54-abcde",
+          "index": 0,
+          "indexes": [
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "score": 180
+        },
+        {
+          "str": "default/n-g-i-n-x",
+          "index": 10,
+          "indexes": [
+            8,
+            10,
+            12,
+            14,
+            16
+          ],
+          "score": 73
+        }
+      ]
+    },
+    {
+      "pattern": "kp",
+      "matches": [
+        {
+          "str": "kube-system/kube-proxy-abc12",
+          "index": 2,
+          "indexes": [
+            12,
+            17
+          ],
+          "score": -1
+        },
+        {
+          "str": "kube-system/etcd-kind-control-plane",
+          "index": 12,
+          "indexes": [
+            17,
+            30
+          ],
+          "score": -8
+        }
+      ]
+    },
+    {
+      "pattern": "cdns",
+      "matches": [
+        {
+          "str": "kube-system/coredns-5d78c9869d-x2x7k",
+          "index": 1,
+          "indexes": [
+            12,
+            16,
+            17,
+            18
+          ],
+          "score": -7
+        }
+      ]
+    },
+    {
+      "pattern": "NC",
+      "matches": [
+        {
+          "str": "default/NginxController",
+          "index": 3,
+          "indexes": [
+            8,
+            13
+          ],
+          "score": 4
+        },
+        {
+          "str": "default/nginx-7c5ddbdf54-abcde",
+          "index": 0,
+          "indexes": [
+            8,
+            15
+          ],
+          "score": -23
+        },
+        {
+          "str": "kube-system/etcd-kind-control-plane",
+          "index": 12,
+          "indexes": [
+            19,
+            22
+          ],
+          "score": -28
+        },
+        {
+          "str": "kube-system/coredns-5d78c9869d-x2x7k",
+          "index": 1,
+          "indexes": [
+            17,
+            24
+          ],
+          "score": -49
+        }
+      ]
+    },
+    {
+      "pattern": "ng",
+      "matches": [
+        {
+          "str": "default/n-g-i-n-x",
+          "index": 10,
+          "indexes": [
+            8,
+            10
+          ],
+          "score": 10
+        },
+        {
+          "str": "default/ngx",
+          "index": 6,
+          "indexes": [
+            8,
+            9
+          ],
+          "score": 1
+        },
+        {
+          "str": "default/nginx",
+          "index": 8,
+          "indexes": [
+            8,
+            9
+          ],
+          "score": -1
+        },
+        {
+          "str": "default/nginxNginx",
+          "index": 13,
+          "indexes": [
+            8,
+            9
+          ],
+          "score": -6
+        },
+        {
+          "str": "default/NginxController",
+          "index": 3,
+          "indexes": [
+            8,
+            9
+          ],
+          "score": -11
+        },
+        {
+          "str": "default/nginx-7c5ddbdf54-abcde",
+          "index": 0,
+          "indexes": [
+            8,
+            9
+          ],
+          "score": -18
+        },
+        {
+          "str": "monitoring/prometheus-k8s-0",
+          "index": 4,
+          "indexes": [
+            2,
+            9
+          ],
+          "score": -35
+        }
+      ]
+    },
+    {
+      "pattern": "pro0",
+      "matches": [
+        {
+          "str": "monitoring/prometheus-k8s-0",
+          "index": 4,
+          "indexes": [
+            11,
+            12,
+            13,
+            26
+          ],
+          "score": 22
+        }
+      ]
+    },
+    {
+      "pattern": "café",
+      "matches": [
+        {
+          "str": "émoji/café",
+          "index": 7,
+          "indexes": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "score": 62
+        }
+      ]
+    },
+    {
+      "pattern": "x",
+      "matches": [
+        {
+          "str": "DEFAULT/X",
+          "index": 14,
+          "indexes": [
+            8
+          ],
+          "score": -3
+        },
+        {
+          "str": "default/n-g-i-n-x",
+          "index": 10,
+          "indexes": [
+            16
+          ],
+          "score": -11
+        },
+        {
+          "str": "default/ngx",
+          "index": 6,
+          "indexes": [
+            10
+          ],
+          "score": -25
+        },
+        {
+          "str": "default/nginx",
+          "index": 8,
+          "indexes": [
+            12
+          ],
+          "score": -27
+        },
+        {
+          "str": "kube-system/coredns-5d78c9869d-x2x7k",
+          "index": 1,
+          "indexes": [
+            31
+          ],
+          "score": -30
+        },
+        {
+          "str": "default/nginxNginx",
+          "index": 13,
+          "indexes": [
+            12
+          ],
+          "score": -32
+        },
+        {
+          "str": "default/NginxController",
+          "index": 3,
+          "indexes": [
+            12
+          ],
+          "score": -37
+        },
+        {
+          "str": "kube-system/kube-proxy-abc12",
+          "index": 2,
+          "indexes": [
+            20
+          ],
+          "score": -42
+        },
+        {
+          "str": "default/nginx-7c5ddbdf54-abcde",
+          "index": 0,
+          "indexes": [
+            12
+          ],
+          "score": -44
+        }
+      ]
+    },
+    {
+      "pattern": "zzz",
+      "matches": []
+    },
+    {
+      "pattern": "k-s",
+      "matches": [
+        {
+          "str": "kube-system/kube-proxy-abc12",
+          "index": 2,
+          "indexes": [
+            0,
+            4,
+            5
+          ],
+          "score": 10
+        },
+        {
+          "str": "kube-system/etcd-kind-control-plane",
+          "index": 12,
+          "indexes": [
+            0,
+            4,
+            5
+          ],
+          "score": 3
+        },
+        {
+          "str": "kube-system/coredns-5d78c9869d-x2x7k",
+          "index": 1,
+          "indexes": [
+            0,
+            4,
+            5
+          ],
+          "score": 2
+        }
+      ]
+    },
+    {
+      "pattern": "DEF",
+      "matches": [
+        {
+          "str": "DEFAULT/X",
+          "index": 14,
+          "indexes": [
+            0,
+            1,
+            2
+          ],
+          "score": 24
+        },
+        {
+          "str": "default/ngx",
+          "index": 6,
+          "indexes": [
+            0,
+            1,
+            2
+          ],
+          "score": 22
+        },
+        {
+          "str": "default/nginx",
+          "index": 8,
+          "indexes": [
+            0,
+            1,
+            2
+          ],
+          "score": 20
+        },
+        {
+          "str": "default/n-g-i-n-x",
+          "index": 10,
+          "indexes": [
+            0,
+            1,
+            2
+          ],
+          "score": 16
+        },
+        {
+          "str": "default/nginxNginx",
+          "index": 13,
+          "indexes": [
+            0,
+            1,
+            2
+          ],
+          "score": 15
+        },
+        {
+          "str": "default/NginxController",
+          "index": 3,
+          "indexes": [
+            0,
+            1,
+            2
+          ],
+          "score": 10
+        },
+        {
+          "str": "default/nginx-7c5ddbdf54-abcde",
+          "index": 0,
+          "indexes": [
+            0,
+            1,
+            2
+          ],
+          "score": 3
+        }
+      ]
+    },
+    {
+      "pattern": "d/n",
+      "matches": [
+        {
+          "str": "default/ngx",
+          "index": 6,
+          "indexes": [
+            0,
+            7,
+            8
+          ],
+          "score": 27
+        },
+        {
+          "str": "default/nginx",
+          "index": 8,
+          "indexes": [
+            0,
+            7,
+            8
+          ],
+          "score": 25
+        },
+        {
+          "str": "default/n-g-i-n-x",
+          "index": 10,
+          "indexes": [
+            0,
+            7,
+            8
+          ],
+          "score": 21
+        },
+        {
+          "str": "default/nginxNginx",
+          "index": 13,
+          "indexes": [
+            0,
+            7,
+            8
+          ],
+          "score": 20
+        },
+        {
+          "str": "default/NginxController",
+          "index": 3,
+          "indexes": [
+            0,
+            7,
+            8
+          ],
+          "score": 15
+        },
+        {
+          "str": "default/nginx-7c5ddbdf54-abcde",
+          "index": 0,
+          "indexes": [
+            0,
+            7,
+            8
+          ],
+          "score": 8
+        }
+      ]
+    },
+    {
+      "pattern": "ÉMOJI",
+      "matches": [
+        {
+          "str": "émoji/café",
+          "index": 7,
+          "indexes": [
+            0,
+            2,
+            3,
+            4,
+            5
+          ],
+          "score": 203
+        }
+      ]
+    },
+    {
+      "pattern": "-",
+      "matches": [
+        {
+          "str": "-/node-1",
+          "index": 11,
+          "indexes": [
+            0
+          ],
+          "score": 3
+        },
+        {
+          "str": "default/n-g-i-n-x",
+          "index": 10,
+          "indexes": [
+            9
+          ],
+          "score": -31
+        },
+        {
+          "str": "monitoring/prometheus-k8s-0",
+          "index": 4,
+          "indexes": [
+            21
+          ],
+          "score": -41
+        },
+        {
+          "str": "kube-system/kube-proxy-abc12",
+          "index": 2,
+          "indexes": [
+            4
+          ],
+          "score": -42
+        },
+        {
+          "str": "default/nginx-7c5ddbdf54-abcde",
+          "index": 0,
+          "indexes": [
+            13
+          ],
+          "score": -44
+        },
+        {
+          "str": "kube-system/etcd-kind-control-plane",
+          "index": 12,
+          "indexes": [
+            4
+          ],
+          "score": -49
+        },
+        {
+          "str": "kube-system/coredns-5d78c9869d-x2x7k",
+          "index": 1,
+          "indexes": [
+            4
+          ],
+          "score": -50
+        }
+      ]
+    },
+    {
+      "pattern": "/",
+      "matches": [
+        {
+          "str": "-/node-1",
+          "index": 11,
+          "indexes": [
+            1
+          ],
+          "score": 8
+        },
+        {
+          "str": "a_b/c.d",
+          "index": 5,
+          "indexes": [
+            3
+          ],
+          "score": -21
+        },
+        {
+          "str": "DEFAULT/X",
+          "index": 14,
+          "indexes": [
+            7
+          ],
+          "score": -23
+        },
+        {
+          "str": "default/ngx",
+          "index": 6,
+          "indexes": [
+            7
+          ],
+          "score": -25
+        },
+        {
+          "str": "émoji/café",
+          "index": 7,
+          "indexes": [
+            6
+          ],
+          "score": -26
+        },
+        {
+          "str": "default/nginx",
+          "index": 8,
+          "indexes": [
+            7
+          ],
+          "score": -27
+        },
+        {
+          "str": "default/n-g-i-n-x",
+          "index": 10,
+          "indexes": [
+            7
+          ],
+          "score": -31
+        },
+        {
+          "str": "default/nginxNginx",
+          "index": 13,
+          "indexes": [
+            7
+          ],
+          "score": -32
+        },
+        {
+          "str": "default/NginxController",
+          "index": 3,
+          "indexes": [
+            7
+          ],
+          "score": -37
+        },
+        {
+          "str": "monitoring/prometheus-k8s-0",
+          "index": 4,
+          "indexes": [
+            10
+          ],
+          "score": -41
+        },
+        {
+          "str": "kube-system/kube-proxy-abc12",
+          "index": 2,
+          "indexes": [
+            11
+          ],
+          "score": -42
+        },
+        {
+          "str": "default/nginx-7c5ddbdf54-abcde",
+          "index": 0,
+          "indexes": [
+            7
+          ],
+          "score": -44
+        },
+        {
+          "str": "kube-system/etcd-kind-control-plane",
+          "index": 12,
+          "indexes": [
+            11
+          ],
+          "score": -49
+        },
+        {
+          "str": "kube-system/coredns-5d78c9869d-x2x7k",
+          "index": 1,
+          "indexes": [
+            11
+          ],
+          "score": -50
+        }
+      ]
+    },
+    {
+      "pattern": "nn",
+      "matches": [
+        {
+          "str": "default/n-g-i-n-x",
+          "index": 10,
+          "indexes": [
+            8,
+            14
+          ],
+          "score": 10
+        },
+        {
+          "str": "default/nginxNginx",
+          "index": 13,
+          "indexes": [
+            8,
+            13
+          ],
+          "score": 9
+        },
+        {
+          "str": "default/nginx",
+          "index": 8,
+          "indexes": [
+            8,
+            11
+          ],
+          "score": -6
+        },
+        {
+          "str": "default/NginxController",
+          "index": 3,
+          "indexes": [
+            8,
+            11
+          ],
+          "score": -16
+        },
+        {
+          "str": "default/nginx-7c5ddbdf54-abcde",
+          "index": 0,
+          "indexes": [
+            8,
+            11
+          ],
+          "score": -23
+        },
+        {
+          "str": "monitoring/prometheus-k8s-0",
+          "index": 4,
+          "indexes": [
+            2,
+            8
+          ],
+          "score": -35
+        },
+        {
+          "str": "kube-system/etcd-kind-control-plane",
+          "index": 12,
+          "indexes": [
+            19,
+            24
+          ],
+          "score": -48
+        }
+      ]
+    },
+    {
+      "pattern": "kube",
+      "matches": [
+        {
+          "str": "kube-system/kube-proxy-abc12",
+          "index": 2,
+          "indexes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "score": 51
+        },
+        {
+          "str": "kube-system/etcd-kind-control-plane",
+          "index": 12,
+          "indexes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "score": 44
+        },
+        {
+          "str": "kube-system/coredns-5d78c9869d-x2x7k",
+          "index": 1,
+          "indexes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "score": 43
+        }
+      ]
+    },
+    {
+      "pattern": "etcd",
+      "matches": [
+        {
+          "str": "kube-system/coredns-5d78c9869d-x2x7k",
+          "index": 1,
+          "indexes": [
+            3,
+            8,
+            12,
+            16
+          ],
+          "score": -27
+        },
+        {
+          "str": "default/nginx-7c5ddbdf54-abcde",
+          "index": 0,
+          "indexes": [
+            1,
+            6,
+            15,
+            17
+          ],
+          "score": -31
+        },
+        {
+          "str": "kube-system/etcd-kind-control-plane",
+          "index": 12,
+          "indexes": [
+            3,
+            8,
+            14,
+            15
+          ],
+          "score": -41
+        }
+      ]
+    },
+    {
+      "pattern": "a",
+      "matches": [
+        {
+          "str": "a_b/c.d",
+          "index": 5,
+          "indexes": [
+            0
+          ],
+          "score": 4
+        },
+        {
+          "str": "kube-system/kube-proxy-abc12",
+          "index": 2,
+          "indexes": [
+            23
+          ],
+          "score": -22
+        },
+        {
+          "str": "DEFAULT/X",
+          "index": 14,
+          "indexes": [
+            3
+          ],
+          "score": -23
+        },
+        {
+          "str": "default/nginx-7c5ddbdf54-abcde",
+          "index": 0,
+          "indexes": [
+            25
+          ],
+          "score": -24
+        },
+        {
+          "str": "default/ngx",
+          "index": 6,
+          "indexes": [
+            3
+          ],
+          "score": -25
+        },
+        {
+          "str": "émoji/café",
+          "index": 7,
+          "indexes": [
+            8
+          ],
+          "score": -26
+        },
+        {
+          "str": "default/nginx",
+          "index": 8,
+          "indexes": [
+            3
+          ],
+          "score": -27
+        },
+        {
+          "str": "default/n-g-i-n-x",
+          "index": 10,
+          "indexes": [
+            3
+          ],
+          "score": -31
+        },
+        {
+          "str": "default/nginxNginx",
+          "index": 13,
+          "indexes": [
+            3
+          ],
+          "score": -32
+        },
+        {
+          "str": "default/NginxController",
+          "index": 3,
+          "indexes": [
+            3
+          ],
+          "score": -37
+        },
+        {
+          "str": "kube-system/etcd-kind-control-plane",
+          "index": 12,
+          "indexes": [
+            32
+          ],
+          "score": -49
+        }
+      ]
+    }
+  ],
+  "data": [
+    "default/nginx-7c5ddbdf54-abcde",
+    "kube-system/coredns-5d78c9869d-x2x7k",
+    "kube-system/kube-proxy-abc12",
+    "default/NginxController",
+    "monitoring/prometheus-k8s-0",
+    "a_b/c.d",
+    "default/ngx",
+    "émoji/café",
+    "default/nginx",
+    "",
+    "default/n-g-i-n-x",
+    "-/node-1",
+    "kube-system/etcd-kind-control-plane",
+    "default/nginxNginx",
+    "DEFAULT/X"
+  ]
+}

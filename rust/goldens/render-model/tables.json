@@ -1,0 +1,1677 @@
+[
+  {
+    "name": "pods",
+    "in": {
+      "name": "pods",
+      "ns": "default",
+      "header": "custom",
+      "updates": [
+        [
+          {
+            "id": "default/nginx-1",
+            "fields": [
+              "default",
+              "nginx-1",
+              "Running",
+              "100",
+              "128Mi",
+              "10.0.0.1",
+              "secret-val",
+              "app=nginx",
+              "",
+              "5m"
+            ],
+            "age": "$NOW-5m"
+          },
+          {
+            "id": "default/redis-0",
+            "fields": [
+              "default",
+              "redis-0",
+              "Pending",
+              "5",
+              "1Gi",
+              "10.0.0.2",
+              "s",
+              "app=redis,tier=db",
+              "container ready check failed: 0 of 1",
+              "2h"
+            ],
+            "age": "$NOW-2h"
+          },
+          {
+            "id": "default/api-10",
+            "fields": [
+              "default",
+              "api-10",
+              "CrashLoopBackOff",
+              "1,000",
+              "512Mi",
+              "n/a",
+              "s",
+              "",
+              "boom",
+              "3d"
+            ],
+            "age": "$NOW-72h"
+          },
+          {
+            "id": "default/api-9",
+            "fields": [
+              "default",
+              "api-9",
+              "Running",
+              "999",
+              "n/a",
+              "10.0.1.9",
+              "s",
+              "app=api",
+              "",
+              "45s"
+            ],
+            "age": "$NOW-45s"
+          }
+        ],
+        [
+          {
+            "id": "default/nginx-1",
+            "fields": [
+              "default",
+              "nginx-1",
+              "Running",
+              "100",
+              "128Mi",
+              "10.0.0.1",
+              "secret-val",
+              "app=nginx",
+              "",
+              "6m"
+            ],
+            "age": "$NOW-5m"
+          },
+          {
+            "id": "default/redis-0",
+            "fields": [
+              "default",
+              "redis-0",
+              "Running",
+              "7",
+              "1Gi",
+              "10.0.0.2",
+              "s",
+              "app=redis,tier=db",
+              "",
+              "2h"
+            ],
+            "age": "$NOW-2h"
+          },
+          {
+            "id": "default/api-9",
+            "fields": [
+              "default",
+              "api-9",
+              "Running",
+              "999",
+              "n/a",
+              "10.0.1.9",
+              "s",
+              "app=api",
+              "",
+              "45s"
+            ],
+            "age": "$NOW-45s"
+          },
+          {
+            "id": "default/Zeta",
+            "fields": [
+              "default",
+              "Zeta",
+              "Completed",
+              "0",
+              "0",
+              "\u003cnone\u003e",
+              "s",
+              "",
+              "",
+              "1y"
+            ],
+            "age": "$NOW-9000h"
+          }
+        ],
+        [
+          {
+            "id": "default/nginx-1",
+            "fields": [
+              "default",
+              "nginx-1",
+              "Running",
+              "100",
+              "128Mi",
+              "10.0.0.1",
+              "secret-val",
+              "app=nginx",
+              "",
+              "6m"
+            ],
+            "age": "$NOW-5m"
+          },
+          {
+            "id": "default/redis-0",
+            "fields": [
+              "default",
+              "redis-0",
+              "Running",
+              "7",
+              "1Gi",
+              "10.0.0.2",
+              "s",
+              "app=redis,tier=db",
+              "",
+              "2h"
+            ],
+            "age": "$NOW-2h"
+          },
+          {
+            "id": "default/api-9",
+            "fields": [
+              "default",
+              "api-9",
+              "Running",
+              "999",
+              "n/a",
+              "10.0.1.9",
+              "s",
+              "app=api",
+              "",
+              "45s"
+            ],
+            "age": "$NOW-45s"
+          },
+          {
+            "id": "default/Zeta",
+            "fields": [
+              "default",
+              "Zeta",
+              "Completed",
+              "0",
+              "0",
+              "\u003cnone\u003e",
+              "s",
+              "",
+              "",
+              "1y"
+            ],
+            "age": "$NOW-9000h"
+          },
+          {
+            "id": "default/ngx-2",
+            "fields": [
+              "default",
+              "ngx-2",
+              "Terminating",
+              "20",
+              "2G",
+              "10.0.0.3",
+              "s",
+              "app=nginx",
+              "pod is terminating",
+              "1h"
+            ],
+            "age": "$NOW-1h"
+          }
+        ]
+      ],
+      "filters": [
+        {
+          "filter": "",
+          "toast": false
+        },
+        {
+          "filter": "nginx",
+          "toast": false
+        },
+        {
+          "filter": "NGINX",
+          "toast": false
+        },
+        {
+          "filter": "!nginx",
+          "toast": false
+        },
+        {
+          "filter": "default",
+          "toast": false
+        },
+        {
+          "filter": "Running",
+          "toast": false
+        },
+        {
+          "filter": "ab c",
+          "toast": false
+        },
+        {
+          "filter": "-f ngx",
+          "toast": false
+        },
+        {
+          "filter": "-f api",
+          "toast": false
+        },
+        {
+          "filter": "-f zzz",
+          "toast": false
+        },
+        {
+          "filter": "app=nginx",
+          "toast": false
+        },
+        {
+          "filter": "-l app=nginx",
+          "toast": false
+        },
+        {
+          "filter": "[",
+          "toast": false
+        },
+        {
+          "filter": "![",
+          "toast": false
+        },
+        {
+          "filter": "secret-val",
+          "toast": false
+        },
+        {
+          "filter": "6m",
+          "toast": false
+        },
+        {
+          "filter": "10\\.0\\.0",
+          "toast": false
+        },
+        {
+          "filter": "a|Z",
+          "toast": false
+        },
+        {
+          "filter": "^ngi",
+          "toast": false
+        },
+        {
+          "filter": "^default",
+          "toast": false
+        },
+        {
+          "filter": "tier=db",
+          "toast": false
+        },
+        {
+          "filter": "!Running",
+          "toast": false
+        },
+        {
+          "filter": "",
+          "toast": true
+        },
+        {
+          "filter": "nginx",
+          "toast": true
+        },
+        {
+          "filter": "-f ngx",
+          "toast": true
+        },
+        {
+          "filter": "!",
+          "toast": false
+        },
+        {
+          "filter": "check failed",
+          "toast": false
+        },
+        {
+          "filter": "redis Running",
+          "toast": false
+        }
+      ],
+      "sorts": [
+        {
+          "name": "NAME",
+          "asc": true
+        },
+        {
+          "name": "NAME",
+          "asc": false
+        },
+        {
+          "name": "STATUS",
+          "asc": true
+        },
+        {
+          "name": "STATUS",
+          "asc": false
+        },
+        {
+          "name": "CPU",
+          "asc": true
+        },
+        {
+          "name": "CPU",
+          "asc": false
+        },
+        {
+          "name": "MEM",
+          "asc": true
+        },
+        {
+          "name": "MEM",
+          "asc": false
+        },
+        {
+          "name": "AGE",
+          "asc": true
+        },
+        {
+          "name": "AGE",
+          "asc": false
+        },
+        {
+          "name": "IP",
+          "asc": true
+        },
+        {
+          "name": "NOPE",
+          "asc": true
+        },
+        {
+          "name": "LABELS",
+          "asc": false
+        },
+        {
+          "name": "VALID",
+          "asc": true
+        }
+      ],
+      "sortCols": [
+        {
+          "vs": null,
+          "sc": {
+            "name": "",
+            "asc": false
+          },
+          "manual": false
+        },
+        {
+          "vs": null,
+          "sc": {
+            "name": "STATUS",
+            "asc": false
+          },
+          "manual": false
+        },
+        {
+          "vs": {
+            "columns": [],
+            "sortColumn": ""
+          },
+          "sc": {
+            "name": "",
+            "asc": false
+          },
+          "manual": false
+        },
+        {
+          "vs": {
+            "columns": [],
+            "sortColumn": "CPU:desc"
+          },
+          "sc": {
+            "name": "",
+            "asc": true
+          },
+          "manual": false
+        },
+        {
+          "vs": {
+            "columns": [],
+            "sortColumn": "CPU:desc"
+          },
+          "sc": {
+            "name": "NAME",
+            "asc": true
+          },
+          "manual": true
+        },
+        {
+          "vs": {
+            "columns": [],
+            "sortColumn": "CPU:desc"
+          },
+          "sc": {
+            "name": "NAME",
+            "asc": true
+          },
+          "manual": false
+        },
+        {
+          "vs": {
+            "columns": [
+              "NAME"
+            ],
+            "sortColumn": ""
+          },
+          "sc": {
+            "name": "STATUS",
+            "asc": true
+          },
+          "manual": false
+        },
+        {
+          "vs": {
+            "columns": [],
+            "sortColumn": "bad"
+          },
+          "sc": {
+            "name": "STATUS",
+            "asc": true
+          },
+          "manual": false
+        },
+        {
+          "vs": {
+            "columns": [],
+            "sortColumn": "IP:asc"
+          },
+          "sc": {
+            "name": "",
+            "asc": false
+          },
+          "manual": false
+        }
+      ]
+    },
+    "steps": [
+      [
+        {
+          "kind": "add",
+          "id": "default/nginx-1",
+          "fields": [
+            "default",
+            "nginx-1",
+            "Running",
+            "100",
+            "128Mi",
+            "10.0.0.1",
+            "secret-val",
+            "app=nginx",
+            "",
+            "5m"
+          ],
+          "deltas": []
+        },
+        {
+          "kind": "add",
+          "id": "default/redis-0",
+          "fields": [
+            "default",
+            "redis-0",
+            "Pending",
+            "5",
+            "1Gi",
+            "10.0.0.2",
+            "s",
+            "app=redis,tier=db",
+            "container ready check failed: 0 of 1",
+            "2h"
+          ],
+          "deltas": []
+        },
+        {
+          "kind": "add",
+          "id": "default/api-10",
+          "fields": [
+            "default",
+            "api-10",
+            "CrashLoopBackOff",
+            "1,000",
+            "512Mi",
+            "n/a",
+            "s",
+            "",
+            "boom",
+            "3d"
+          ],
+          "deltas": []
+        },
+        {
+          "kind": "add",
+          "id": "default/api-9",
+          "fields": [
+            "default",
+            "api-9",
+            "Running",
+            "999",
+            "n/a",
+            "10.0.1.9",
+            "s",
+            "app=api",
+            "",
+            "45s"
+          ],
+          "deltas": []
+        }
+      ],
+      [
+        {
+          "kind": "unchanged",
+          "id": "default/nginx-1",
+          "fields": [
+            "default",
+            "nginx-1",
+            "Running",
+            "100",
+            "128Mi",
+            "10.0.0.1",
+            "secret-val",
+            "app=nginx",
+            "",
+            "6m"
+          ],
+          "deltas": []
+        },
+        {
+          "kind": "update",
+          "id": "default/redis-0",
+          "fields": [
+            "default",
+            "redis-0",
+            "Running",
+            "7",
+            "1Gi",
+            "10.0.0.2",
+            "s",
+            "app=redis,tier=db",
+            "",
+            "2h"
+          ],
+          "deltas": [
+            "",
+            "",
+            "Pending",
+            "5",
+            "",
+            "",
+            "",
+            "",
+            "container ready check failed: 0 of 1",
+            ""
+          ]
+        },
+        {
+          "kind": "unchanged",
+          "id": "default/api-9",
+          "fields": [
+            "default",
+            "api-9",
+            "Running",
+            "999",
+            "n/a",
+            "10.0.1.9",
+            "s",
+            "app=api",
+            "",
+            "45s"
+          ],
+          "deltas": []
+        },
+        {
+          "kind": "add",
+          "id": "default/Zeta",
+          "fields": [
+            "default",
+            "Zeta",
+            "Completed",
+            "0",
+            "0",
+            "\u003cnone\u003e",
+            "s",
+            "",
+            "",
+            "1y"
+          ],
+          "deltas": []
+        }
+      ],
+      [
+        {
+          "kind": "unchanged",
+          "id": "default/nginx-1",
+          "fields": [
+            "default",
+            "nginx-1",
+            "Running",
+            "100",
+            "128Mi",
+            "10.0.0.1",
+            "secret-val",
+            "app=nginx",
+            "",
+            "6m"
+          ],
+          "deltas": []
+        },
+        {
+          "kind": "unchanged",
+          "id": "default/redis-0",
+          "fields": [
+            "default",
+            "redis-0",
+            "Running",
+            "7",
+            "1Gi",
+            "10.0.0.2",
+            "s",
+            "app=redis,tier=db",
+            "",
+            "2h"
+          ],
+          "deltas": []
+        },
+        {
+          "kind": "unchanged",
+          "id": "default/api-9",
+          "fields": [
+            "default",
+            "api-9",
+            "Running",
+            "999",
+            "n/a",
+            "10.0.1.9",
+            "s",
+            "app=api",
+            "",
+            "45s"
+          ],
+          "deltas": []
+        },
+        {
+          "kind": "unchanged",
+          "id": "default/Zeta",
+          "fields": [
+            "default",
+            "Zeta",
+            "Completed",
+            "0",
+            "0",
+            "\u003cnone\u003e",
+            "s",
+            "",
+            "",
+            "1y"
+          ],
+          "deltas": []
+        },
+        {
+          "kind": "add",
+          "id": "default/ngx-2",
+          "fields": [
+            "default",
+            "ngx-2",
+            "Terminating",
+            "20",
+            "2G",
+            "10.0.0.3",
+            "s",
+            "app=nginx",
+            "pod is terminating",
+            "1h"
+          ],
+          "deltas": []
+        }
+      ]
+    ],
+    "filters": [
+      [
+        "default/nginx-1",
+        "default/redis-0",
+        "default/api-9",
+        "default/Zeta",
+        "default/ngx-2"
+      ],
+      [
+        "default/nginx-1",
+        "default/ngx-2"
+      ],
+      [
+        "default/nginx-1",
+        "default/ngx-2"
+      ],
+      [
+        "default/redis-0",
+        "default/api-9",
+        "default/Zeta"
+      ],
+      [],
+      [
+        "default/nginx-1",
+        "default/redis-0",
+        "default/api-9"
+      ],
+      [
+        "default/nginx-1",
+        "default/redis-0",
+        "default/api-9",
+        "default/Zeta",
+        "default/ngx-2"
+      ],
+      [
+        "default/ngx-2",
+        "default/nginx-1"
+      ],
+      [
+        "default/api-9"
+      ],
+      [],
+      [
+        "default/nginx-1",
+        "default/redis-0",
+        "default/api-9",
+        "default/Zeta",
+        "default/ngx-2"
+      ],
+      [
+        "default/nginx-1",
+        "default/redis-0",
+        "default/api-9",
+        "default/Zeta",
+        "default/ngx-2"
+      ],
+      [
+        "default/nginx-1",
+        "default/redis-0",
+        "default/api-9",
+        "default/Zeta",
+        "default/ngx-2"
+      ],
+      [
+        "default/nginx-1",
+        "default/redis-0",
+        "default/api-9",
+        "default/Zeta",
+        "default/ngx-2"
+      ],
+      [],
+      [],
+      [
+        "default/nginx-1",
+        "default/redis-0",
+        "default/ngx-2"
+      ],
+      [
+        "default/nginx-1",
+        "default/redis-0",
+        "default/api-9",
+        "default/Zeta",
+        "default/ngx-2"
+      ],
+      [
+        "default/nginx-1"
+      ],
+      [],
+      [
+        "default/nginx-1",
+        "default/redis-0",
+        "default/api-9",
+        "default/Zeta",
+        "default/ngx-2"
+      ],
+      [
+        "default/Zeta",
+        "default/ngx-2"
+      ],
+      [
+        "default/ngx-2"
+      ],
+      [
+        "default/ngx-2"
+      ],
+      [
+        "default/ngx-2"
+      ],
+      [],
+      [
+        "default/nginx-1",
+        "default/redis-0",
+        "default/api-9",
+        "default/Zeta",
+        "default/ngx-2"
+      ],
+      [
+        "default/nginx-1",
+        "default/redis-0",
+        "default/api-9",
+        "default/Zeta",
+        "default/ngx-2"
+      ]
+    ],
+    "sorts": [
+      [
+        "default/Zeta",
+        "default/api-9",
+        "default/nginx-1",
+        "default/ngx-2",
+        "default/redis-0"
+      ],
+      [
+        "default/redis-0",
+        "default/ngx-2",
+        "default/nginx-1",
+        "default/api-9",
+        "default/Zeta"
+      ],
+      [
+        "default/Zeta",
+        "default/api-9",
+        "default/nginx-1",
+        "default/redis-0",
+        "default/ngx-2"
+      ],
+      [
+        "default/ngx-2",
+        "default/redis-0",
+        "default/nginx-1",
+        "default/api-9",
+        "default/Zeta"
+      ],
+      [
+        "default/Zeta",
+        "default/redis-0",
+        "default/ngx-2",
+        "default/nginx-1",
+        "default/api-9"
+      ],
+      [
+        "default/api-9",
+        "default/nginx-1",
+        "default/ngx-2",
+        "default/redis-0",
+        "default/Zeta"
+      ],
+      [
+        "default/Zeta",
+        "default/nginx-1",
+        "default/redis-0",
+        "default/ngx-2",
+        "default/api-9"
+      ],
+      [
+        "default/api-9",
+        "default/ngx-2",
+        "default/redis-0",
+        "default/nginx-1",
+        "default/Zeta"
+      ],
+      [
+        "default/api-9",
+        "default/nginx-1",
+        "default/ngx-2",
+        "default/redis-0",
+        "default/Zeta"
+      ],
+      [
+        "default/Zeta",
+        "default/redis-0",
+        "default/ngx-2",
+        "default/nginx-1",
+        "default/api-9"
+      ],
+      [
+        "default/nginx-1",
+        "default/redis-0",
+        "default/ngx-2",
+        "default/api-9",
+        "default/Zeta"
+      ],
+      [
+        "default/nginx-1",
+        "default/redis-0",
+        "default/api-9",
+        "default/Zeta",
+        "default/ngx-2"
+      ],
+      [
+        "default/redis-0",
+        "default/ngx-2",
+        "default/nginx-1",
+        "default/api-9",
+        "default/Zeta"
+      ],
+      [
+        "default/Zeta",
+        "default/api-9",
+        "default/nginx-1",
+        "default/redis-0",
+        "default/ngx-2"
+      ]
+    ],
+    "sortCols": [
+      {
+        "name": "NAME",
+        "asc": true
+      },
+      {
+        "name": "STATUS",
+        "asc": false
+      },
+      {
+        "name": "NAME",
+        "asc": true
+      },
+      {
+        "name": "CPU",
+        "asc": false
+      },
+      {
+        "name": "NAME",
+        "asc": true
+      },
+      {
+        "name": "CPU",
+        "asc": false
+      },
+      {
+        "name": "STATUS",
+        "asc": true
+      },
+      {
+        "name": "STATUS",
+        "asc": true
+      },
+      {
+        "name": "IP",
+        "asc": true
+      }
+    ]
+  },
+  {
+    "name": "mixed-ages",
+    "in": {
+      "name": "mixed-ages",
+      "ns": "",
+      "header": "custom",
+      "updates": [
+        [
+          {
+            "id": "kube-system/coredns",
+            "fields": [
+              "kube-system",
+              "coredns",
+              "Running",
+              "3",
+              "70Mi",
+              "10.1.0.1",
+              "s",
+              "k8s-app=kube-dns",
+              "",
+              "10d"
+            ],
+            "age": "$NOW-240h"
+          },
+          {
+            "id": "default/web",
+            "fields": [
+              "default",
+              "web",
+              "Running",
+              "3",
+              "70Mi",
+              "10.1.0.2",
+              "s",
+              "",
+              "",
+              "2m30s"
+            ],
+            "age": ""
+          },
+          {
+            "id": "default/web-2",
+            "fields": [
+              "default",
+              "web-2",
+              "Pending",
+              "",
+              "",
+              "",
+              "s",
+              "",
+              "x",
+              "\u003cunknown\u003e"
+            ],
+            "age": "$NOW-1m"
+          },
+          {
+            "id": "monitoring/prom",
+            "fields": [
+              "monitoring",
+              "prom",
+              "Running",
+              "3",
+              "70Mi",
+              "10.1.0.3",
+              "s",
+              "",
+              "",
+              "1y2d"
+            ],
+            "age": "$NOW-8808h"
+          }
+        ],
+        [],
+        [
+          {
+            "id": "default/web",
+            "fields": [
+              "default",
+              "web",
+              "Running",
+              "3",
+              "70Mi",
+              "10.1.0.2",
+              "s",
+              "",
+              "",
+              "2m30s"
+            ],
+            "age": ""
+          }
+        ]
+      ],
+      "filters": [
+        {
+          "filter": "default",
+          "toast": false
+        },
+        {
+          "filter": "kube",
+          "toast": false
+        },
+        {
+          "filter": "-f web",
+          "toast": false
+        },
+        {
+          "filter": "!web",
+          "toast": false
+        }
+      ],
+      "sorts": [
+        {
+          "name": "AGE",
+          "asc": true
+        },
+        {
+          "name": "AGE",
+          "asc": false
+        },
+        {
+          "name": "NAMESPACE",
+          "asc": true
+        }
+      ],
+      "sortCols": [
+        {
+          "vs": null,
+          "sc": {
+            "name": "",
+            "asc": false
+          },
+          "manual": false
+        },
+        {
+          "vs": {
+            "columns": [],
+            "sortColumn": "NOPE:asc"
+          },
+          "sc": {
+            "name": "",
+            "asc": false
+          },
+          "manual": false
+        }
+      ]
+    },
+    "steps": [
+      [
+        {
+          "kind": "add",
+          "id": "kube-system/coredns",
+          "fields": [
+            "kube-system",
+            "coredns",
+            "Running",
+            "3",
+            "70Mi",
+            "10.1.0.1",
+            "s",
+            "k8s-app=kube-dns",
+            "",
+            "10d"
+          ],
+          "deltas": []
+        },
+        {
+          "kind": "add",
+          "id": "default/web",
+          "fields": [
+            "default",
+            "web",
+            "Running",
+            "3",
+            "70Mi",
+            "10.1.0.2",
+            "s",
+            "",
+            "",
+            "2m30s"
+          ],
+          "deltas": []
+        },
+        {
+          "kind": "add",
+          "id": "default/web-2",
+          "fields": [
+            "default",
+            "web-2",
+            "Pending",
+            "",
+            "",
+            "",
+            "s",
+            "",
+            "x",
+            "\u003cunknown\u003e"
+          ],
+          "deltas": []
+        },
+        {
+          "kind": "add",
+          "id": "monitoring/prom",
+          "fields": [
+            "monitoring",
+            "prom",
+            "Running",
+            "3",
+            "70Mi",
+            "10.1.0.3",
+            "s",
+            "",
+            "",
+            "1y2d"
+          ],
+          "deltas": []
+        }
+      ],
+      [],
+      [
+        {
+          "kind": "add",
+          "id": "default/web",
+          "fields": [
+            "default",
+            "web",
+            "Running",
+            "3",
+            "70Mi",
+            "10.1.0.2",
+            "s",
+            "",
+            "",
+            "2m30s"
+          ],
+          "deltas": []
+        }
+      ]
+    ],
+    "filters": [
+      [
+        "default/web"
+      ],
+      [],
+      [
+        "default/web"
+      ],
+      []
+    ],
+    "sorts": [
+      [
+        "default/web"
+      ],
+      [
+        "default/web"
+      ],
+      [
+        "default/web"
+      ]
+    ],
+    "sortCols": [
+      {
+        "name": "NAMESPACE",
+        "asc": true
+      },
+      {
+        "name": "NOPE",
+        "asc": true
+      }
+    ]
+  },
+  {
+    "name": "mixed-ages-full",
+    "in": {
+      "name": "mixed-ages-full",
+      "ns": "all",
+      "header": "custom",
+      "updates": [
+        [
+          {
+            "id": "kube-system/coredns",
+            "fields": [
+              "kube-system",
+              "coredns",
+              "Running",
+              "3",
+              "70Mi",
+              "10.1.0.1",
+              "s",
+              "k8s-app=kube-dns",
+              "",
+              "10d"
+            ],
+            "age": "$NOW-240h"
+          },
+          {
+            "id": "default/web",
+            "fields": [
+              "default",
+              "web",
+              "Running",
+              "3",
+              "70Mi",
+              "10.1.0.2",
+              "s",
+              "",
+              "",
+              "2m30s"
+            ],
+            "age": ""
+          },
+          {
+            "id": "default/web-2",
+            "fields": [
+              "default",
+              "web-2",
+              "Pending",
+              "",
+              "",
+              "",
+              "s",
+              "",
+              "x",
+              "\u003cunknown\u003e"
+            ],
+            "age": "$NOW-1m"
+          },
+          {
+            "id": "monitoring/prom",
+            "fields": [
+              "monitoring",
+              "prom",
+              "Running",
+              "3",
+              "70Mi",
+              "10.1.0.3",
+              "s",
+              "",
+              "",
+              "1y2d"
+            ],
+            "age": "$NOW-8808h"
+          }
+        ]
+      ],
+      "filters": [
+        {
+          "filter": "default",
+          "toast": false
+        },
+        {
+          "filter": "^kube",
+          "toast": false
+        }
+      ],
+      "sorts": [
+        {
+          "name": "AGE",
+          "asc": true
+        },
+        {
+          "name": "AGE",
+          "asc": false
+        },
+        {
+          "name": "CPU",
+          "asc": true
+        }
+      ],
+      "sortCols": [
+        {
+          "vs": null,
+          "sc": {
+            "name": "",
+            "asc": false
+          },
+          "manual": false
+        },
+        {
+          "vs": {
+            "columns": [],
+            "sortColumn": "NOPE:asc"
+          },
+          "sc": {
+            "name": "",
+            "asc": false
+          },
+          "manual": false
+        }
+      ]
+    },
+    "steps": [
+      [
+        {
+          "kind": "add",
+          "id": "kube-system/coredns",
+          "fields": [
+            "kube-system",
+            "coredns",
+            "Running",
+            "3",
+            "70Mi",
+            "10.1.0.1",
+            "s",
+            "k8s-app=kube-dns",
+            "",
+            "10d"
+          ],
+          "deltas": []
+        },
+        {
+          "kind": "add",
+          "id": "default/web",
+          "fields": [
+            "default",
+            "web",
+            "Running",
+            "3",
+            "70Mi",
+            "10.1.0.2",
+            "s",
+            "",
+            "",
+            "2m30s"
+          ],
+          "deltas": []
+        },
+        {
+          "kind": "add",
+          "id": "default/web-2",
+          "fields": [
+            "default",
+            "web-2",
+            "Pending",
+            "",
+            "",
+            "",
+            "s",
+            "",
+            "x",
+            "\u003cunknown\u003e"
+          ],
+          "deltas": []
+        },
+        {
+          "kind": "add",
+          "id": "monitoring/prom",
+          "fields": [
+            "monitoring",
+            "prom",
+            "Running",
+            "3",
+            "70Mi",
+            "10.1.0.3",
+            "s",
+            "",
+            "",
+            "1y2d"
+          ],
+          "deltas": []
+        }
+      ]
+    ],
+    "filters": [
+      [
+        "default/web",
+        "default/web-2"
+      ],
+      [
+        "kube-system/coredns"
+      ]
+    ],
+    "sorts": [
+      [
+        "default/web",
+        "kube-system/coredns",
+        "monitoring/prom",
+        "default/web-2"
+      ],
+      [
+        "default/web-2",
+        "monitoring/prom",
+        "kube-system/coredns",
+        "default/web"
+      ],
+      [
+        "default/web-2",
+        "default/web",
+        "kube-system/coredns",
+        "monitoring/prom"
+      ]
+    ],
+    "sortCols": [
+      {
+        "name": "NAMESPACE",
+        "asc": true
+      },
+      {
+        "name": "NOPE",
+        "asc": true
+      }
+    ]
+  },
+  {
+    "name": "small",
+    "in": {
+      "name": "small",
+      "ns": "-",
+      "header": "noname",
+      "updates": [
+        [
+          {
+            "id": "-/b",
+            "fields": [
+              "b",
+              "2"
+            ],
+            "age": ""
+          },
+          {
+            "id": "-/a",
+            "fields": [
+              "a",
+              "1"
+            ],
+            "age": ""
+          }
+        ],
+        [
+          {
+            "id": "-/b",
+            "fields": [
+              "b",
+              "3"
+            ],
+            "age": ""
+          },
+          {
+            "id": "-/a",
+            "fields": [
+              "a",
+              "1"
+            ],
+            "age": ""
+          },
+          {
+            "id": "-/c",
+            "fields": [
+              "c",
+              ""
+            ],
+            "age": ""
+          }
+        ]
+      ],
+      "filters": [
+        {
+          "filter": "3",
+          "toast": false
+        },
+        {
+          "filter": "",
+          "toast": true
+        }
+      ],
+      "sorts": [
+        {
+          "name": "KEY",
+          "asc": false
+        },
+        {
+          "name": "VALUE",
+          "asc": true
+        }
+      ],
+      "sortCols": [
+        {
+          "vs": null,
+          "sc": {
+            "name": "",
+            "asc": false
+          },
+          "manual": false
+        },
+        {
+          "vs": {
+            "columns": [],
+            "sortColumn": "VALUE:asc"
+          },
+          "sc": {
+            "name": "",
+            "asc": false
+          },
+          "manual": false
+        }
+      ]
+    },
+    "steps": [
+      [
+        {
+          "kind": "add",
+          "id": "-/b",
+          "fields": [
+            "b",
+            "2"
+          ],
+          "deltas": []
+        },
+        {
+          "kind": "add",
+          "id": "-/a",
+          "fields": [
+            "a",
+            "1"
+          ],
+          "deltas": []
+        }
+      ],
+      [
+        {
+          "kind": "update",
+          "id": "-/b",
+          "fields": [
+            "b",
+            "3"
+          ],
+          "deltas": [
+            "",
+            "2"
+          ]
+        },
+        {
+          "kind": "unchanged",
+          "id": "-/a",
+          "fields": [
+            "a",
+            "1"
+          ],
+          "deltas": []
+        },
+        {
+          "kind": "add",
+          "id": "-/c",
+          "fields": [
+            "c",
+            ""
+          ],
+          "deltas": []
+        }
+      ]
+    ],
+    "filters": [
+      [
+        "-/b"
+      ],
+      []
+    ],
+    "sorts": [
+      [
+        "-/c",
+        "-/b",
+        "-/a"
+      ],
+      [
+        "-/c",
+        "-/a",
+        "-/b"
+      ]
+    ],
+    "sortCols": [
+      {
+        "name": "KEY",
+        "asc": true
+      },
+      {
+        "name": "VALUE",
+        "asc": true
+      }
+    ]
+  }
+]

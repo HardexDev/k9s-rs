@@ -1,0 +1,6035 @@
+{
+  "header": [
+    {
+      "name": "NAMESPACE",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "NAME",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "VS",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": true,
+      "hide": false
+    },
+    {
+      "name": "PF",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "READY",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "STATUS",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "RESTARTS",
+      "align": 2,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "LAST RESTART",
+      "align": 2,
+      "wide": true,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": true,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "CPU",
+      "align": 2,
+      "wide": false,
+      "show": false,
+      "mx": true,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "CPU/RL",
+      "align": 2,
+      "wide": true,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "%CPU/R",
+      "align": 2,
+      "wide": false,
+      "show": false,
+      "mx": true,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "%CPU/L",
+      "align": 2,
+      "wide": false,
+      "show": false,
+      "mx": true,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "MEM",
+      "align": 2,
+      "wide": false,
+      "show": false,
+      "mx": true,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "MEM/RL",
+      "align": 2,
+      "wide": true,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "%MEM/R",
+      "align": 2,
+      "wide": false,
+      "show": false,
+      "mx": true,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "%MEM/L",
+      "align": 2,
+      "wide": false,
+      "show": false,
+      "mx": true,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "GPU/RL",
+      "align": 2,
+      "wide": true,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "IP",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "NODE",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "SERVICE-ACCOUNT",
+      "align": 0,
+      "wide": true,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "NOMINATED NODE",
+      "align": 0,
+      "wide": true,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "READINESS GATES",
+      "align": 0,
+      "wide": true,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "QOS",
+      "align": 0,
+      "wide": true,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "LABELS",
+      "align": 0,
+      "wide": true,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "VALID",
+      "align": 0,
+      "wide": true,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "AGE",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": true,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    }
+  ],
+  "in": [
+    {
+      "name": "running-ready",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "nginx-7c5ddbdf54-abcde",
+          "namespace": "default",
+          "uid": "uid-nginx-7c5ddbdf54-abcde",
+          "creationTimestamp": "$NOW-3h25m",
+          "labels": {
+            "app": "nginx",
+            "pod-template-hash": "7c5ddbdf54"
+          }
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "nginx",
+              "image": "img/nginx:1.0",
+              "resources": {
+                "requests": {
+                  "cpu": "100m",
+                  "memory": "70Mi"
+                },
+                "limits": {
+                  "memory": "170Mi"
+                }
+              }
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "True"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "True"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "nginx",
+              "ready": true,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "running-all-ns",
+      "ns": "",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "coredns-5d78c9869d-x2x7k",
+          "namespace": "kube-system",
+          "uid": "uid-coredns-5d78c9869d-x2x7k",
+          "creationTimestamp": "$NOW-240h",
+          "labels": {
+            "k8s-app": "kube-dns"
+          }
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "coredns",
+              "image": "img/coredns:1.0",
+              "resources": {
+                "requests": {
+                  "cpu": "100m",
+                  "memory": "70Mi"
+                },
+                "limits": {
+                  "memory": "170Mi"
+                }
+              }
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "True"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "True"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "coredns",
+              "ready": true,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pending-unschedulable",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "big-0",
+          "namespace": "default",
+          "uid": "uid-big-0",
+          "creationTimestamp": "$NOW-45s"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Pending",
+          "qosClass": "BestEffort",
+          "conditions": [
+            {
+              "type": "PodScheduled",
+              "status": "False",
+              "reason": "Unschedulable"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "container-creating",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "web-1",
+          "namespace": "default",
+          "uid": "uid-web-1",
+          "creationTimestamp": "$NOW-10s"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Pending",
+          "qosClass": "Burstable",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "False"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "main",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "waiting": {
+                  "reason": "ContainerCreating"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "crashloop",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "api-6d4cf56db6-pq2rs",
+          "namespace": "default",
+          "uid": "uid-api-6d4cf56db6-pq2rs",
+          "creationTimestamp": "$NOW-50h"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "api",
+              "image": "img/api:1.0",
+              "resources": {
+                "requests": {
+                  "cpu": "250m",
+                  "memory": "256Mi"
+                },
+                "limits": {
+                  "cpu": "500m",
+                  "memory": "512Mi"
+                }
+              }
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "False"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "api",
+              "ready": false,
+              "restartCount": 12,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "waiting": {
+                  "reason": "CrashLoopBackOff"
+                }
+              },
+              "lastState": {
+                "terminated": {
+                  "exitCode": 1,
+                  "reason": "Error",
+                  "finishedAt": "$NOW-2m30s",
+                  "startedAt": "$NOW-3m"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "completed",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "job-xyz",
+          "namespace": "default",
+          "uid": "uid-job-xyz",
+          "creationTimestamp": "$NOW-200h"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Succeeded",
+          "qosClass": "BestEffort",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "False",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "main",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "finishedAt": "$NOW-1h",
+                  "startedAt": "$NOW-2h",
+                  "reason": "Completed"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "terminating",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "old-1",
+          "namespace": "default",
+          "uid": "uid-old-1",
+          "creationTimestamp": "$NOW-3h25m",
+          "deletionTimestamp": "$NOW-5s"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "True"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "True"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "main",
+              "ready": true,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "node-lost",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "lost-1",
+          "namespace": "default",
+          "uid": "uid-lost-1",
+          "creationTimestamp": "$NOW-3h25m",
+          "deletionTimestamp": "$NOW-5s"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "reason": "NodeLost",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "True"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "True"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "main",
+              "ready": true,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "node-lost-no-deletion",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "lost-2",
+          "namespace": "default",
+          "uid": "uid-lost-2",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "reason": "NodeLost",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "True"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "True"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "main",
+              "ready": true,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "init-running",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "db-0",
+          "namespace": "default",
+          "uid": "uid-db-0",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "initContainers": [
+            {
+              "name": "init-a",
+              "image": "img/init-a:1.0"
+            },
+            {
+              "name": "init-b",
+              "image": "img/init-b:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Pending",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "False"
+            },
+            {
+              "type": "Ready",
+              "status": "False"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "main",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "waiting": {
+                  "reason": "PodInitializing"
+                }
+              }
+            }
+          ],
+          "initContainerStatuses": [
+            {
+              "name": "init-a",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "finishedAt": "$NOW-1h",
+                  "startedAt": "$NOW-2h",
+                  "reason": "Completed"
+                }
+              }
+            },
+            {
+              "name": "init-b",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "init-exitcode",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "db-1",
+          "namespace": "default",
+          "uid": "uid-db-1",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "initContainers": [
+            {
+              "name": "init-a",
+              "image": "img/init-a:1.0"
+            },
+            {
+              "name": "init-b",
+              "image": "img/init-b:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Pending",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "False"
+            },
+            {
+              "type": "Ready",
+              "status": "False"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "main",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "waiting": {
+                  "reason": "PodInitializing"
+                }
+              }
+            }
+          ],
+          "initContainerStatuses": [
+            {
+              "name": "init-a",
+              "ready": false,
+              "restartCount": 3,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "terminated": {
+                  "exitCode": 2,
+                  "finishedAt": "$NOW-1h",
+                  "startedAt": "$NOW-2h"
+                }
+              }
+            },
+            {
+              "name": "init-b",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "waiting": {
+                  "reason": "PodInitializing"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "init-signal",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "db-2",
+          "namespace": "default",
+          "uid": "uid-db-2",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "initContainers": [
+            {
+              "name": "init-a",
+              "image": "img/init-a:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Pending",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Ready",
+              "status": "False"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "main",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "waiting": {
+                  "reason": "PodInitializing"
+                }
+              }
+            }
+          ],
+          "initContainerStatuses": [
+            {
+              "name": "init-a",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "terminated": {
+                  "exitCode": 137,
+                  "finishedAt": "$NOW-1h",
+                  "startedAt": "$NOW-2h",
+                  "signal": 9
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "init-reason",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "db-3",
+          "namespace": "default",
+          "uid": "uid-db-3",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "initContainers": [
+            {
+              "name": "init-a",
+              "image": "img/init-a:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Pending",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Ready",
+              "status": "False"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "main",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "waiting": {
+                  "reason": "PodInitializing"
+                }
+              }
+            }
+          ],
+          "initContainerStatuses": [
+            {
+              "name": "init-a",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "terminated": {
+                  "exitCode": 1,
+                  "finishedAt": "$NOW-1h",
+                  "startedAt": "$NOW-2h",
+                  "reason": "Error"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "init-crashloop",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "db-4",
+          "namespace": "default",
+          "uid": "uid-db-4",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "initContainers": [
+            {
+              "name": "init-a",
+              "image": "img/init-a:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Pending",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Ready",
+              "status": "False"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "main",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "waiting": {
+                  "reason": "PodInitializing"
+                }
+              }
+            }
+          ],
+          "initContainerStatuses": [
+            {
+              "name": "init-a",
+              "ready": false,
+              "restartCount": 4,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "waiting": {
+                  "reason": "CrashLoopBackOff"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "init-waiting-podinit",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "db-5",
+          "namespace": "default",
+          "uid": "uid-db-5",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "initContainers": [
+            {
+              "name": "init-a",
+              "image": "img/init-a:1.0"
+            },
+            {
+              "name": "init-b",
+              "image": "img/init-b:1.0"
+            },
+            {
+              "name": "init-c",
+              "image": "img/init-c:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Pending",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "containerStatuses": [
+            {
+              "name": "main",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "waiting": {
+                  "reason": "PodInitializing"
+                }
+              }
+            }
+          ],
+          "initContainerStatuses": [
+            {
+              "name": "init-a",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "finishedAt": "$NOW-1h",
+                  "startedAt": "$NOW-2h"
+                }
+              }
+            },
+            {
+              "name": "init-b",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "waiting": {
+                  "reason": "PodInitializing"
+                }
+              }
+            },
+            {
+              "name": "init-c",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "waiting": {}
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "sidecar-started",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "mesh-1",
+          "namespace": "default",
+          "uid": "uid-mesh-1",
+          "creationTimestamp": "$NOW-3h25m",
+          "labels": {
+            "app": "mesh",
+            "version": "v2",
+            "a": "b=c"
+          }
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "img/app:1.0",
+              "resources": {
+                "requests": {
+                  "cpu": "200m",
+                  "memory": "100Mi"
+                },
+                "limits": {
+                  "cpu": "1",
+                  "memory": "200Mi"
+                }
+              }
+            }
+          ],
+          "initContainers": [
+            {
+              "name": "proxy",
+              "image": "img/proxy:1.0",
+              "resources": {
+                "requests": {
+                  "cpu": "50m",
+                  "memory": "64Mi"
+                },
+                "limits": {
+                  "cpu": "200m",
+                  "memory": "128Mi"
+                }
+              },
+              "restartPolicy": "Always"
+            },
+            {
+              "name": "setup",
+              "image": "img/setup:1.0",
+              "resources": {
+                "requests": {
+                  "cpu": "1"
+                }
+              }
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "True"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "True"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "app",
+              "ready": true,
+              "restartCount": 2,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              }
+            }
+          ],
+          "initContainerStatuses": [
+            {
+              "name": "proxy",
+              "ready": true,
+              "restartCount": 1,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              },
+              "started": true
+            },
+            {
+              "name": "setup",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "finishedAt": "$NOW-1h",
+                  "startedAt": "$NOW-2h",
+                  "reason": "Completed"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "sidecar-not-ready",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "mesh-2",
+          "namespace": "default",
+          "uid": "uid-mesh-2",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "img/app:1.0"
+            }
+          ],
+          "initContainers": [
+            {
+              "name": "proxy",
+              "image": "img/proxy:1.0",
+              "restartPolicy": "Always"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Pending",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Ready",
+              "status": "False"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "app",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "waiting": {
+                  "reason": "PodInitializing"
+                }
+              }
+            }
+          ],
+          "initContainerStatuses": [
+            {
+              "name": "proxy",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              },
+              "started": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "sidecar-started-not-ready",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "mesh-3",
+          "namespace": "default",
+          "uid": "uid-mesh-3",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "img/app:1.0"
+            }
+          ],
+          "initContainers": [
+            {
+              "name": "proxy",
+              "image": "img/proxy:1.0",
+              "restartPolicy": "Always"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "False"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "app",
+              "ready": true,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              }
+            }
+          ],
+          "initContainerStatuses": [
+            {
+              "name": "proxy",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              },
+              "started": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "sidecar-terminated",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "mesh-4",
+          "namespace": "default",
+          "uid": "uid-mesh-4",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "img/app:1.0"
+            }
+          ],
+          "initContainers": [
+            {
+              "name": "proxy",
+              "image": "img/proxy:1.0",
+              "restartPolicy": "Always"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Succeeded",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Ready",
+              "status": "False"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "app",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "finishedAt": "$NOW-1h",
+                  "startedAt": "$NOW-2h",
+                  "reason": "Completed"
+                }
+              }
+            }
+          ],
+          "initContainerStatuses": [
+            {
+              "name": "proxy",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "terminated": {
+                  "exitCode": 143,
+                  "finishedAt": "$NOW-1h",
+                  "startedAt": "$NOW-2h",
+                  "reason": "Error"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "readiness-gate-false",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gated-1",
+          "namespace": "default",
+          "uid": "uid-gated-1",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default",
+          "readinessGates": [
+            {
+              "conditionType": "example.com/feature-1"
+            },
+            {
+              "conditionType": "example.com/feature-2"
+            }
+          ]
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "True"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "True"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            },
+            {
+              "type": "example.com/feature-1",
+              "status": "False"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "main",
+              "ready": true,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "readiness-gate-true",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gated-2",
+          "namespace": "default",
+          "uid": "uid-gated-2",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default",
+          "readinessGates": [
+            {
+              "conditionType": "example.com/feature-1"
+            }
+          ]
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "True"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "True"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            },
+            {
+              "type": "example.com/feature-1",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "main",
+              "ready": true,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "not-ready",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "flaky-1",
+          "namespace": "default",
+          "uid": "uid-flaky-1",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "False"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "main",
+              "ready": false,
+              "restartCount": 1,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              },
+              "lastState": {
+                "terminated": {
+                  "exitCode": 137,
+                  "reason": "OOMKilled",
+                  "finishedAt": "$NOW-7h59m",
+                  "startedAt": "$NOW-8h"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "ready-condition-missing",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "flaky-2",
+          "namespace": "default",
+          "uid": "uid-flaky-2",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "main",
+              "ready": true,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "evicted",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "evicted-1",
+          "namespace": "default",
+          "uid": "uid-evicted-1",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Failed",
+          "qosClass": "Burstable",
+          "reason": "Evicted",
+          "containerStatuses": [
+            {
+              "name": "main",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "terminated": {
+                  "exitCode": 137,
+                  "finishedAt": "$NOW-1h",
+                  "startedAt": "$NOW-2h",
+                  "reason": "ContainerStatusUnknown"
+                }
+              }
+            }
+          ],
+          "message": "The node was low on resource: memory."
+        }
+      }
+    },
+    {
+      "name": "scheduling-gated",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gated-3",
+          "namespace": "default",
+          "uid": "uid-gated-3",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "serviceAccountName": "default",
+          "schedulingGates": [
+            {
+              "name": "example.com/gate"
+            }
+          ]
+        },
+        "status": {
+          "phase": "Pending",
+          "qosClass": "Burstable",
+          "conditions": [
+            {
+              "type": "PodScheduled",
+              "status": "False",
+              "reason": "SchedulingGated"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "oomkilled",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "hog-1",
+          "namespace": "default",
+          "uid": "uid-hog-1",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "False"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "main",
+              "ready": false,
+              "restartCount": 5,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "terminated": {
+                  "exitCode": 137,
+                  "finishedAt": "$NOW-1h",
+                  "startedAt": "$NOW-2h",
+                  "reason": "OOMKilled"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "terminated-signal",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "sig-1",
+          "namespace": "default",
+          "uid": "uid-sig-1",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "False"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "main",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "finishedAt": "$NOW-1h",
+                  "startedAt": "$NOW-2h",
+                  "signal": 9
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "terminated-exitcode",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "exit-1",
+          "namespace": "default",
+          "uid": "uid-exit-1",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "False"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "main",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "terminated": {
+                  "exitCode": 3,
+                  "finishedAt": "$NOW-1h",
+                  "startedAt": "$NOW-2h"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "completed-and-running",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "multi-1",
+          "namespace": "default",
+          "uid": "uid-multi-1",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "a",
+              "image": "img/a:1.0"
+            },
+            {
+              "name": "b",
+              "image": "img/b:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "True"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "True"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "a",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "finishedAt": "$NOW-1h",
+                  "startedAt": "$NOW-2h",
+                  "reason": "Completed"
+                }
+              }
+            },
+            {
+              "name": "b",
+              "ready": true,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "running-and-completed",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "multi-2",
+          "namespace": "default",
+          "uid": "uid-multi-2",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "a",
+              "image": "img/a:1.0"
+            },
+            {
+              "name": "b",
+              "image": "img/b:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "True"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "True"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "a",
+              "ready": true,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              }
+            },
+            {
+              "name": "b",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "finishedAt": "$NOW-1h",
+                  "startedAt": "$NOW-2h",
+                  "reason": "Completed"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "waiting-no-reason",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "multi-3",
+          "namespace": "default",
+          "uid": "uid-multi-3",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "a",
+              "image": "img/a:1.0"
+            },
+            {
+              "name": "b",
+              "image": "img/b:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "False"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "a",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "waiting": {}
+              }
+            },
+            {
+              "name": "b",
+              "ready": true,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "image-pull",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "pull-1",
+          "namespace": "default",
+          "uid": "uid-pull-1",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Pending",
+          "qosClass": "Burstable",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "False"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "main",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "waiting": {
+                  "reason": "ImagePullBackOff"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pod-initializing",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "init-2",
+          "namespace": "default",
+          "uid": "uid-init-2",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Pending",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "False"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "main",
+              "ready": false,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "waiting": {
+                  "reason": "PodInitializing"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "initialized-reason",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "init-3",
+          "namespace": "default",
+          "uid": "uid-init-3",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Pending",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "reason": "Initialized",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "False"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": []
+        }
+      }
+    },
+    {
+      "name": "unknown-phase",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "unk-1",
+          "namespace": "default",
+          "uid": "uid-unk-1",
+          "creationTimestamp": "$NOW-3h25m",
+          "labels": {}
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ]
+        },
+        "status": {
+          "phase": "Unknown"
+        }
+      }
+    },
+    {
+      "name": "metrics-multi",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "ml-0",
+          "namespace": "default",
+          "uid": "uid-ml-0",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "trainer",
+              "image": "img/trainer:1.0",
+              "resources": {
+                "requests": {
+                  "cpu": "250m",
+                  "memory": "1Gi",
+                  "nvidia.com/gpu": "1"
+                },
+                "limits": {
+                  "cpu": "1",
+                  "memory": "2Gi",
+                  "nvidia.com/gpu": "1"
+                }
+              }
+            },
+            {
+              "name": "logger",
+              "image": "img/logger:1.0",
+              "resources": {
+                "requests": {
+                  "cpu": "500m",
+                  "memory": "128974848"
+                },
+                "limits": {
+                  "cpu": "1500m",
+                  "memory": "129e6"
+                }
+              }
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "True"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "True"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "trainer",
+              "ready": true,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              }
+            },
+            {
+              "name": "logger",
+              "ready": true,
+              "restartCount": 1,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "metrics": {
+        "metadata": {
+          "name": "ml-0",
+          "namespace": "default"
+        },
+        "timestamp": "$NOW",
+        "window": "30s",
+        "containers": [
+          {
+            "name": "trainer",
+            "usage": {
+              "cpu": "123456789n",
+              "memory": "200Mi"
+            }
+          },
+          {
+            "name": "logger",
+            "usage": {
+              "cpu": "2m",
+              "memory": "64Mi"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "metrics-limits-only",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "lim-0",
+          "namespace": "default",
+          "uid": "uid-lim-0",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "a",
+              "image": "img/a:1.0",
+              "resources": {
+                "limits": {
+                  "cpu": "2",
+                  "memory": "1Gi",
+                  "amd.com/gpu": "2"
+                }
+              }
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Guaranteed",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "True"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "True"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "a",
+              "ready": true,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "metrics": {
+        "metadata": {
+          "name": "lim-0",
+          "namespace": "default"
+        },
+        "containers": [
+          {
+            "name": "a",
+            "usage": {
+              "cpu": "1500m",
+              "memory": "512Mi"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "metrics-no-requests",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "best-0",
+          "namespace": "default",
+          "uid": "uid-best-0",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "a",
+              "image": "img/a:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "BestEffort",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "True"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "True"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "a",
+              "ready": true,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "metrics": {
+        "metadata": {
+          "name": "best-0",
+          "namespace": "default"
+        },
+        "containers": [
+          {
+            "name": "a",
+            "usage": {
+              "cpu": "15m",
+              "memory": "3Mi"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "metrics-empty",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "emp-0",
+          "namespace": "default",
+          "uid": "uid-emp-0",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "a",
+              "image": "img/a:1.0",
+              "resources": {
+                "requests": {
+                  "cpu": "100m",
+                  "memory": "64Mi"
+                }
+              }
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "True"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "True"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "a",
+              "ready": true,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "metrics": {
+        "metadata": {
+          "name": "emp-0",
+          "namespace": "default"
+        },
+        "containers": []
+      }
+    },
+    {
+      "name": "gpu-requests-limits",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-1",
+          "namespace": "default",
+          "uid": "uid-gpu-1",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "a",
+              "image": "img/a:1.0",
+              "resources": {
+                "requests": {
+                  "gpu.intel.com/i915": "1"
+                },
+                "limits": {
+                  "gpu.intel.com/i915": "2"
+                }
+              }
+            },
+            {
+              "name": "b",
+              "image": "img/b:1.0",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu.shared": "3"
+                }
+              }
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "True"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "True"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "a",
+              "ready": true,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              }
+            },
+            {
+              "name": "b",
+              "ready": true,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "nominated",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "pre-1",
+          "namespace": "default",
+          "uid": "uid-pre-1",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Pending",
+          "qosClass": "Burstable",
+          "conditions": [
+            {
+              "type": "PodScheduled",
+              "status": "False",
+              "reason": "Unschedulable"
+            }
+          ],
+          "nominatedNodeName": "node-7"
+        }
+      }
+    },
+    {
+      "name": "affinity-pinned",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "ds-abc",
+          "namespace": "default",
+          "uid": "uid-ds-abc",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "serviceAccountName": "default",
+          "affinity": {
+            "nodeAffinity": {
+              "requiredDuringSchedulingIgnoredDuringExecution": {
+                "nodeSelectorTerms": [
+                  {
+                    "matchFields": [
+                      {
+                        "key": "metadata.name",
+                        "operator": "In",
+                        "values": [
+                          "node-3"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "status": {
+          "phase": "Pending",
+          "qosClass": "Burstable"
+        }
+      }
+    },
+    {
+      "name": "affinity-ambiguous",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "ds-def",
+          "namespace": "default",
+          "uid": "uid-ds-def",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "serviceAccountName": "default",
+          "affinity": {
+            "nodeAffinity": {
+              "requiredDuringSchedulingIgnoredDuringExecution": {
+                "nodeSelectorTerms": [
+                  {
+                    "matchFields": [
+                      {
+                        "key": "metadata.name",
+                        "operator": "In",
+                        "values": [
+                          "node-3"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "matchFields": [
+                      {
+                        "key": "metadata.name",
+                        "operator": "In",
+                        "values": [
+                          "node-4"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "status": {
+          "phase": "Pending",
+          "qosClass": "Burstable"
+        }
+      }
+    },
+    {
+      "name": "affinity-same-node",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "ds-ghi",
+          "namespace": "default",
+          "uid": "uid-ds-ghi",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "serviceAccountName": "default",
+          "affinity": {
+            "nodeAffinity": {
+              "requiredDuringSchedulingIgnoredDuringExecution": {
+                "nodeSelectorTerms": [
+                  {
+                    "matchFields": [
+                      {
+                        "key": "metadata.name",
+                        "operator": "In",
+                        "values": [
+                          "node-3"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "matchExpressions": [
+                      {
+                        "key": "zone",
+                        "operator": "In",
+                        "values": [
+                          "a"
+                        ]
+                      }
+                    ],
+                    "matchFields": [
+                      {
+                        "key": "metadata.name",
+                        "operator": "In",
+                        "values": [
+                          "node-3"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "status": {
+          "phase": "Pending",
+          "qosClass": "Burstable"
+        }
+      }
+    },
+    {
+      "name": "affinity-not-in",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "ds-jkl",
+          "namespace": "default",
+          "uid": "uid-ds-jkl",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "serviceAccountName": "default",
+          "affinity": {
+            "nodeAffinity": {
+              "requiredDuringSchedulingIgnoredDuringExecution": {
+                "nodeSelectorTerms": [
+                  {
+                    "matchFields": [
+                      {
+                        "key": "metadata.name",
+                        "operator": "NotIn",
+                        "values": [
+                          "node-3"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "status": {
+          "phase": "Pending",
+          "qosClass": "Burstable"
+        }
+      }
+    },
+    {
+      "name": "restarts-latest",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "rr-1",
+          "namespace": "default",
+          "uid": "uid-rr-1",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "a",
+              "image": "img/a:1.0"
+            },
+            {
+              "name": "b",
+              "image": "img/b:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "True"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "True"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "a",
+              "ready": true,
+              "restartCount": 2,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              },
+              "lastState": {
+                "terminated": {
+                  "exitCode": 1,
+                  "finishedAt": "$NOW-3h",
+                  "startedAt": "$NOW-4h"
+                }
+              }
+            },
+            {
+              "name": "b",
+              "ready": true,
+              "restartCount": 7,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              },
+              "lastState": {
+                "terminated": {
+                  "exitCode": 1,
+                  "finishedAt": "$NOW-20m",
+                  "startedAt": "$NOW-21m"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "no-creation",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "ghost-1",
+          "namespace": "default",
+          "uid": "uid-ghost-1"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "True"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "True"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "main",
+              "ready": true,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "future-creation",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "future-1",
+          "namespace": "default",
+          "uid": "uid-future-1",
+          "creationTimestamp": "$NOW+1h"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "True"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "True"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "main",
+              "ready": true,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "bad-quantity",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "bad-1",
+          "namespace": "default",
+          "uid": "uid-bad-1",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "a",
+              "image": "img/a:1.0",
+              "resources": {
+                "requests": {
+                  "cpu": "abc"
+                }
+              }
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "True"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "True"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "a",
+              "ready": true,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "many-labels",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "lbl-1",
+          "namespace": "default",
+          "uid": "uid-lbl-1",
+          "creationTimestamp": "$NOW-3h25m",
+          "labels": {
+            "z": "1",
+            "a": "2",
+            "app.kubernetes.io/name": "x",
+            "B": "3",
+            "empty": ""
+          }
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "True"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "True"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "main",
+              "ready": true,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "no-containers",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "empty-1",
+          "namespace": "default",
+          "uid": "uid-empty-1",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [],
+          "nodeName": "node-1",
+          "serviceAccountName": "default"
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Burstable",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "True"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "True"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": []
+        }
+      }
+    },
+    {
+      "name": "guaranteed-ready-gate-missing-cond",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gated-4",
+          "namespace": "default",
+          "uid": "uid-gated-4",
+          "creationTimestamp": "$NOW-3h25m"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "main",
+              "image": "img/main:1.0"
+            }
+          ],
+          "nodeName": "node-1",
+          "serviceAccountName": "default",
+          "readinessGates": [
+            {
+              "conditionType": "example.com/absent"
+            }
+          ]
+        },
+        "status": {
+          "phase": "Running",
+          "qosClass": "Guaranteed",
+          "podIP": "10.244.0.12",
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True"
+            },
+            {
+              "type": "Ready",
+              "status": "True"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "True"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "name": "main",
+              "ready": true,
+              "restartCount": 0,
+              "image": "img",
+              "imageID": "",
+              "state": {
+                "running": {
+                  "startedAt": "$NOW-3h"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "name": "running-ready",
+      "row": {
+        "id": "default/nginx-7c5ddbdf54-abcde",
+        "fields": [
+          "default",
+          "nginx-7c5ddbdf54-abcde",
+          "n/a",
+          "●",
+          "1/1",
+          "Running",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "100:0",
+          "0",
+          "n/a",
+          "0",
+          "70:170",
+          "0",
+          "0",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "app=nginx,pod-template-hash=7c5ddbdf54",
+          "",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Std",
+        "delete": "Std",
+        "unchanged": "Std",
+        "update": "Std"
+      },
+      "error": ""
+    },
+    {
+      "name": "running-all-ns",
+      "row": {
+        "id": "kube-system/coredns-5d78c9869d-x2x7k",
+        "fields": [
+          "kube-system",
+          "coredns-5d78c9869d-x2x7k",
+          "n/a",
+          "●",
+          "1/1",
+          "Running",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "100:0",
+          "0",
+          "n/a",
+          "0",
+          "70:170",
+          "0",
+          "0",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "k8s-app=kube-dns",
+          "",
+          "10d"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Std",
+        "delete": "Std",
+        "unchanged": "Std",
+        "update": "Std"
+      },
+      "error": ""
+    },
+    {
+      "name": "pending-unschedulable",
+      "row": {
+        "id": "default/big-0",
+        "fields": [
+          "default",
+          "big-0",
+          "n/a",
+          "●",
+          "0/1",
+          "Pending",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "n/a",
+          "n/a",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BE",
+          "",
+          "container ready check failed: 0 of 1",
+          "45s"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Pending",
+        "delete": "Pending",
+        "unchanged": "Pending",
+        "update": "Pending"
+      },
+      "error": ""
+    },
+    {
+      "name": "container-creating",
+      "row": {
+        "id": "default/web-1",
+        "fields": [
+          "default",
+          "web-1",
+          "n/a",
+          "●",
+          "0/1",
+          "ContainerCreating",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "n/a",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 0 of 1",
+          "10s"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Pending",
+        "delete": "Pending",
+        "unchanged": "Pending",
+        "update": "Pending"
+      },
+      "error": ""
+    },
+    {
+      "name": "crashloop",
+      "row": {
+        "id": "default/api-6d4cf56db6-pq2rs",
+        "fields": [
+          "default",
+          "api-6d4cf56db6-pq2rs",
+          "n/a",
+          "●",
+          "0/1",
+          "CrashLoopBackOff",
+          "12",
+          "2m30s",
+          "0",
+          "250:500",
+          "0",
+          "0",
+          "0",
+          "256:512",
+          "0",
+          "0",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 0 of 1",
+          "2d2h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "completed",
+      "row": {
+        "id": "default/job-xyz",
+        "fields": [
+          "default",
+          "job-xyz",
+          "n/a",
+          "●",
+          "0/1",
+          "Completed",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BE",
+          "",
+          "",
+          "8d"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Completed",
+        "delete": "Completed",
+        "unchanged": "Completed",
+        "update": "Completed"
+      },
+      "error": ""
+    },
+    {
+      "name": "terminating",
+      "row": {
+        "id": "default/old-1",
+        "fields": [
+          "default",
+          "old-1",
+          "n/a",
+          "●",
+          "1/1",
+          "Terminating",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "pod is terminating",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Killed",
+        "delete": "Killed",
+        "unchanged": "Killed",
+        "update": "Killed"
+      },
+      "error": ""
+    },
+    {
+      "name": "node-lost",
+      "row": {
+        "id": "default/lost-1",
+        "fields": [
+          "default",
+          "lost-1",
+          "n/a",
+          "●",
+          "1/1",
+          "Unknown",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "node-lost-no-deletion",
+      "row": {
+        "id": "default/lost-2",
+        "fields": [
+          "default",
+          "lost-2",
+          "n/a",
+          "●",
+          "1/1",
+          "NodeLost",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "init-running",
+      "row": {
+        "id": "default/db-0",
+        "fields": [
+          "default",
+          "db-0",
+          "n/a",
+          "●",
+          "0/1",
+          "Init:1/2",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 0 of 1",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "init-exitcode",
+      "row": {
+        "id": "default/db-1",
+        "fields": [
+          "default",
+          "db-1",
+          "n/a",
+          "●",
+          "0/1",
+          "Init:ExitCode:2",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 0 of 1",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "init-signal",
+      "row": {
+        "id": "default/db-2",
+        "fields": [
+          "default",
+          "db-2",
+          "n/a",
+          "●",
+          "0/1",
+          "Init:Signal:9",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 0 of 1",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "init-reason",
+      "row": {
+        "id": "default/db-3",
+        "fields": [
+          "default",
+          "db-3",
+          "n/a",
+          "●",
+          "0/1",
+          "Init:Error",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 0 of 1",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "init-crashloop",
+      "row": {
+        "id": "default/db-4",
+        "fields": [
+          "default",
+          "db-4",
+          "n/a",
+          "●",
+          "0/1",
+          "Init:CrashLoopBackOff",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 0 of 1",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "init-waiting-podinit",
+      "row": {
+        "id": "default/db-5",
+        "fields": [
+          "default",
+          "db-5",
+          "n/a",
+          "●",
+          "0/1",
+          "Init:1/3",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 0 of 1",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "sidecar-started",
+      "row": {
+        "id": "default/mesh-1",
+        "fields": [
+          "default",
+          "mesh-1",
+          "n/a",
+          "●",
+          "2/2",
+          "Running",
+          "3",
+          "\u003cunknown\u003e",
+          "0",
+          "250:1200",
+          "0",
+          "0",
+          "0",
+          "164:328",
+          "0",
+          "0",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "a=b=c,app=mesh,version=v2",
+          "",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Std",
+        "delete": "Std",
+        "unchanged": "Std",
+        "update": "Std"
+      },
+      "error": ""
+    },
+    {
+      "name": "sidecar-not-ready",
+      "row": {
+        "id": "default/mesh-2",
+        "fields": [
+          "default",
+          "mesh-2",
+          "n/a",
+          "●",
+          "0/2",
+          "Init:0/1",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 0 of 2",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "sidecar-started-not-ready",
+      "row": {
+        "id": "default/mesh-3",
+        "fields": [
+          "default",
+          "mesh-3",
+          "n/a",
+          "●",
+          "1/2",
+          "Running",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 1 of 2",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "sidecar-terminated",
+      "row": {
+        "id": "default/mesh-4",
+        "fields": [
+          "default",
+          "mesh-4",
+          "n/a",
+          "●",
+          "0/2",
+          "Completed",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Completed",
+        "delete": "Completed",
+        "unchanged": "Completed",
+        "update": "Completed"
+      },
+      "error": ""
+    },
+    {
+      "name": "readiness-gate-false",
+      "row": {
+        "id": "default/gated-1",
+        "fields": [
+          "default",
+          "gated-1",
+          "n/a",
+          "●",
+          "1/1",
+          "Running",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "0/2",
+          "BU",
+          "",
+          "readiness gate check failed: 0 of 2",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "readiness-gate-true",
+      "row": {
+        "id": "default/gated-2",
+        "fields": [
+          "default",
+          "gated-2",
+          "n/a",
+          "●",
+          "1/1",
+          "Running",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "1/1",
+          "BU",
+          "",
+          "",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Std",
+        "delete": "Std",
+        "unchanged": "Std",
+        "update": "Std"
+      },
+      "error": ""
+    },
+    {
+      "name": "not-ready",
+      "row": {
+        "id": "default/flaky-1",
+        "fields": [
+          "default",
+          "flaky-1",
+          "n/a",
+          "●",
+          "0/1",
+          "Running",
+          "1",
+          "7h59m",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 0 of 1",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "ready-condition-missing",
+      "row": {
+        "id": "default/flaky-2",
+        "fields": [
+          "default",
+          "flaky-2",
+          "n/a",
+          "●",
+          "1/1",
+          "Running",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "pod condition ready is false",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "evicted",
+      "row": {
+        "id": "default/evicted-1",
+        "fields": [
+          "default",
+          "evicted-1",
+          "n/a",
+          "●",
+          "0/1",
+          "ContainerStatusUnknown",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "n/a",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 0 of 1",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "scheduling-gated",
+      "row": {
+        "id": "default/gated-3",
+        "fields": [
+          "default",
+          "gated-3",
+          "n/a",
+          "●",
+          "0/1",
+          "SchedulingGated",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "n/a",
+          "n/a",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 0 of 1",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Pending",
+        "delete": "Pending",
+        "unchanged": "Pending",
+        "update": "Pending"
+      },
+      "error": ""
+    },
+    {
+      "name": "oomkilled",
+      "row": {
+        "id": "default/hog-1",
+        "fields": [
+          "default",
+          "hog-1",
+          "n/a",
+          "●",
+          "0/1",
+          "OOMKilled",
+          "5",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 0 of 1",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "terminated-signal",
+      "row": {
+        "id": "default/sig-1",
+        "fields": [
+          "default",
+          "sig-1",
+          "n/a",
+          "●",
+          "0/1",
+          "Signal:9",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 0 of 1",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "terminated-exitcode",
+      "row": {
+        "id": "default/exit-1",
+        "fields": [
+          "default",
+          "exit-1",
+          "n/a",
+          "●",
+          "0/1",
+          "ExitCode:3",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 0 of 1",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "completed-and-running",
+      "row": {
+        "id": "default/multi-1",
+        "fields": [
+          "default",
+          "multi-1",
+          "n/a",
+          "●",
+          "1/2",
+          "Running",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 1 of 2",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "running-and-completed",
+      "row": {
+        "id": "default/multi-2",
+        "fields": [
+          "default",
+          "multi-2",
+          "n/a",
+          "●",
+          "1/2",
+          "Running",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 1 of 2",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "waiting-no-reason",
+      "row": {
+        "id": "default/multi-3",
+        "fields": [
+          "default",
+          "multi-3",
+          "n/a",
+          "●",
+          "1/2",
+          "Running",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 1 of 2",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "image-pull",
+      "row": {
+        "id": "default/pull-1",
+        "fields": [
+          "default",
+          "pull-1",
+          "n/a",
+          "●",
+          "0/1",
+          "ImagePullBackOff",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "n/a",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 0 of 1",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "pod-initializing",
+      "row": {
+        "id": "default/init-2",
+        "fields": [
+          "default",
+          "init-2",
+          "n/a",
+          "●",
+          "0/1",
+          "PodInitializing",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 0 of 1",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Added",
+        "unchanged": "Added",
+        "update": "Added"
+      },
+      "error": ""
+    },
+    {
+      "name": "initialized-reason",
+      "row": {
+        "id": "default/init-3",
+        "fields": [
+          "default",
+          "init-3",
+          "n/a",
+          "●",
+          "0/1",
+          "Initialized",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 0 of 1",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Highlight",
+        "delete": "Highlight",
+        "unchanged": "Highlight",
+        "update": "Highlight"
+      },
+      "error": ""
+    },
+    {
+      "name": "unknown-phase",
+      "row": {
+        "id": "default/unk-1",
+        "fields": [
+          "default",
+          "unk-1",
+          "n/a",
+          "●",
+          "0/1",
+          "Unknown",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "n/a",
+          "n/a",
+          "n/a",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BE",
+          "",
+          "container ready check failed: 0 of 1",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "metrics-multi",
+      "row": {
+        "id": "default/ml-0",
+        "fields": [
+          "default",
+          "ml-0",
+          "n/a",
+          "●",
+          "2/2",
+          "Running",
+          "1",
+          "\u003cunknown\u003e",
+          "126",
+          "750:2500",
+          "16",
+          "5",
+          "264",
+          "1147:2171",
+          "23",
+          "12",
+          "1:1",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Std",
+        "delete": "Std",
+        "unchanged": "Std",
+        "update": "Std"
+      },
+      "error": ""
+    },
+    {
+      "name": "metrics-limits-only",
+      "row": {
+        "id": "default/lim-0",
+        "fields": [
+          "default",
+          "lim-0",
+          "n/a",
+          "●",
+          "1/1",
+          "Running",
+          "0",
+          "\u003cunknown\u003e",
+          "1500",
+          "2000:2000",
+          "75",
+          "75",
+          "512",
+          "1024:1024",
+          "50",
+          "50",
+          "2:2",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "GA",
+          "",
+          "",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Std",
+        "delete": "Std",
+        "unchanged": "Std",
+        "update": "Std"
+      },
+      "error": ""
+    },
+    {
+      "name": "metrics-no-requests",
+      "row": {
+        "id": "default/best-0",
+        "fields": [
+          "default",
+          "best-0",
+          "n/a",
+          "●",
+          "1/1",
+          "Running",
+          "0",
+          "\u003cunknown\u003e",
+          "15",
+          "0:0",
+          "n/a",
+          "n/a",
+          "3",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BE",
+          "",
+          "",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Std",
+        "delete": "Std",
+        "unchanged": "Std",
+        "update": "Std"
+      },
+      "error": ""
+    },
+    {
+      "name": "metrics-empty",
+      "row": {
+        "id": "default/emp-0",
+        "fields": [
+          "default",
+          "emp-0",
+          "n/a",
+          "●",
+          "1/1",
+          "Running",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "100:0",
+          "0",
+          "n/a",
+          "0",
+          "64:0",
+          "0",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Std",
+        "delete": "Std",
+        "unchanged": "Std",
+        "update": "Std"
+      },
+      "error": ""
+    },
+    {
+      "name": "gpu-requests-limits",
+      "row": {
+        "id": "default/gpu-1",
+        "fields": [
+          "default",
+          "gpu-1",
+          "n/a",
+          "●",
+          "2/2",
+          "Running",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "4:5",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Std",
+        "delete": "Std",
+        "unchanged": "Std",
+        "update": "Std"
+      },
+      "error": ""
+    },
+    {
+      "name": "nominated",
+      "row": {
+        "id": "default/pre-1",
+        "fields": [
+          "default",
+          "pre-1",
+          "n/a",
+          "●",
+          "0/1",
+          "Pending",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "n/a",
+          "n/a",
+          "default",
+          "node-7",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 0 of 1",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Pending",
+        "delete": "Pending",
+        "unchanged": "Pending",
+        "update": "Pending"
+      },
+      "error": ""
+    },
+    {
+      "name": "affinity-pinned",
+      "row": {
+        "id": "default/ds-abc",
+        "fields": [
+          "default",
+          "ds-abc",
+          "n/a",
+          "●",
+          "0/1",
+          "Pending",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "n/a",
+          "node-3",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 0 of 1",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Pending",
+        "delete": "Pending",
+        "unchanged": "Pending",
+        "update": "Pending"
+      },
+      "error": ""
+    },
+    {
+      "name": "affinity-ambiguous",
+      "row": {
+        "id": "default/ds-def",
+        "fields": [
+          "default",
+          "ds-def",
+          "n/a",
+          "●",
+          "0/1",
+          "Pending",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "n/a",
+          "n/a",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 0 of 1",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Pending",
+        "delete": "Pending",
+        "unchanged": "Pending",
+        "update": "Pending"
+      },
+      "error": ""
+    },
+    {
+      "name": "affinity-same-node",
+      "row": {
+        "id": "default/ds-ghi",
+        "fields": [
+          "default",
+          "ds-ghi",
+          "n/a",
+          "●",
+          "0/1",
+          "Pending",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "n/a",
+          "node-3",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 0 of 1",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Pending",
+        "delete": "Pending",
+        "unchanged": "Pending",
+        "update": "Pending"
+      },
+      "error": ""
+    },
+    {
+      "name": "affinity-not-in",
+      "row": {
+        "id": "default/ds-jkl",
+        "fields": [
+          "default",
+          "ds-jkl",
+          "n/a",
+          "●",
+          "0/1",
+          "Pending",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "n/a",
+          "n/a",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 0 of 1",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Pending",
+        "delete": "Pending",
+        "unchanged": "Pending",
+        "update": "Pending"
+      },
+      "error": ""
+    },
+    {
+      "name": "restarts-latest",
+      "row": {
+        "id": "default/rr-1",
+        "fields": [
+          "default",
+          "rr-1",
+          "n/a",
+          "●",
+          "2/2",
+          "Running",
+          "9",
+          "20m",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Std",
+        "delete": "Std",
+        "unchanged": "Std",
+        "update": "Std"
+      },
+      "error": ""
+    },
+    {
+      "name": "no-creation",
+      "row": {
+        "id": "default/ghost-1",
+        "fields": [
+          "default",
+          "ghost-1",
+          "n/a",
+          "●",
+          "1/1",
+          "Running",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "",
+          "\u003cunknown\u003e"
+        ],
+        "hasAge": false
+      },
+      "colors": {
+        "add": "Std",
+        "delete": "Std",
+        "unchanged": "Std",
+        "update": "Std"
+      },
+      "error": ""
+    },
+    {
+      "name": "future-creation",
+      "row": {
+        "id": "default/future-1",
+        "fields": [
+          "default",
+          "future-1",
+          "n/a",
+          "●",
+          "1/1",
+          "Running",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "",
+          "\u003cinvalid\u003e"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Std",
+        "delete": "Std",
+        "unchanged": "Std",
+        "update": "Std"
+      },
+      "error": ""
+    },
+    {
+      "name": "bad-quantity",
+      "row": null,
+      "colors": null,
+      "error": "quantities must match the regular expression '^([+-]?[0-9.]+)([eEinumkKMGTP]*[-+]?[0-9]*)$'"
+    },
+    {
+      "name": "many-labels",
+      "row": {
+        "id": "default/lbl-1",
+        "fields": [
+          "default",
+          "lbl-1",
+          "n/a",
+          "●",
+          "1/1",
+          "Running",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "B=3,a=2,app.kubernetes.io/name=x,empty=,z=1",
+          "",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Std",
+        "delete": "Std",
+        "unchanged": "Std",
+        "update": "Std"
+      },
+      "error": ""
+    },
+    {
+      "name": "no-containers",
+      "row": {
+        "id": "default/empty-1",
+        "fields": [
+          "default",
+          "empty-1",
+          "n/a",
+          "●",
+          "0/0",
+          "Running",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "\u003cnone\u003e",
+          "BU",
+          "",
+          "container ready check failed: 0 of 0",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "guaranteed-ready-gate-missing-cond",
+      "row": {
+        "id": "default/gated-4",
+        "fields": [
+          "default",
+          "gated-4",
+          "n/a",
+          "●",
+          "1/1",
+          "Running",
+          "0",
+          "\u003cunknown\u003e",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0",
+          "0:0",
+          "n/a",
+          "n/a",
+          "0:0",
+          "10.244.0.12",
+          "node-1",
+          "default",
+          "\u003cnone\u003e",
+          "0/1",
+          "GA",
+          "",
+          "readiness gate check failed: 0 of 1",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    }
+  ]
+}

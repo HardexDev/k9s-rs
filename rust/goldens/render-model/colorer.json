@@ -1,0 +1,170 @@
+{
+  "colors": [
+    {
+      "add": "Added",
+      "delete": "Killed",
+      "unchanged": "Std",
+      "update": "Modified"
+    },
+    {
+      "add": "Added",
+      "delete": "Killed",
+      "unchanged": "Std",
+      "update": "Modified"
+    },
+    {
+      "add": "Added",
+      "delete": "Killed",
+      "unchanged": "Std",
+      "update": "Modified"
+    },
+    {
+      "add": "Error",
+      "delete": "Error",
+      "unchanged": "Error",
+      "update": "Error"
+    },
+    {
+      "add": "Error",
+      "delete": "Error",
+      "unchanged": "Error",
+      "update": "Error"
+    },
+    {
+      "add": "Added",
+      "delete": "Killed",
+      "unchanged": "Std",
+      "update": "Modified"
+    },
+    {
+      "add": "Added",
+      "delete": "Killed",
+      "unchanged": "Std",
+      "update": "Modified"
+    },
+    {
+      "add": "Added",
+      "delete": "Killed",
+      "unchanged": "Std",
+      "update": "Modified"
+    },
+    {
+      "add": "Added",
+      "delete": "Killed",
+      "unchanged": "Std",
+      "update": "Modified"
+    }
+  ],
+  "in": [
+    {
+      "header": "custom",
+      "ns": "default",
+      "fields": [
+        "ns",
+        "a",
+        "Running",
+        "1",
+        "2",
+        "ip",
+        "s",
+        "l",
+        "",
+        "5m"
+      ]
+    },
+    {
+      "header": "custom",
+      "ns": "default",
+      "fields": [
+        "ns",
+        "a",
+        "Running",
+        "1",
+        "2",
+        "ip",
+        "s",
+        "l",
+        "true",
+        "5m"
+      ]
+    },
+    {
+      "header": "custom",
+      "ns": "default",
+      "fields": [
+        "ns",
+        "a",
+        "Running",
+        "1",
+        "2",
+        "ip",
+        "s",
+        "l",
+        " TRUE ",
+        "5m"
+      ]
+    },
+    {
+      "header": "custom",
+      "ns": "",
+      "fields": [
+        "ns",
+        "a",
+        "Running",
+        "1",
+        "2",
+        "ip",
+        "s",
+        "l",
+        "false",
+        "5m"
+      ]
+    },
+    {
+      "header": "custom",
+      "ns": "",
+      "fields": [
+        "ns",
+        "a",
+        "Running",
+        "1",
+        "2",
+        "ip",
+        "s",
+        "l",
+        "boom",
+        "5m"
+      ]
+    },
+    {
+      "header": "custom",
+      "ns": "",
+      "fields": [
+        "ns",
+        "a"
+      ]
+    },
+    {
+      "header": "custom",
+      "ns": "",
+      "fields": []
+    },
+    {
+      "header": "small",
+      "ns": "",
+      "fields": [
+        "a",
+        "1",
+        "  "
+      ]
+    },
+    {
+      "header": "noname",
+      "ns": "",
+      "fields": [
+        "a",
+        "b"
+      ]
+    }
+  ]
+}

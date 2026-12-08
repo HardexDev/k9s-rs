@@ -1,0 +1,74 @@
+[
+  {
+    "in": "",
+    "toAge": "\u003cunknown\u003e",
+    "decorator": "\u003cunknown\u003e",
+    "isStamp": true
+  },
+  {
+    "in": "garbage",
+    "toAge": "",
+    "decorator": "n/a",
+    "isStamp": false
+  },
+  {
+    "in": "2019-08-09",
+    "toAge": "",
+    "decorator": "n/a",
+    "isStamp": false
+  },
+  {
+    "in": "$NOW",
+    "toAge": "0s",
+    "decorator": "0s",
+    "isStamp": true
+  },
+  {
+    "in": "$NOW-45s",
+    "toAge": "45s",
+    "decorator": "45s",
+    "isStamp": true
+  },
+  {
+    "in": "$NOW-2m",
+    "toAge": "2m",
+    "decorator": "2m",
+    "isStamp": true
+  },
+  {
+    "in": "$NOW-2m30s",
+    "toAge": "2m30s",
+    "decorator": "2m30s",
+    "isStamp": true
+  },
+  {
+    "in": "$NOW-3h25m",
+    "toAge": "3h25m",
+    "decorator": "3h25m",
+    "isStamp": true
+  },
+  {
+    "in": "$NOW-50h",
+    "toAge": "2d2h",
+    "decorator": "2d2h",
+    "isStamp": true
+  },
+  {
+    "in": "$NOW-70000h",
+    "toAge": "7y361d",
+    "decorator": "7y361d",
+    "isStamp": true
+  },
+  {
+    "in": "$NOW+1h",
+    "toAge": "\u003cinvalid\u003e",
+    "decorator": "\u003cinvalid\u003e",
+    "isStamp": true
+  },
+  {
+    "in": "$NOW+1s",
+    "toAge": "0s",
+    "decorator": "0s",
+    "isStamp": true
+  }
+]

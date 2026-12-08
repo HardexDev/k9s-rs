@@ -1,0 +1,444 @@
+[
+  {
+    "in": "",
+    "isLabel": false,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "",
+      "error": ""
+    }
+  },
+  {
+    "in": "app=nginx",
+    "isLabel": true,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "app=nginx",
+      "error": ""
+    }
+  },
+  {
+    "in": "-l app=nginx",
+    "isLabel": true,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "app=nginx",
+      "error": ""
+    }
+  },
+  {
+    "in": "-lapp=x",
+    "isLabel": true,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "app=x",
+      "error": ""
+    }
+  },
+  {
+    "in": "-l",
+    "isLabel": true,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "",
+      "error": ""
+    }
+  },
+  {
+    "in": "app",
+    "isLabel": false,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "app",
+      "error": ""
+    }
+  },
+  {
+    "in": "app!=x",
+    "isLabel": true,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "app!=x",
+      "error": ""
+    }
+  },
+  {
+    "in": "a==b",
+    "isLabel": true,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "a==b",
+      "error": ""
+    }
+  },
+  {
+    "in": "-f ngx",
+    "isLabel": false,
+    "fuzzy": {
+      "v": "ngx",
+      "ok": true
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "",
+      "error": "unable to parse requirement: \u003cnil\u003e: Invalid value: \"-f\": name part must consist of alphanumeric characters, '-', '_' or '.', and must start and end with an alphanumeric character (e.g. 'MyName',  or 'my.name',  or '123-abc', regex used for validation is '([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9]')"
+    }
+  },
+  {
+    "in": "-fngx",
+    "isLabel": false,
+    "fuzzy": {
+      "v": "ngx",
+      "ok": true
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "",
+      "error": "unable to parse requirement: \u003cnil\u003e: Invalid value: \"-fngx\": name part must consist of alphanumeric characters, '-', '_' or '.', and must start and end with an alphanumeric character (e.g. 'MyName',  or 'my.name',  or '123-abc', regex used for validation is '([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9]')"
+    }
+  },
+  {
+    "in": "-f  ngx",
+    "isLabel": false,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "",
+      "error": "unable to parse requirement: \u003cnil\u003e: Invalid value: \"-f\": name part must consist of alphanumeric characters, '-', '_' or '.', and must start and end with an alphanumeric character (e.g. 'MyName',  or 'my.name',  or '123-abc', regex used for validation is '([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9]')"
+    }
+  },
+  {
+    "in": "-f ng-x foo",
+    "isLabel": false,
+    "fuzzy": {
+      "v": "ng-x",
+      "ok": true
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "",
+      "error": "unable to parse requirement: \u003cnil\u003e: Invalid value: \"-f\": name part must consist of alphanumeric characters, '-', '_' or '.', and must start and end with an alphanumeric character (e.g. 'MyName',  or 'my.name',  or '123-abc', regex used for validation is '([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9]')"
+    }
+  },
+  {
+    "in": "-f ng_x.y",
+    "isLabel": false,
+    "fuzzy": {
+      "v": "ng_x",
+      "ok": true
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "",
+      "error": "unable to parse requirement: \u003cnil\u003e: Invalid value: \"-f\": name part must consist of alphanumeric characters, '-', '_' or '.', and must start and end with an alphanumeric character (e.g. 'MyName',  or 'my.name',  or '123-abc', regex used for validation is '([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9]')"
+    }
+  },
+  {
+    "in": "!nginx",
+    "isLabel": false,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": true,
+    "selector": {
+      "selector": "!nginx",
+      "error": ""
+    }
+  },
+  {
+    "in": "!app=x",
+    "isLabel": true,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": true,
+    "selector": {
+      "selector": "",
+      "error": "found '=', expected: ',' or 'end of string'"
+    }
+  },
+  {
+    "in": "a=b c=d",
+    "isLabel": false,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "",
+      "error": "found 'c', expected: ',' or 'end of string'"
+    }
+  },
+  {
+    "in": "a=b,c=d",
+    "isLabel": true,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "a=b,c=d",
+      "error": ""
+    }
+  },
+  {
+    "in": "a=b, c=d",
+    "isLabel": false,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "a=b,c=d",
+      "error": ""
+    }
+  },
+  {
+    "in": "-f",
+    "isLabel": false,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "",
+      "error": "unable to parse requirement: \u003cnil\u003e: Invalid value: \"-f\": name part must consist of alphanumeric characters, '-', '_' or '.', and must start and end with an alphanumeric character (e.g. 'MyName',  or 'my.name',  or '123-abc', regex used for validation is '([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9]')"
+    }
+  },
+  {
+    "in": "-f é",
+    "isLabel": false,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "",
+      "error": "unable to parse requirement: \u003cnil\u003e: Invalid value: \"-f\": name part must consist of alphanumeric characters, '-', '_' or '.', and must start and end with an alphanumeric character (e.g. 'MyName',  or 'my.name',  or '123-abc', regex used for validation is '([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9]')"
+    }
+  },
+  {
+    "in": "ngin.x",
+    "isLabel": false,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "ngin.x",
+      "error": ""
+    }
+  },
+  {
+    "in": "=x",
+    "isLabel": false,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "",
+      "error": "found '=', expected: !, identifier, or 'end of string'"
+    }
+  },
+  {
+    "in": "x=",
+    "isLabel": false,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "x=",
+      "error": ""
+    }
+  },
+  {
+    "in": "-l a in (b,c)",
+    "isLabel": true,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "a in (b,c)",
+      "error": ""
+    }
+  },
+  {
+    "in": "-l !a",
+    "isLabel": true,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "!a",
+      "error": ""
+    }
+  },
+  {
+    "in": "-l a=b,!c",
+    "isLabel": true,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "a=b,!c",
+      "error": ""
+    }
+  },
+  {
+    "in": "nginx -f x",
+    "isLabel": false,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "",
+      "error": "unable to parse requirement: found '-f', expected: in, notin, =, ==, !=, gt, lt"
+    }
+  },
+  {
+    "in": " -f x",
+    "isLabel": false,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "",
+      "error": "unable to parse requirement: \u003cnil\u003e: Invalid value: \"-f\": name part must consist of alphanumeric characters, '-', '_' or '.', and must start and end with an alphanumeric character (e.g. 'MyName',  or 'my.name',  or '123-abc', regex used for validation is '([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9]')"
+    }
+  },
+  {
+    "in": "-l a=",
+    "isLabel": true,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "a=",
+      "error": ""
+    }
+  },
+  {
+    "in": "-l =b",
+    "isLabel": true,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "",
+      "error": "found '=', expected: !, identifier, or 'end of string'"
+    }
+  },
+  {
+    "in": "!",
+    "isLabel": false,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": true,
+    "selector": {
+      "selector": "",
+      "error": "unable to parse requirement: found '', expected: identifier"
+    }
+  },
+  {
+    "in": "a!=",
+    "isLabel": false,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "a!=",
+      "error": ""
+    }
+  },
+  {
+    "in": "x,y=z",
+    "isLabel": true,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "x,y=z",
+      "error": ""
+    }
+  },
+  {
+    "in": "-lfoo",
+    "isLabel": true,
+    "fuzzy": {
+      "v": "",
+      "ok": false
+    },
+    "inverse": false,
+    "selector": {
+      "selector": "foo",
+      "error": ""
+    }
+  }
+]

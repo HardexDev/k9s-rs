@@ -1,0 +1,499 @@
+[
+ {
+  "name": "init-sidecar-main",
+  "ns": "team",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "api-7f9c",
+    "namespace": "team",
+    "uid": "uid-api-7f9c",
+    "labels": {
+     "app": "api-7f9c"
+    },
+    "creationTimestamp": "$NOW-2h15m"
+   },
+   "spec": {
+    "initContainers": [
+     {
+      "name": "migrate",
+      "image": "img/migrate:2",
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "128Mi"
+       }
+      }
+     },
+     {
+      "name": "proxy",
+      "image": "img/envoy:1.30",
+      "restartPolicy": "Always",
+      "startupProbe": {
+       "tcpSocket": {
+        "port": 15000
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "100m",
+        "memory": "64Mi"
+       },
+       "limits": {
+        "cpu": "200m",
+        "memory": "128Mi"
+       }
+      },
+      "ports": [
+       {
+        "name": "admin",
+        "containerPort": 15000,
+        "protocol": "TCP"
+       }
+      ]
+     }
+    ],
+    "containers": [
+     {
+      "name": "app",
+      "image": "img/api:3.4.1",
+      "livenessProbe": {
+       "httpGet": {
+        "path": "/livez",
+        "port": 8080
+       }
+      },
+      "readinessProbe": {
+       "httpGet": {
+        "path": "/readyz",
+        "port": 8080
+       }
+      },
+      "resources": {
+       "requests": {
+        "cpu": "500m",
+        "memory": "256Mi",
+        "nvidia.com/gpu": "1"
+       },
+       "limits": {
+        "cpu": "1",
+        "memory": "512Mi",
+        "nvidia.com/gpu": "2"
+       }
+      },
+      "ports": [
+       {
+        "name": "http",
+        "containerPort": 8080,
+        "protocol": "TCP"
+       },
+       {
+        "name": "metrics",
+        "containerPort": 9090,
+        "protocol": "UDP"
+       },
+       {
+        "containerPort": 53
+       }
+      ]
+     },
+     {
+      "name": "worker",
+      "image": "img/worker:3.4.1",
+      "resources": {
+       "requests": {
+        "cpu": "200m",
+        "memory": "100Mi"
+       }
+      }
+     }
+    ]
+   },
+   "status": {
+    "phase": "Running",
+    "initContainerStatuses": [
+     {
+      "name": "migrate",
+      "image": "img/migrate:2",
+      "imageID": "",
+      "ready": false,
+      "restartCount": 0,
+      "state": {
+       "terminated": {
+        "exitCode": 0,
+        "reason": "Completed",
+        "startedAt": "$NOW-2h14m",
+        "finishedAt": "$NOW-2h13m"
+       }
+      }
+     },
+     {
+      "name": "proxy",
+      "image": "img/envoy:1.30",
+      "imageID": "",
+      "ready": true,
+      "started": true,
+      "restartCount": 1,
+      "state": {
+       "running": {
+        "startedAt": "$NOW-2h12m"
+       }
+      }
+     }
+    ],
+    "containerStatuses": [
+     {
+      "name": "worker",
+      "image": "img/worker:3.4.1",
+      "imageID": "",
+      "ready": false,
+      "restartCount": 7,
+      "state": {
+       "waiting": {
+        "reason": "CrashLoopBackOff",
+        "message": "back-off 5m0s"
+       }
+      },
+      "lastState": {
+       "terminated": {
+        "exitCode": 1,
+        "reason": "Error",
+        "finishedAt": "$NOW-3m"
+       }
+      }
+     },
+     {
+      "name": "app",
+      "image": "img/api:3.4.1",
+      "imageID": "",
+      "ready": true,
+      "restartCount": 0,
+      "state": {
+       "running": {
+        "startedAt": "$NOW-2h10m"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "metrics": {
+   "containers": [
+    {
+     "name": "app",
+     "usage": {
+      "cpu": "125m",
+      "memory": "300Mi"
+     }
+    },
+    {
+     "name": "proxy",
+     "usage": {
+      "cpu": "20m",
+      "memory": "40Mi"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "states",
+  "ns": "team",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "states-1",
+    "namespace": "team",
+    "uid": "uid-states-1",
+    "labels": {
+     "app": "states-1"
+    },
+    "creationTimestamp": "$NOW-45m"
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "w-blank",
+      "image": "img/a"
+     },
+     {
+      "name": "creating",
+      "image": "img/b"
+     },
+     {
+      "name": "initializing",
+      "image": "img/c"
+     },
+     {
+      "name": "no-status",
+      "image": "img/d"
+     },
+     {
+      "name": "t-blank",
+      "image": "img/e"
+     },
+     {
+      "name": "t-error",
+      "image": "img/f"
+     },
+     {
+      "name": "done",
+      "image": "img/g"
+     },
+     {
+      "name": "no-state",
+      "image": "img/h"
+     },
+     {
+      "name": "pending",
+      "image": "img/i"
+     }
+    ]
+   },
+   "status": {
+    "phase": "Pending",
+    "containerStatuses": [
+     {
+      "name": "w-blank",
+      "image": "img/a",
+      "imageID": "",
+      "ready": false,
+      "restartCount": 0,
+      "state": {
+       "waiting": {}
+      }
+     },
+     {
+      "name": "creating",
+      "image": "img/b",
+      "imageID": "",
+      "ready": false,
+      "restartCount": 0,
+      "state": {
+       "waiting": {
+        "reason": "ContainerCreating"
+       }
+      }
+     },
+     {
+      "name": "initializing",
+      "image": "img/c",
+      "imageID": "",
+      "ready": false,
+      "restartCount": 0,
+      "state": {
+       "waiting": {
+        "reason": "PodInitializing"
+       }
+      }
+     },
+     {
+      "name": "t-blank",
+      "image": "img/e",
+      "imageID": "",
+      "ready": false,
+      "restartCount": 2,
+      "state": {
+       "terminated": {
+        "exitCode": 137
+       }
+      }
+     },
+     {
+      "name": "t-error",
+      "image": "img/f",
+      "imageID": "",
+      "ready": false,
+      "restartCount": 3,
+      "state": {
+       "terminated": {
+        "exitCode": 1,
+        "reason": "Error"
+       }
+      }
+     },
+     {
+      "name": "done",
+      "image": "img/g",
+      "imageID": "",
+      "ready": false,
+      "restartCount": 0,
+      "state": {
+       "terminated": {
+        "exitCode": 0,
+        "reason": "Completed"
+       }
+      }
+     },
+     {
+      "name": "no-state",
+      "image": "img/h",
+      "imageID": "",
+      "ready": true,
+      "restartCount": 0
+     },
+     {
+      "name": "pending",
+      "image": "img/i",
+      "imageID": "",
+      "ready": false,
+      "restartCount": 0,
+      "state": {
+       "waiting": {
+        "reason": "Pending"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "name": "limits-only-and-ephemeral",
+  "ns": "team",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "dbg-1",
+    "namespace": "team",
+    "uid": "uid-dbg-1",
+    "labels": {
+     "app": "dbg-1"
+    }
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "db",
+      "image": "img/postgres:16",
+      "resources": {
+       "limits": {
+        "cpu": "1500m",
+        "memory": "1Gi"
+       }
+      },
+      "readinessProbe": {
+       "exec": {
+        "command": [
+         "pg_isready"
+        ]
+       }
+      },
+      "ports": [
+       {
+        "name": "pg",
+        "containerPort": 5432,
+        "protocol": "TCP"
+       },
+       {
+        "containerPort": 5433,
+        "protocol": "SCTP"
+       }
+      ]
+     }
+    ],
+    "ephemeralContainers": [
+     {
+      "name": "debugger-x1",
+      "image": "img/busybox",
+      "targetContainerName": "db",
+      "stdin": true,
+      "tty": true
+     }
+    ]
+   },
+   "status": {
+    "phase": "Running",
+    "containerStatuses": [
+     {
+      "name": "db",
+      "image": "img/postgres:16",
+      "imageID": "",
+      "ready": true,
+      "restartCount": 0,
+      "state": {
+       "running": {
+        "startedAt": "$NOW-1h"
+       }
+      }
+     }
+    ],
+    "ephemeralContainerStatuses": [
+     {
+      "name": "debugger-x1",
+      "image": "img/busybox",
+      "imageID": "",
+      "ready": false,
+      "restartCount": 0,
+      "state": {
+       "running": {
+        "startedAt": "$NOW-5m"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "metrics": {
+   "containers": [
+    {
+     "name": "db",
+     "usage": {
+      "cpu": "750m",
+      "memory": "512Mi"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "no-spec",
+  "ns": "team",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "bare-1",
+    "namespace": "team",
+    "uid": "uid-bare-1",
+    "labels": {
+     "app": "bare-1"
+    },
+    "creationTimestamp": "$NOW-10s"
+   }
+  }
+ },
+ {
+  "name": "bad-quantity",
+  "ns": "team",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "bad-1",
+    "namespace": "team",
+    "uid": "uid-bad-1",
+    "labels": {
+     "app": "bad-1"
+    },
+    "creationTimestamp": "$NOW-2h15m"
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "c",
+      "image": "img/x",
+      "resources": {
+       "requests": {
+        "cpu": "lots"
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+]

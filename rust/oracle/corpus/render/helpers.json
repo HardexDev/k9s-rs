@@ -1,0 +1,42 @@
+{
+  "durations": [
+    "0s", "-1s", "-1.5s", "-1.999s", "-2s", "-3h", "500ms", "1s", "1.999s", "59s", "60s", "119.9s", "120s",
+    "2m30s", "9m59s", "9m59.9s", "10m", "10m30s", "179m59s", "180m", "3h", "3h25m", "3h25m59s", "7h59m",
+    "7h59m59s", "8h", "8h30m", "47h59m", "48h", "49h", "167h", "168h", "191h", "192h", "500h", "8759h",
+    "8760h", "17519h", "17520h", "17521h", "17544h", "25000h", "70079h", "70080h", "100000h", "2562047h"
+  ],
+  "ages": [
+    "", "garbage", "2019-08-09", "$NOW", "$NOW-45s", "$NOW-2m", "$NOW-2m30s", "$NOW-3h25m", "$NOW-50h",
+    "$NOW-70000h", "$NOW+1h", "$NOW+1s"
+  ],
+  "quantities": [
+    "", "0", "1", "100m", "0.5", "1.5", "250Mi", "70Mi", "170Mi", "1Gi", "1G", "1e3", "1E3", "1.5e-3",
+    "123456789n", "1u", "1k", "1Ki", "-1", "-100m", "+5", "abc", "1.2.3", "5m3", "0.0000000001",
+    ".5", "5.", "1Mi", "1.5Gi", "0.1m", "1Pi",
+    "1P", "1Ti", "1T", "1M", "12e2", " 1", "1 ", "1m1", "0.001", "1n", "999n", "1500u", "2.5Mi",
+    "1e-9", "1e-10", "1Ki1", "Mi", "m", "e3", "1.", "00010", "1e+3", "1e", "3.14159",
+    "128974848", "129e6", "123Mi", "1024Ki"
+  ],
+  "fuzzy": {
+    "data": [
+      "default/nginx-7c5ddbdf54-abcde", "kube-system/coredns-5d78c9869d-x2x7k", "kube-system/kube-proxy-abc12",
+      "default/NginxController", "monitoring/prometheus-k8s-0", "a_b/c.d", "default/ngx", "émoji/café",
+      "default/nginx", "", "default/n-g-i-n-x", "-/node-1", "kube-system/etcd-kind-control-plane",
+      "default/nginxNginx", "DEFAULT/X"
+    ],
+    "patterns": [
+      "ngx", "nginx", "kp", "cdns", "NC", "ng", "pro0", "café", "x", "zzz", "k-s", "DEF", "d/n", "ÉMOJI",
+      "-", "/", "nn", "kube", "etcd", "a"
+    ]
+  },
+  "less": [
+    "", "0", "1", "2", "10", "1,000", "999", "1m", "2m", "1h", "1d", "1y", "59s", "3h25m", "<unknown>",
+    "n/a", "<none>", "100m", "1Gi", "1G", "512Mi", "abc", "a10", "a2", "A2", "1d2h", "2y3d", "0s", "-1"
+  ],
+  "selectors": [
+    "", "app=nginx", "-l app=nginx", "-lapp=x", "-l", "app", "app!=x", "a==b", "-f ngx", "-fngx", "-f  ngx",
+    "-f ng-x foo", "-f ng_x.y", "!nginx", "!app=x", "a=b c=d", "a=b,c=d", "a=b, c=d", "-f", "-f é", "ngin.x",
+    "=x", "x=", "-l a in (b,c)", "-l !a", "-l a=b,!c", "nginx -f x", " -f x", "-l a=", "-l =b", "!", "a!=",
+    "x,y=z", "-lfoo"
+  ]
+}
