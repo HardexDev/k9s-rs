@@ -1,0 +1,179 @@
+{
+  "cases": [
+    {
+      "in": "",
+      "out": "",
+      "error": ""
+    },
+    {
+      "in": "metadata.name",
+      "out": "{.metadata.name}",
+      "error": ""
+    },
+    {
+      "in": ".metadata.name",
+      "out": "{.metadata.name}",
+      "error": ""
+    },
+    {
+      "in": "{metadata.name}",
+      "out": "{.metadata.name}",
+      "error": ""
+    },
+    {
+      "in": "{.metadata.name}",
+      "out": "{.metadata.name}",
+      "error": ""
+    },
+    {
+      "in": ".",
+      "out": "{..}",
+      "error": ""
+    },
+    {
+      "in": "{.}",
+      "out": "{..}",
+      "error": ""
+    },
+    {
+      "in": "{}",
+      "out": "",
+      "error": "unexpected path string, expected a 'name1.name2' or '.name1.name2' or '{name1.name2}' or '{.name1.name2}'"
+    },
+    {
+      "in": "{",
+      "out": "",
+      "error": "unexpected path string, expected a 'name1.name2' or '.name1.name2' or '{name1.name2}' or '{.name1.name2}'"
+    },
+    {
+      "in": "}",
+      "out": "",
+      "error": "unexpected path string, expected a 'name1.name2' or '.name1.name2' or '{name1.name2}' or '{.name1.name2}'"
+    },
+    {
+      "in": "{{.a}}",
+      "out": "",
+      "error": "unexpected path string, expected a 'name1.name2' or '.name1.name2' or '{name1.name2}' or '{.name1.name2}'"
+    },
+    {
+      "in": "a{b",
+      "out": "",
+      "error": "unexpected path string, expected a 'name1.name2' or '.name1.name2' or '{name1.name2}' or '{.name1.name2}'"
+    },
+    {
+      "in": ".metadata.labels.fred\\.io\\.kubernetes\\.blee",
+      "out": "{.metadata.labels.fred\\.io\\.kubernetes\\.blee}",
+      "error": ""
+    },
+    {
+      "in": ".metadata.annotations.blee",
+      "out": "{.metadata.annotations.blee}",
+      "error": ""
+    },
+    {
+      "in": "{.spec.containers[*].image}",
+      "out": "{.spec.containers[*].image}",
+      "error": ""
+    },
+    {
+      "in": "..a",
+      "out": "{..a}",
+      "error": ""
+    },
+    {
+      "in": "{..a}",
+      "out": "{..a}",
+      "error": ""
+    },
+    {
+      "in": "a\nb",
+      "out": "{.a\nb}",
+      "error": ""
+    },
+    {
+      "in": ".spec.addresses[?(@.type == 'CiliumInternalIP')].ip",
+      "out": "{.spec.addresses[?(@.type == 'CiliumInternalIP')].ip}",
+      "error": ""
+    },
+    {
+      "in": "{.||.metadata.name}",
+      "out": "{.||.metadata.name}",
+      "error": ""
+    },
+    {
+      "in": ".a}",
+      "out": "",
+      "error": "unexpected path string, expected a 'name1.name2' or '.name1.name2' or '{name1.name2}' or '{.name1.name2}'"
+    },
+    {
+      "in": "{.a",
+      "out": "",
+      "error": "unexpected path string, expected a 'name1.name2' or '.name1.name2' or '{name1.name2}' or '{.name1.name2}'"
+    },
+    {
+      "in": " .a",
+      "out": "{. .a}",
+      "error": ""
+    },
+    {
+      "in": "{ .a }",
+      "out": "{. .a }",
+      "error": ""
+    },
+    {
+      "in": "{.a}{.b}",
+      "out": "",
+      "error": "unexpected path string, expected a 'name1.name2' or '.name1.name2' or '{name1.name2}' or '{.name1.name2}'"
+    },
+    {
+      "in": "{.a}.b",
+      "out": "",
+      "error": "unexpected path string, expected a 'name1.name2' or '.name1.name2' or '{name1.name2}' or '{.name1.name2}'"
+    },
+    {
+      "in": "a}",
+      "out": "",
+      "error": "unexpected path string, expected a 'name1.name2' or '.name1.name2' or '{name1.name2}' or '{.name1.name2}'"
+    },
+    {
+      "in": "{a",
+      "out": "",
+      "error": "unexpected path string, expected a 'name1.name2' or '.name1.name2' or '{name1.name2}' or '{.name1.name2}'"
+    },
+    {
+      "in": "{..}",
+      "out": "{..}",
+      "error": ""
+    },
+    {
+      "in": "..",
+      "out": "{..}",
+      "error": ""
+    },
+    {
+      "in": "{.{a}}",
+      "out": "",
+      "error": "unexpected path string, expected a 'name1.name2' or '.name1.name2' or '{name1.name2}' or '{.name1.name2}'"
+    },
+    {
+      "in": ".status.containerStatuses[*].restartCount",
+      "out": "{.status.containerStatuses[*].restartCount}",
+      "error": ""
+    },
+    {
+      "in": "{range .items[*]}{.a}{end}",
+      "out": "",
+      "error": "unexpected path string, expected a 'name1.name2' or '.name1.name2' or '{name1.name2}' or '{.name1.name2}'"
+    },
+    {
+      "in": "{.a}\n",
+      "out": "",
+      "error": "unexpected path string, expected a 'name1.name2' or '.name1.name2' or '{name1.name2}' or '{.name1.name2}'"
+    },
+    {
+      "in": "\n",
+      "out": "{.\n}",
+      "error": ""
+    }
+  ]
+}

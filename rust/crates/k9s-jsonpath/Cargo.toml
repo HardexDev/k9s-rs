@@ -1,0 +1,16 @@
+[package]
+name = "k9s-jsonpath"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+# float_roundtrip : les flottants sont lus au plus proche, comme encoding/json de Go.
+serde_json = { version = "1", features = ["float_roundtrip"] }
+# Seulement pour les classes Unicode de Go (unicode.IsLetter, IsDigit, IsPrint).
+regex = "1"
+
+[lints]
+workspace = true

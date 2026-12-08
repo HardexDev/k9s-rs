@@ -1481,6 +1481,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "k9s-jsonpath"
+version = "0.1.0"
+dependencies = [
+ "regex",
+ "serde_json",
+]
+
+[[package]]
 name = "k9s-kube"
 version = "0.1.0"
 dependencies = [
