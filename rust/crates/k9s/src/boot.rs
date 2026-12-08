@@ -1,8 +1,10 @@
 //! Le démarrage (`cmd/root.go` `run` + `loadConfiguration`, `view.App.Init`) : logs, connexion,
 //! config k9s, skin, discovery et alias, puis la boucle de l'interface.
 //!
-//! Écritures (ADR-025) : sans `K9S_RS_WRITE_CONFIG=1`, rien n'est créé ni écrit dans la config
-//! k9s ; seuls le fichier de logs (et son dossier) et le cache de discovery s'écrivent.
+//! Écritures (ADR-031) : l'état par contexte (`clusters/<cluster>/<ctx>/config.yaml`) s'écrit
+//! comme en Go, d'un bloc et avec un `.bak` à sa première écriture de la session. Sans
+//! `K9S_RS_WRITE_CONFIG=1`, `config.yaml` global et les autres fichiers de config ne sont ni
+//! créés ni écrits. Le fichier de logs et le cache de discovery s'écrivent toujours.
 
 use std::cell::RefCell;
 use std::fs::{File, OpenOptions};
@@ -23,7 +25,7 @@ use k9s_tui::{AppState, ClusterMeta, FlashLevel, Msg, Theme};
 use k9s_watch::Registry;
 use tokio::runtime::Handle;
 
-use crate::app::{ConfigSession, Controller, SAVE_DISABLED};
+use crate::app::{ConfigSession, Controller};
 use crate::cli::{Cli, Sub, info_text, version_text};
 use crate::command::Commands;
 use crate::meta::Metas;
@@ -31,12 +33,11 @@ use crate::source::KubeSource;
 
 /// Version de k9s-rs (en-tête, User-Agent).
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
-/// Variable qui autorise l'écriture de la config k9s (ADR-025).
+/// Variable qui autorise l'écriture de `config.yaml` global et des autres fichiers de config
+/// (ADR-031) ; l'état par contexte s'écrit sans elle.
 pub const WRITE_ENV: &str = "K9S_RS_WRITE_CONFIG";
 /// Période de rafraîchissement des infos du cluster (`clusterInfoRefresh`).
 const CLUSTER_REFRESH: Duration = Duration::from_secs(15);
-/// Délai du flash « sauvegarde coupée », pour passer après celui de la première vue.
-const SAVE_FLASH_DELAY: Duration = Duration::from_secs(3);
 /// Délai maximal de la discovery au démarrage.
 const DISCOVERY_TIMEOUT: Duration = Duration::from_secs(30);
 
@@ -173,7 +174,7 @@ pub(crate) fn commands(
     };
     let mut aliases = Aliases::new();
     aliases.load_default_aliases();
-    let global = if config.rt.write {
+    let global = if config.global_writes() {
         config
             .rt
             .locations
@@ -305,9 +306,9 @@ fn run_ui(
         validator: Arc::clone(&validator),
         kube: kube.clone(),
         conn: Some(kube),
-        write,
+        write: true,
     };
-    let mut config = Config::new(cfg_rt);
+    let mut config = Config::new(cfg_rt).with_global_writes(write);
     if let Err(e) = config.load(&loc.config_file, false) {
         tracing::warn!(error = %e, "Fail to load global/context configuration");
     }
@@ -378,13 +379,6 @@ fn run_ui(
             tokio::time::sleep(CLUSTER_REFRESH).await;
         }
     });
-    if !write {
-        let tx = runtime.sender();
-        std::thread::spawn(move || {
-            std::thread::sleep(SAVE_FLASH_DELAY);
-            let _ = tx.send(Msg::Flash(FlashLevel::Warn, SAVE_DISABLED.to_owned()));
-        });
-    }
 
     let connected = api.connection_ok();
     let ops: Arc<dyn crate::details::ClusterOps> =
@@ -418,6 +412,10 @@ fn run_ui(
     };
     ctrl.start(&mut st, connected);
     let res = runtime.run(&mut st, |st, c| ctrl.on_cmd(st, c));
+    // `BailOut` : la sortie sauve l'état du contexte actif (`Save(true)`).
+    if let Err(e) = ctrl.session.config.save(true) {
+        tracing::error!(error = %e, "Config save failed!");
+    }
     registry.terminate();
     res.map_err(|e| format!("terminal error: {e}"))
 }

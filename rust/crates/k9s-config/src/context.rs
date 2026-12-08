@@ -1,8 +1,10 @@
 //! Config par contexte (`internal/config/data`) : `clusters/<cluster>/<contexte>/config.yaml`.
 
+use std::collections::HashSet;
 use std::fs;
 use std::io;
 use std::path::Path;
+use std::sync::{Arc, Mutex, PoisonError};
 
 use thiserror::Error;
 
@@ -10,7 +12,7 @@ use crate::go_yaml_struct;
 use crate::gopath::join;
 use crate::kube::{self, Connection, KubeContext};
 use crate::paths::{
-    DEFAULT_DIR_MOD, MAIN_CONFIG_FILE, ensure_dir_path, sanitize_context_subpath, write_file,
+    DEFAULT_DIR_MOD, MAIN_CONFIG_FILE, ensure_dir_path, sanitize_context_subpath, write_file_atomic,
 };
 use crate::schema::{SchemaKind, Validator};
 use crate::yaml::{self, YamlError};
@@ -307,25 +309,65 @@ pub enum ContextError {
     Yaml(YamlError, String),
 }
 
+/// Les fichiers déjà écrits pendant la session (ADR-031) : la première écriture d'un fichier
+/// existant le copie d'abord en `<fichier>.bak`, les suivantes ne touchent plus la copie. Le
+/// `.bak` garde donc l'état d'avant la session.
+#[derive(Debug, Clone, Default)]
+pub struct Backups(Arc<Mutex<HashSet<String>>>);
+
+impl Backups {
+    /// Suffixe de la copie.
+    pub const SUFFIX: &str = ".bak";
+
+    /// À appeler avant d'écrire `path`.
+    ///
+    /// # Errors
+    /// Copie impossible : le fichier ne doit alors pas être écrit.
+    pub fn before_write(&self, path: &str) -> io::Result<()> {
+        let mut seen = self.0.lock().unwrap_or_else(PoisonError::into_inner);
+        if seen.contains(path) {
+            return Ok(());
+        }
+        match fs::metadata(path) {
+            Ok(_) => {
+                fs::copy(path, format!("{path}{}", Self::SUFFIX))?;
+            }
+            Err(e) if e.kind() == io::ErrorKind::NotFound => {}
+            Err(e) => return Err(e),
+        }
+        seen.insert(path.to_owned());
+        Ok(())
+    }
+}
+
 /// Dossier des configs de contexte (`data.Dir`).
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone)]
 pub struct Dir {
     root: String,
     write: bool,
+    backups: Backups,
 }
 
 impl Dir {
-    /// `NewDir`.
+    /// `NewDir`, avec sa propre session de copies `.bak`.
     #[must_use]
     pub fn new(root: &str) -> Self {
         Self {
             root: root.to_owned(),
             write: true,
+            backups: Backups::default(),
         }
     }
 
-    /// Dossier en lecture seule (ADR-025) : une config de contexte absente est générée en
-    /// mémoire sans être écrite, et [`Dir::save`] n'écrit rien.
+    /// Partage la session de copies `.bak` (une par processus).
+    #[must_use]
+    pub fn with_backups(mut self, backups: Backups) -> Self {
+        self.backups = backups;
+        self
+    }
+
+    /// Dossier en lecture seule : une config de contexte absente est générée en mémoire sans
+    /// être écrite, et [`Dir::save`] n'écrit rien.
     #[must_use]
     pub const fn read_only(mut self, read_only: bool) -> Self {
         self.write = !read_only;
@@ -373,10 +415,11 @@ impl Dir {
         Ok(cfg)
     }
 
-    /// `Save` : fusionne les favoris de la config sur disque puis écrit (`0600`).
+    /// `Save` : fusionne les favoris de la config sur disque puis écrit (`0600`). L'écriture se
+    /// fait d'un bloc, après une copie `.bak` à la première écriture de la session (ADR-031).
     ///
     /// # Errors
-    /// Erreur de création du dossier ou d'écriture.
+    /// Erreur de création du dossier, de copie ou d'écriture.
     pub fn save(
         &self,
         path: &str,
@@ -390,7 +433,8 @@ impl Dir {
             c.merge(&old);
         }
         ensure_dir_path(path, DEFAULT_DIR_MOD)?;
-        write_file(path, yaml::marshal(c).as_bytes())?;
+        self.backups.before_write(path)?;
+        write_file_atomic(path, yaml::marshal(c).as_bytes())?;
         Ok(())
     }
 

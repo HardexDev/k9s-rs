@@ -139,6 +139,20 @@ impl Sandbox {
     }
 }
 
+/// Retire les copies `<fichier>.bak` d'un arbre ou d'un contenu de fichiers : Go n'en fait pas,
+/// le port en fait une à la première écriture d'un fichier d'état (ADR-031, exception ADR-018).
+pub fn without_bak(v: &Value) -> Value {
+    let Some(o) = v.as_object() else {
+        return v.clone();
+    };
+    Value::Object(
+        o.iter()
+            .filter(|(k, _)| !k.ends_with(k9s_config::context::Backups::SUFFIX))
+            .map(|(k, v)| (k.clone(), v.clone()))
+            .collect(),
+    )
+}
+
 /// `writeFiles` de l'oracle : fichiers en `0644`, dossiers en `0755`.
 pub fn write_files(root: &str, files: &Value) {
     use std::io::Write;

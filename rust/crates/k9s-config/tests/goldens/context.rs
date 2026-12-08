@@ -6,7 +6,7 @@ use k9s_config::paths::{MAIN_CONFIG_FILE, sanitize_context_subpath};
 use k9s_config::yaml;
 use serde_json::{Value, json};
 
-use crate::common::{Report, Sandbox, err_head, golden, validator, write_files};
+use crate::common::{Report, Sandbox, err_head, golden, validator, without_bak, write_files};
 
 #[test]
 fn context_configs() {
@@ -53,7 +53,8 @@ fn context_configs() {
         let got = json!({
             "error": err.as_deref().map(err_head).unwrap_or_default(),
             "config": cfg.map(|c| yaml::canonical(&c).unwrap()),
-            "tree": sb.tree(),
+            // Exception ADR-018 : le `.bak` de la première écriture (ADR-031) n'existe pas en Go.
+            "tree": without_bak(&sb.tree()),
             "file": std::fs::read_to_string(&path).ok(),
         });
         let want = json!({

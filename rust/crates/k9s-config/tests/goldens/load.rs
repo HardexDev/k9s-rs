@@ -9,7 +9,7 @@ use k9s_config::paths::Locations;
 use k9s_config::yaml;
 use serde_json::{Map, Value, json};
 
-use crate::common::{FakeKube, Report, Sandbox, golden, repo_dir};
+use crate::common::{FakeKube, Report, Sandbox, golden, repo_dir, without_bak};
 
 /// Nature d'une erreur de `Load` : les textes viennent d'os.Open, gojsonschema et yaml.v3.
 fn load_kind_go(s: &str) -> &'static str {
@@ -225,8 +225,9 @@ fn load() {
             "proxies".into(),
             json!(kube.proxies.lock().unwrap().clone()),
         );
-        got.insert("tree".into(), sb.tree());
-        got.insert("files".into(), sb.files());
+        // Exception ADR-018 : le `.bak` de la première écriture (ADR-031) n'existe pas en Go.
+        got.insert("tree".into(), without_bak(&sb.tree()));
+        got.insert("files".into(), without_bak(&sb.files()));
 
         for (k, v) in want.as_object().unwrap() {
             if k != "name" && k != "loadError" {

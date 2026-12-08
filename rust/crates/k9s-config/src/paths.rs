@@ -523,9 +523,12 @@ pub fn write_file_atomic(path: &str, content: &[u8]) -> io::Result<()> {
     use std::os::unix::fs::PermissionsExt;
     let p = fs::canonicalize(path).unwrap_or_else(|_| Path::new(path).to_path_buf());
     let p = p.as_path();
-    let name = p
-        .file_name()
-        .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, format!("{path:?}: no file name")))?;
+    let name = p.file_name().ok_or_else(|| {
+        io::Error::new(
+            io::ErrorKind::InvalidInput,
+            format!("{path:?}: no file name"),
+        )
+    })?;
     let tmp = p.with_file_name(format!(
         ".{}.{}.tmp",
         name.to_string_lossy(),

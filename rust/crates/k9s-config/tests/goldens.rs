@@ -22,6 +22,9 @@ mod context;
 #[path = "goldens/load.rs"]
 mod load;
 
+#[path = "goldens/state.rs"]
+mod state;
+
 #[path = "goldens/skins.rs"]
 mod skins;
 

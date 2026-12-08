@@ -7,7 +7,9 @@ use std::sync::Arc;
 
 use thiserror::Error;
 
-use crate::context::{Context, ContextConfig, ContextError, DEFAULT_VIEW, Dir, ENV_FG_NODE_SHELL};
+use crate::context::{
+    Backups, Context, ContextConfig, ContextError, DEFAULT_VIEW, Dir, ENV_FG_NODE_SHELL,
+};
 use crate::duration;
 use crate::go_yaml_struct;
 use crate::k9s::{DEFAULT_PF_ADDRESS, ENV_PF_ADDRESS, Flags, K9s, is_bool_set};
@@ -65,8 +67,9 @@ pub struct Runtime {
     pub kube: Arc<dyn KubeSettings + Send + Sync>,
     /// Connexion à l'API server, si établie.
     pub conn: Option<Arc<dyn Connection + Send + Sync>>,
-    /// Écritures sur disque permises (ADR-025). Faux : rien n'est créé ni écrit, les configs
-    /// absentes prennent leurs valeurs par défaut en mémoire.
+    /// Écritures sur disque permises. Vrai : l'état par contexte s'écrit (ADR-031), et les
+    /// autres fichiers aussi sauf [`Config::with_global_writes`]`(false)`. Faux : rien n'est créé
+    /// ni écrit, l'état des contextes est gardé en mémoire.
     pub write: bool,
 }
 
@@ -83,10 +86,6 @@ impl Runtime {
     fn pf_address(&self) -> &str {
         let a = self.env.get(ENV_PF_ADDRESS);
         if a.is_empty() { DEFAULT_PF_ADDRESS } else { a }
-    }
-
-    fn dir(&self) -> Dir {
-        Dir::new(&self.locations.contexts_dir).read_only(!self.write)
     }
 
     fn conn(&self) -> Option<&dyn Connection> {
@@ -120,9 +119,13 @@ pub struct Config {
     pub k9s: K9s,
     /// Dépendances.
     pub rt: Runtime,
-    /// Écriture coupée (ADR-025) : configs de contexte « sauvées » en mémoire, par nom de
-    /// contexte. Un contexte quitté puis repris retrouve son état de la session.
+    /// Écriture coupée (`rt.write` faux) : configs de contexte « sauvées » en mémoire, par nom
+    /// de contexte. Un contexte quitté puis repris retrouve son état de la session.
     memory: HashMap<String, ContextConfig>,
+    /// `config.yaml` global (et les autres fichiers hors état par contexte) peut s'écrire.
+    write_global: bool,
+    /// Les copies `.bak` déjà faites dans la session (ADR-031).
+    backups: Backups,
 }
 
 impl GoEncode for Config {
@@ -142,9 +145,32 @@ impl Config {
         let k9s = K9s::new(&rt.locations.dumps_dir, rt.pf_address());
         Self {
             k9s,
+            write_global: rt.write,
             rt,
             memory: HashMap::new(),
+            backups: Backups::default(),
         }
+    }
+
+    /// ADR-031 : `false` garde `config.yaml` global et les autres fichiers de config en lecture
+    /// seule ; seul l'état par contexte s'écrit. Par défaut, suit `rt.write`.
+    #[must_use]
+    pub const fn with_global_writes(mut self, on: bool) -> Self {
+        self.write_global = on;
+        self
+    }
+
+    /// Les fichiers de config hors état par contexte peuvent s'écrire (`K9S_RS_WRITE_CONFIG=1`).
+    #[must_use]
+    pub const fn global_writes(&self) -> bool {
+        self.rt.write && self.write_global
+    }
+
+    /// Le dossier des configs de contexte, avec la session de copies `.bak`.
+    fn dir(&self) -> Dir {
+        Dir::new(&self.rt.locations.contexts_dir)
+            .read_only(!self.rt.write)
+            .with_backups(self.backups.clone())
     }
 
     /// `IsReadOnly`.
@@ -313,7 +339,7 @@ impl Config {
         Ok(())
     }
 
-    /// La config d'un contexte : celle gardée en mémoire si l'écriture est coupée (ADR-025),
+    /// La config d'un contexte : celle gardée en mémoire si l'écriture est coupée,
     /// sinon `Dir.Load`.
     fn load_context(
         &self,
@@ -323,7 +349,7 @@ impl Config {
         if let Some(cfg) = self.memory.get(context_name) {
             return Ok(cfg.clone());
         }
-        Ok(self.rt.dir().load(context_name, ct, &self.rt.validator)?)
+        Ok(self.dir().load(context_name, ct, &self.rt.validator)?)
     }
 
     /// `K9s.Reload` : relit la config du contexte actif.
@@ -483,14 +509,14 @@ impl Config {
     }
 
     /// `Load` : crée le fichier s'il manque (via `Save`), le lit, le valide et le fusionne.
-    /// En lecture seule (ADR-025), un fichier absent laisse les valeurs par défaut.
+    /// Sans [`Config::global_writes`] (ADR-031), un fichier absent laisse les valeurs par défaut.
     /// Les erreurs de schéma et de YAML n'empêchent pas la fusion.
     ///
     /// # Errors
     /// Fichier illisible, ou [`ConfigError::Load`].
     pub fn load(&mut self, path: &str, force: bool) -> Result<(), ConfigError> {
         if matches!(fs::metadata(path), Err(e) if e.kind() == io::ErrorKind::NotFound) {
-            if !self.rt.write {
+            if !self.global_writes() {
                 return Ok(());
             }
             self.save(force)?;
@@ -510,9 +536,10 @@ impl Config {
         })
     }
 
-    /// `Save` : écrit la config du contexte actif et `config.yaml` s'il manque. En lecture
-    /// seule (ADR-025), rien n'est écrit : la config du contexte est gardée en mémoire (si
-    /// `force` ou si elle n'y est pas encore), et `ActivateContext` la reprendra de là.
+    /// `Save` : écrit la config du contexte actif (ADR-031 : d'un bloc, `.bak` à la première
+    /// écriture), et `config.yaml` s'il manque et si [`Config::global_writes`]. Sans `rt.write`,
+    /// rien n'est écrit : la config du contexte est gardée en mémoire (si `force` ou si elle n'y
+    /// est pas encore), et `ActivateContext` la reprendra de là.
     ///
     /// # Errors
     /// Cluster introuvable ou erreur d'écriture.
@@ -537,7 +564,9 @@ impl Config {
         self.k9s_validate(&context_name, &cluster);
         self.k9s_save(&context_name, &cluster, force)?;
         let main = self.rt.locations.config_file.clone();
-        if matches!(fs::metadata(&main), Err(e) if e.kind() == io::ErrorKind::NotFound) {
+        if self.global_writes()
+            && matches!(fs::metadata(&main), Err(e) if e.kind() == io::ErrorKind::NotFound)
+        {
             return self.save_file(&main);
         }
         Ok(())
@@ -560,19 +589,20 @@ impl Config {
         if !(missing || force) {
             return Ok(());
         }
-        let dir = self.rt.dir();
+        let dir = self.dir();
         if let Some(cfg) = &mut self.k9s.active.config {
             dir.save(&path, cfg, &self.rt.validator)?;
         }
         Ok(())
     }
 
-    /// `SaveFile` : écrit `config.yaml` (`0600`, dossier en `0744`). Rien en lecture seule.
+    /// `SaveFile` : écrit `config.yaml` (`0600`, dossier en `0744`). Rien sans
+    /// [`Config::global_writes`] (ADR-031).
     ///
     /// # Errors
     /// Erreur d'écriture.
     pub fn save_file(&self, path: &str) -> Result<(), ConfigError> {
-        if !self.rt.write {
+        if !self.global_writes() {
             return Ok(());
         }
         ensure_dir_path(path, DEFAULT_DIR_MOD)?;

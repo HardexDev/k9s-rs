@@ -1,0 +1,416 @@
+[
+ {
+  "name": "fresh-session",
+  "current": "ct-1",
+  "contexts": {
+   "ct-1": {
+    "cluster": "cl-1",
+    "namespace": ""
+   }
+  },
+  "steps": [
+   {
+    "op": "ns",
+    "arg": "team"
+   },
+   {
+    "op": "view",
+    "arg": "dp"
+   },
+   {
+    "op": "save"
+   },
+   {
+    "op": "ns",
+    "arg": "other"
+   },
+   {
+    "op": "view",
+    "arg": "svc other"
+   },
+   {
+    "op": "save"
+   }
+  ],
+  "files": {
+   "xdg-config/k9s/config.yaml": "k9s:\n  refreshRate: 2\n"
+  }
+ },
+ {
+  "name": "fresh-kube-namespace",
+  "current": "ct-1",
+  "contexts": {
+   "ct-1": {
+    "cluster": "cl-1",
+    "namespace": "kns"
+   }
+  },
+  "steps": [
+   {
+    "op": "save"
+   }
+  ],
+  "files": {
+   "xdg-config/k9s/config.yaml": "k9s:\n  refreshRate: 2\n"
+  }
+ },
+ {
+  "name": "existing-roundtrip",
+  "current": "ct-1",
+  "contexts": {
+   "ct-1": {
+    "cluster": "cl-1",
+    "namespace": ""
+   }
+  },
+  "steps": [
+   {
+    "op": "ns",
+    "arg": "kube-system"
+   },
+   {
+    "op": "view",
+    "arg": "po kube-system /nginx"
+   },
+   {
+    "op": "save"
+   }
+  ],
+  "files": {
+   "xdg-config/k9s/config.yaml": "k9s:\n  refreshRate: 2\n",
+   "xdg-data/k9s/clusters/cl-1/ct-1/config.yaml": "# comment dropped\nk9s:\n  cluster: cl-1\n  readOnly: false\n  skin: dracula\n  logo: \"multi\\nline\\n\"\n  namespace:\n    active: fred\n    lockFavorites: false\n    favorites: [fred, default]\n  view:\n    active: dp\n  featureGates:\n    nodeShell: true\n  proxy:\n    address: http://localhost:8080\n  unknown: kept?\n"
+  }
+ },
+ {
+  "name": "existing-no-change",
+  "current": "ct-1",
+  "contexts": {
+   "ct-1": {
+    "cluster": "cl-1",
+    "namespace": ""
+   }
+  },
+  "steps": [
+   {
+    "op": "save"
+   },
+   {
+    "op": "save"
+   }
+  ],
+  "files": {
+   "xdg-config/k9s/config.yaml": "k9s:\n  refreshRate: 2\n",
+   "xdg-data/k9s/clusters/cl-1/ct-1/config.yaml": "k9s:\n  cluster: cl-1\n  namespace:\n    active: a\n    lockFavorites: false\n    favorites:\n    - a\n    - default\n  view:\n    active: po\n  featureGates:\n    nodeShell: false\n"
+  }
+ },
+ {
+  "name": "locked-favorites",
+  "current": "ct-1",
+  "contexts": {
+   "ct-1": {
+    "cluster": "cl-1",
+    "namespace": ""
+   }
+  },
+  "steps": [
+   {
+    "op": "ns",
+    "arg": "c"
+   },
+   {
+    "op": "save"
+   }
+  ],
+  "files": {
+   "xdg-config/k9s/config.yaml": "k9s:\n  refreshRate: 2\n",
+   "xdg-data/k9s/clusters/cl-1/ct-1/config.yaml": "k9s:\n  namespace:\n    active: a\n    lockFavorites: true\n    favorites: [a, b]\n"
+  }
+ },
+ {
+  "name": "trim-favorites",
+  "current": "ct-1",
+  "contexts": {
+   "ct-1": {
+    "cluster": "cl-1",
+    "namespace": ""
+   }
+  },
+  "steps": [
+   {
+    "op": "ns",
+    "arg": "n10"
+   },
+   {
+    "op": "ns",
+    "arg": "n11"
+   },
+   {
+    "op": "save"
+   }
+  ],
+  "files": {
+   "xdg-config/k9s/config.yaml": "k9s:\n  refreshRate: 2\n",
+   "xdg-data/k9s/clusters/cl-1/ct-1/config.yaml": "k9s:\n  namespace:\n    active: n1\n    favorites: [n1, n2, n3, n4, n5, n6, n7, n8, n9]\n"
+  }
+ },
+ {
+  "name": "special-namespaces",
+  "current": "ct-1",
+  "contexts": {
+   "ct-1": {
+    "cluster": "cl-1",
+    "namespace": ""
+   }
+  },
+  "steps": [
+   {
+    "op": "ns",
+    "arg": ""
+   },
+   {
+    "op": "save"
+   },
+   {
+    "op": "ns",
+    "arg": "*"
+   },
+   {
+    "op": "ns",
+    "arg": "-"
+   },
+   {
+    "op": "ns",
+    "arg": "007"
+   },
+   {
+    "op": "ns",
+    "arg": "yes"
+   },
+   {
+    "op": "ns",
+    "arg": "null"
+   },
+   {
+    "op": "save"
+   }
+  ],
+  "files": {
+   "xdg-config/k9s/config.yaml": "k9s:\n  refreshRate: 2\n"
+  }
+ },
+ {
+  "name": "special-views",
+  "current": "ct-1",
+  "contexts": {
+   "ct-1": {
+    "cluster": "cl-1",
+    "namespace": ""
+   }
+  },
+  "steps": [
+   {
+    "op": "view",
+    "arg": "pod -l app=x,tier in (a, b) /foo: bar"
+   },
+   {
+    "op": "save"
+   },
+   {
+    "op": "view",
+    "arg": "dp @prod 'q' \"dq\" #hash"
+   },
+   {
+    "op": "save"
+   },
+   {
+    "op": "view",
+    "arg": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx y"
+   },
+   {
+    "op": "save"
+   },
+   {
+    "op": "view",
+    "arg": ""
+   },
+   {
+    "op": "save"
+   }
+  ],
+  "files": {
+   "xdg-config/k9s/config.yaml": "k9s:\n  refreshRate: 2\n"
+  }
+ },
+ {
+  "name": "sanitized-paths",
+  "current": "arn:aws:eks:eu-west-1:1:cluster/prod",
+  "contexts": {
+   "arn:aws:eks:eu-west-1:1:cluster/prod": {
+    "cluster": "arn:aws:eks:eu-west-1:1:cluster/prod",
+    "namespace": "app"
+   }
+  },
+  "steps": [
+   {
+    "op": "ns",
+    "arg": "web"
+   },
+   {
+    "op": "save"
+   }
+  ],
+  "files": {
+   "xdg-config/k9s/config.yaml": "k9s:\n  refreshRate: 2\n"
+  }
+ },
+ {
+  "name": "switch-contexts",
+  "current": "ct-a",
+  "contexts": {
+   "ct-a": {
+    "cluster": "cl-a",
+    "namespace": ""
+   },
+   "ct-b": {
+    "cluster": "cl-b",
+    "namespace": "b-ns"
+   }
+  },
+  "steps": [
+   {
+    "op": "ns",
+    "arg": "a2"
+   },
+   {
+    "op": "view",
+    "arg": "sts"
+   },
+   {
+    "op": "switch",
+    "arg": "ct-b"
+   },
+   {
+    "op": "ns",
+    "arg": "b2"
+   },
+   {
+    "op": "view",
+    "arg": "cm"
+   },
+   {
+    "op": "switch",
+    "arg": "ct-a"
+   },
+   {
+    "op": "save"
+   }
+  ],
+  "files": {
+   "xdg-config/k9s/config.yaml": "k9s:\n  refreshRate: 2\n",
+   "xdg-data/k9s/clusters/cl-a/ct-a/config.yaml": "k9s:\n  cluster: cl-a\n  namespace:\n    active: a1\n    favorites: [a1, default]\n  view:\n    active: dp\n"
+  }
+ },
+ {
+  "name": "switch-unknown-context",
+  "current": "ct-a",
+  "contexts": {
+   "ct-a": {
+    "cluster": "cl-a",
+    "namespace": ""
+   }
+  },
+  "steps": [
+   {
+    "op": "ns",
+    "arg": "a2"
+   },
+   {
+    "op": "switch",
+    "arg": "nope"
+   },
+   {
+    "op": "save"
+   }
+  ],
+  "files": {
+   "xdg-config/k9s/config.yaml": "k9s:\n  refreshRate: 2\n"
+  }
+ },
+ {
+  "name": "external-edit-merge",
+  "current": "ct-1",
+  "contexts": {
+   "ct-1": {
+    "cluster": "cl-1",
+    "namespace": ""
+   }
+  },
+  "steps": [
+   {
+    "op": "ns",
+    "arg": "mine"
+   },
+   {
+    "op": "save"
+   },
+   {
+    "op": "write",
+    "arg": "xdg-data/k9s/clusters/cl-1/ct-1/config.yaml",
+    "content": "k9s:\n  skin: other\n  namespace:\n    active: theirs\n    favorites: [theirs, x, default]\n  view:\n    active: svc\n"
+   },
+   {
+    "op": "save"
+   }
+  ],
+  "files": {
+   "xdg-config/k9s/config.yaml": "k9s:\n  refreshRate: 2\n",
+   "xdg-data/k9s/clusters/cl-1/ct-1/config.yaml": "k9s:\n  namespace:\n    active: a\n    favorites: [a, default]\n"
+  }
+ },
+ {
+  "name": "empty-file",
+  "current": "ct-1",
+  "contexts": {
+   "ct-1": {
+    "cluster": "cl-1",
+    "namespace": ""
+   }
+  },
+  "steps": [
+   {
+    "op": "ns",
+    "arg": "x"
+   },
+   {
+    "op": "save"
+   }
+  ],
+  "files": {
+   "xdg-config/k9s/config.yaml": "k9s:\n  refreshRate: 2\n",
+   "xdg-data/k9s/clusters/cl-1/ct-1/config.yaml": ""
+  }
+ },
+ {
+  "name": "null-sections",
+  "current": "ct-1",
+  "contexts": {
+   "ct-1": {
+    "cluster": "cl-1",
+    "namespace": ""
+   }
+  },
+  "steps": [
+   {
+    "op": "view",
+    "arg": "dp"
+   },
+   {
+    "op": "save"
+   }
+  ],
+  "files": {
+   "xdg-config/k9s/config.yaml": "k9s:\n  refreshRate: 2\n",
+   "xdg-data/k9s/clusters/cl-1/ct-1/config.yaml": "k9s:\n  namespace: null\n  view: null\n  featureGates: null\n"
+  }
+ }
+]
