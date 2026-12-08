@@ -49,6 +49,18 @@
 | Browser | Vue tableau générique : typée (pods, deploy) ou Table serveur | `k9s_tui::views::Browser` |
 | DataSource | Ce qui fournit les lignes au navigateur (registre + Table serveur, ou faux en test) | `k9s_tui::views::source` |
 | Got | Réponse de `DataSource::get` : objet prêt, en attente (Entrée reprise au tick) ou échec | `k9s_tui::views::source` |
+| Backups | Copie `<fichier>.bak` faite à la première écriture d'un fichier d'état dans la session ; sans copie, pas d'écriture (ADR-031) | `k9s_config::context` |
+| NativeRenderer | Les renderers natifs (dp, svc, ns, sec, cm, sa, pv, pvc, ep, eps…), choisis par GVR (`for_gvr`) ; leurs objets viennent du cache k9s-watch (ADR-036) | `k9s_render::native` |
+| RowStyle::Named | Couleur codée en dur dans un renderer Go (ex. vert des PV `Available`), hors des couleurs du skin | `k9s_render` |
+| JsonPath | Moteur JSONPath de client-go porté (templates `{range}`, filtres, `allowMissingKeys`, mode relaxed) (ADR-032) | `k9s_jsonpath` |
+| Item | Valeur trouvée par `JsonPath` ; `Display` = `%v` de Go, `to_json` = `json.Marshal` | `k9s_jsonpath` |
+| ErrorDialog / ConfirmDialog / SelectionDialog | Dialogues de `ui/dialog` : erreur, confirmation, liste de choix (ADR-037) | `k9s_tui::views::dialog` |
+| Marques | Lignes sélectionnées (Espace, Ctrl-Espace, Ctrl-\\) sur lesquelles agissent suppression, kill et copie | `k9s_tui::views::table` |
+| ChildCommand | Processus externe (kubectl edit, presse-papier) avec son env, effacement d'écran et message d'échec ; remplaçable en test (ADR-038) | `k9s::exec` |
+| AppState::post | Commandes postées par une vue, vidées par la boucle après `on_cmd` (ADR-038) | `k9s_tui::app` |
+| Saut personnalisé | Règle de `jumps.yaml` lue avant Entrée : GVR source → commande, gabarit Go simplifié | `k9s_tui::views::browser::jump` |
+| Jump / OwnerJump | Saut vers une commande ; Shift-J vers le propriétaire (liste `<Jump To>` s'il y en a plusieurs) | `k9s_tui::views::browser::jump` |
+| Spec.instance | Vue limitée à un objet (`SetInstance` du Go) | `k9s_tui::views::browser` |
 | Enter | Ce que fait Entrée sur une ressource, tiré des `SetEnterFn` du Go (ADR-030) | `k9s_tui::views::browser::enter` |
 | Containers (vue) | Les conteneurs d'un pod (init, éphémères, réguliers), lus dans le cache des pods ; Entrée ouvre leurs logs | `k9s_render::container`, navigateur sur `containers` |
 | Log (vue) | Vue des logs d'un pod, conteneur ou deployment | `k9s_tui::views::logs::LogView` |

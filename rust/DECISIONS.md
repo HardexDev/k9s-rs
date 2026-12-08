@@ -287,7 +287,7 @@ Consequences: le ns actif et la dernière vue ne sont pas retenus d'une session 
 variable n'est pas posée. À rouvrir à l'arrêt de phase 2.
 
 ## ADR-026: Binaire `k9s-rs`, erreurs de commande en flash
-Status: accepted (2026-12-08)
+Status: accepted (2026-12-08) ; partie « erreurs en flash » remplacée par ADR-037
 Context: Alexis garde k9s v0.60 dans son PATH pendant tout le port. En Go, une commande `:` inconnue
 ouvre une boîte de dialogue ; les dialogues ne sont pas encore portés.
 Decision: le binaire s'appelle `k9s-rs` (crate `k9s`). Une erreur de commande s'affiche en flash
@@ -375,6 +375,10 @@ première écriture de chaque fichier dans la session. `config.yaml` global (et 
 config) reste en lecture seule, sauf avec `K9S_RS_WRITE_CONFIG=1`. Le flash « sauvegarde coupée » disparaît.
 Consequences: un bug d'écriture touche au pire l'état d'un contexte, réparable par le `.bak`. Les réglages
 modifiés depuis l'UI qui vont dans `config.yaml` en Go ne sont pas retenus. À rouvrir à l'arrêt de phase 3.
+Précisé le 2026-12-08 (ticket 18) : comme Go, l'état est écrit à l'activation d'un contexte (fichier absent),
+au changement de contexte, sur Ctrl-P et à la sortie ; jamais au changement de ns ou de vue (mémoire seule).
+Le `.bak` est refait à chaque session (il garde l'état d'avant la session). Un fichier neuf est créé en `0600`.
+Le flash « sauvegarde coupée » est supprimé : Go n'écrit `config.yaml` que s'il manque.
 
 ## ADR-032: Moteur JSONPath porté de client-go
 Status: accepted (2026-12-08) — ferme le point JSONPath de l'ADR-009
@@ -383,6 +387,10 @@ relaxed de kubectl). Les crates Rust suivent la RFC 9535, un autre langage.
 Decision: port à la main de `k8s.io/client-go/util/jsonpath` (parser et évaluateur), vérifié par un domaine
 de l'oracle sur les expressions de `views.yaml` et de la doc de kubectl.
 Consequences: code à maintenir soi-même ; comportement identique à k9s, erreurs comprises.
+Précisé le 2026-12-08 (ticket 38) : crate `k9s-jsonpath` ; dépend de `regex` pour les classes Unicode de Go
+(`IsLetter`, `IsDigit`, `IsPrint`) dans les messages d'erreur. Écarts : une panique Go devient une `Error`
+au même texte (`is_panic`) ; parcours des maps dans l'ordre de `serde_json` (aléatoire en Go, goldens triés) ;
+le template n'est pas tronqué après un `range` ; `\xNN` > 0x7F donne U+FFFD ; `-0` reste `-0`.
 
 ## ADR-033: Port-forward natif par kube-rs, après un spike
 Status: accepted (2026-12-08)
@@ -417,3 +425,24 @@ Decision: les 30 renderers sont portés, un golden de l'oracle chacun, en trois 
 rbac) ; leurs objets entiers vivent dans le cache de k9s-watch. Le presse-papier appelle `wl-copy`,
 `xclip` ou `xsel` comme `atotto/clipboard` (pas de crate ; OSC52 reste en phase 4). jq : `jaq` (ADR-009).
 Consequences: plus de RAM pour ces types (objets entiers en cache, ADR-014 à surveiller).
+Précisé le 2026-12-08 (ticket 31) : ev reste sur la Table du serveur, comme `render.Event` en Go ; son
+Ctrl-Z et son tri `LAST SEEN` sont vérifiés par le golden `render-model`.
+
+## ADR-037: Erreur de commande en dialogue, comme Go
+Status: accepted (2026-12-08) — remplace la partie « erreurs » de l'ADR-026
+Context: ticket 25, les dialogues existent (erreur, confirmation, choix). L'ADR-026 mettait une erreur de
+commande en flash faute de dialogue.
+Decision: une erreur de `gotoResource` ouvre la boîte `<error>` de Go ; les commandes spéciales gardent leur
+flash, comme en Go.
+Consequences: le binaire reste `k9s-rs` (ADR-026).
+
+## ADR-038: Coutures par méthodes par défaut, sans toucher au démarrage
+Status: accepted (2026-12-08)
+Context: vague 1 de la phase 3, plusieurs agents en parallèle ; les nouvelles capacités (kubectl edit,
+presse-papier, sauts) devaient s'injecter sans modifier `boot.rs` ni les faux des tests existants.
+Decision: une capacité nouvelle passe par une méthode par défaut d'un trait existant : `Session`
+(`kubectl_target`, `env`, `copy`, `custom_jumps`), `View` (`selected_items`, `delete_marks`), ou par
+`AppState::post` (commandes postées, vidées par la boucle après `on_cmd`). Les processus externes passent par
+`ChildCommand` (`env`, `clear`, `failure`), remplaçable en test.
+Consequences: les faux existants compilent sans changement ; une méthode par défaut oubliée dans la vraie
+`Session` se voit seulement à l'usage, d'où les tests du binaire sur la vraie session.

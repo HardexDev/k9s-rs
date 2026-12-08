@@ -36,7 +36,7 @@ avec ses résultats de tests.
 | 023 | TUI à la Elm : effets et actions par identifiant | accepted |
 | 024 | Goldens liés à l'heure : dates `$NOW±durée` | accepted |
 | 025 | Pas d'écriture de la config k9s en phase 2 (sauf `K9S_RS_WRITE_CONFIG=1`) | superseded by 031 |
-| 026 | Binaire `k9s-rs`, erreurs de commande en flash | accepted |
+| 026 | Binaire `k9s-rs`, erreurs de commande en flash | superseded by 037 (erreurs) |
 | 027 | Logs : couture `LogSource`, boîte bornée, réveil par tick | accepted |
 | 028 | Changement de contexte : état en mémoire, cluster injoignable | accepted (amendé par 035) |
 | 029 | Vue YAML en yaml.v2, describe par kubectl, dialogues modaux | accepted |
@@ -47,6 +47,8 @@ avec ses résultats de tests.
 | 034 | Drain et rollback par kubectl, patchs simples en natif | accepted |
 | 035 | Renommer/supprimer un contexte par `kubectl config` | accepted |
 | 036 | Les 30 renderers natifs portés, presse-papier par CLI | accepted |
+| 037 | Erreur de commande en dialogue, comme Go | accepted |
+| 038 | Coutures par méthodes par défaut, sans toucher au démarrage | accepted |
 
 ## Phase 0 — spikes (jetables, dans `rust/spikes/`)
 
@@ -98,27 +100,27 @@ l'un après l'autre (rien n'est commité, pas de worktree possible).
 
 | Ticket | Source Go | État |
 |---|---|---|
-| 18 Écriture de l'état par contexte (ADR-031) | `config/data/*.go` (`Config.Save`), `view/app.go` (ns actif, dernière vue) | vague 1 ; blocked by — ; claimed by sous-agent 2026-12-08 |
-| 19 Marques et sélection multiple, suppression et kill multiples | `ui/select_table.go:131-215`, `view/table.go:228-230` | vague 1 ; blocked by 25 ; claimed by sous-agent 2026-12-08 |
-| 20 Edit `e` par `kubectl edit`, main rendue à kubectl | `view/browser.go:668`, `view/exec.go:58-300` | vague 1 ; blocked by — ; claimed by sous-agent 2026-12-08 |
+| 18 Écriture de l'état par contexte (ADR-031) | `config/data/*.go` (`Config.Save`), `view/app.go` (ns actif, dernière vue) | done 2026-12-08 (golden `config-state` 14 cas, `.bak`, écriture d'un bloc, sauvegarde à la sortie) ; à essayer sur un vrai cluster |
+| 19 Marques et sélection multiple, suppression et kill multiples | `ui/select_table.go:131-215`, `view/table.go:228-230` | done 2026-12-08 (Espace, Ctrl-Espace, Ctrl-\\ ; suppression multiple) ; à essayer sur un vrai cluster |
+| 20 Edit `e` par `kubectl edit`, main rendue à kubectl | `view/browser.go:668`, `view/exec.go:58-300` | done 2026-12-08 (`kubectl edit` par `Cmd::Handover`, `K9S_EDITOR`) ; à essayer sur un vrai cluster |
 | 21 Shell `s` et attach `a`, choix du conteneur | `view/pod.go:95-108`, `view/container.go:66-80`, `view/picker.go`, `pod.go:479` `buildShellArgs` | vague 2 ; blocked by 20 |
-| 22 Logs `l`/`p` sur sts, ds, job, svc | `view/logs_extender.go:35`, `sts.go:29`, `ds.go:28`, `job.go:29`, `svc.go:40` | vague 1 ; blocked by — ; claimed by sous-agent 2026-12-08 |
-| 23 Copie `c`/`n` et `c` des détails (presse-papier par CLI, ADR-036) | `view/browser.go:659,716`, `view/details.go:143`, `view/clipboard.go` | vague 1 ; blocked by — ; claimed by sous-agent 2026-12-08 |
-| 24 Shift-J vers le propriétaire et sauts personnalisés | `view/owner_extender.go:40`, `view/custom_jump.go` | vague 1 ; blocked by — ; claimed by sous-agent 2026-12-08 |
-| 25 Dialogues formulaire (texte, case, liste, erreur), erreur de commande en dialogue | `ui/dialog/*.go` | vague 1 ; blocked by — ; claimed by sous-agent 2026-12-08 |
+| 22 Logs `l`/`p` sur sts, ds, job, svc | `view/logs_extender.go:35`, `sts.go:29`, `ds.go:28`, `job.go:29`, `svc.go:40` | done 2026-12-08 ; à essayer sur un vrai cluster |
+| 23 Copie `c`/`n` et `c` des détails (presse-papier par CLI, ADR-036) | `view/browser.go:659,716`, `view/details.go:143`, `view/clipboard.go` | done 2026-12-08 (`c`/`n`, `c` des détails ; pas de `c` dans les logs) ; à essayer sur un vrai cluster |
+| 24 Shift-J vers le propriétaire et sauts personnalisés | `view/owner_extender.go:40`, `view/custom_jump.go` | done 2026-12-08 (Shift-J, `jumps.yaml` ; gabarits `.a.b`, `index` seulement) ; à essayer sur un vrai cluster |
+| 25 Dialogues formulaire (texte, case, liste, erreur), erreur de commande en dialogue | `ui/dialog/*.go` | done 2026-12-08 (erreur, confirmation, choix ; erreur de commande en dialogue, ADR-037) ; à essayer sur un vrai cluster |
 | 26 Scale `s` et restart `r` | `view/scale_extender.go:48`, `view/restart_extender.go:37` | vague 2 ; blocked by 19, 25 |
 | 27 Set image `i` | `view/image_extender.go:64` | vague 2 ; blocked by 25 |
 | 28 Cordon, uncordon, drain `c`/`u`/`r` (drain par kubectl, ADR-034) | `view/node.go:45-70`, `view/drain_dialog.go` | vague 3 ; blocked by 19, 25 |
 | 29 Trigger/suspend de cronjob, rollback de rs (kubectl, ADR-034), `z` replicasets | `view/cronjob.go:89`, `view/rs.go:38`, `view/dp.go:48` | vague 2 ; blocked by 25 |
 | 30 Pod : `o` nœud, `z` sanitize, `t` transfert (kubectl cp) | `view/pod.go:109-132`, `dao/pod.go:615` | vague 2 ; blocked by 20, 25 |
-| 31 Renderers natifs core : svc, ns, sec, cm, sa, pv, pvc, ev (Ctrl-Z), ep, eps | `render/*.go`, `model/registry.go:16-200` | vague 1 ; blocked by — ; claimed by sous-agent 2026-12-08 |
+| 31 Renderers natifs core : svc, ns, sec, cm, sa, pv, pvc, ev (Ctrl-Z), ep, eps | `render/*.go`, `model/registry.go:16-200` | done 2026-12-08 (goldens `render-<x>` par type, `NativeRenderer`, ev reste sur la Table serveur comme Go) ; à essayer sur un vrai cluster |
 | 32 Renderers natifs apps et batch : sts, ds, rs, job, cj, crd, np, sc, pdb | `render/*.go` | vague 2 ; blocked by 31 |
 | 33 Renderers natifs rbac : cr, crb, ro, rob | `render/*.go` | vague 2 ; blocked by 31 |
 | 34 Métriques : colonnes MX de po/co, renderer node, CPU/MEM de l'en-tête | `client/metrics.go`, `dao/node.go:150`, `view/helpers.go:230`, `render/node.go` | vague 2 ; blocked by 31 |
-| 35 Hotkeys et splash | `view/actions.go:60-107`, `ui/splash.go` | vague 1 ; blocked by — ; claimed by sous-agent 2026-12-08 |
+| 35 Hotkeys et splash | `view/actions.go:60-107`, `ui/splash.go` | vague 1 ; blocked by — (non commencé, repoussé en vague 2) |
 | 36 Plugins : portée, raccourci, confirmation, arrière-plan, pipes | `view/actions.go:115-260`, `config/plugin.go` | vague 2 ; blocked by 20, 25 |
 | 37 Saisies des plugins (`inputs`) | `ui/dialog/plugin_inputs.go` | vague 3 ; blocked by 36 |
-| 38 Moteur JSONPath porté de client-go (ADR-032) | `k8s.io/client-go/util/jsonpath` | vague 1 ; blocked by — ; claimed by sous-agent 2026-12-08 |
+| 38 Moteur JSONPath porté de client-go (ADR-032) | `k8s.io/client-go/util/jsonpath` | done 2026-12-08 (crate `k9s-jsonpath`, golden `jsonpath` : 583 cas + 35 relaxed) |
 | 39 `views.yaml` : colonnes personnalisées, sortColumn, jq (`jaq`) | `render/cust_col*.go` | vague 3 ; blocked by 38, 31 |
 | 40 Spike : tunnel port-forward natif kube-rs (ADR-033) | `internal/port`, `dao/port_forwarder.go`, `watch/forwarders.go` | vague 2 ; blocked by — |
 | 41 Port-forward : `F`, `f`, vue `:pf`, colonne PF, annotations | `view/pf_extender.go:42`, `view/pf.go`, `port/ann.go` | vague 3 ; blocked by 40, 25 |
