@@ -203,6 +203,18 @@ pub enum Cmd {
     Details(Box<crate::views::DetailRequest>),
     /// OK du dialogue de suppression, ou Ctrl-K sur un pod : à exécuter sur le cluster.
     Delete(Box<crate::views::DeleteRequest>),
+    /// `e` (`editCmd`, `browser.go:544`) : `kubectl edit` de l'objet `path` de la ressource,
+    /// lancé par l'appelant au premier plan.
+    Edit(k9s_kube::Gvr, String),
+    /// `c`, `n` (`cpCmd`, `cpNsCmd`) : le texte à mettre dans le presse-papier, et le flash
+    /// en cas de succès (`clipboardWrite`).
+    Copy(String, String),
+    /// Entrée sur une ressource qui a un saut personnalisé (`customJump`) : la vue cible,
+    /// empilée par l'appelant sans vider la pile.
+    Jump(Box<crate::views::Jump>),
+    /// Shift-J (`jumpOwner`) : l'appelant cherche le GVR du propriétaire et l'ouvre seul
+    /// (`gotoResource(gvr, fqn, false, true)`).
+    JumpOwner(Box<crate::views::OwnerJump>),
 }
 
 /// Actions clavier de l'application (`ui.App.bindKeys`, `view.App.bindKeys`).
@@ -326,6 +338,7 @@ pub struct AppState {
     prev_cluster: Option<ClusterMeta>,
     actions: KeyActions<AppAction>,
     dialog: Option<Box<dyn Dialog>>,
+    posted: Vec<Cmd>,
 }
 
 impl std::fmt::Debug for AppState {
@@ -368,6 +381,7 @@ impl AppState {
             prev_cluster: None,
             actions: app_actions(),
             dialog: None,
+            posted: Vec::new(),
         }
     }
 
@@ -433,6 +447,17 @@ impl AppState {
     /// Ouvre une boîte de dialogue (remplace celle qui serait ouverte).
     pub fn open_dialog(&mut self, d: Box<dyn Dialog>) {
         self.dialog = Some(d);
+    }
+
+    /// Renvoie une commande à la boucle, traitée juste après celle en cours (le contrôleur qui
+    /// rend la main à `kubectl edit`).
+    pub fn post(&mut self, c: Cmd) {
+        self.posted.push(c);
+    }
+
+    /// Les commandes renvoyées par [`Self::post`], vidées.
+    pub fn take_posted(&mut self) -> Vec<Cmd> {
+        std::mem::take(&mut self.posted)
     }
 
     /// Le flash, modifiable.
@@ -709,7 +734,13 @@ impl AppState {
                 Effect::Pop => self.pop_view(),
                 Effect::Flash(l, m) => self.flash.set(l, m),
                 Effect::Status(l, m) => self.set_status(l, &m),
-                Effect::Cmd(c) => cmds.push(c),
+                Effect::Cmd(c) => {
+                    // `resourceDelete`, `killCmd` : chaque objet supprimé perd sa marque.
+                    if let (Cmd::Delete(r), Some(v)) = (&c, self.stack.top_mut()) {
+                        v.delete_marks(&r.paths);
+                    }
+                    cmds.push(c);
+                }
                 Effect::Dialog(d) => self.dialog = Some(d),
             }
         }

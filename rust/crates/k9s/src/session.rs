@@ -12,7 +12,8 @@ use std::rc::Rc;
 use std::sync::Arc;
 
 use k9s_config::config::Config;
-use k9s_kube::{ApiClient, Gvr, LIST_ACCESS, NAMESPACE_ALL, known};
+use k9s_config::paths::Env;
+use k9s_kube::{ApiClient, ConfigFlags, Gvr, LIST_ACCESS, NAMESPACE_ALL, known};
 use k9s_tui::{ClusterMeta, Theme};
 use k9s_watch::Registry;
 use tokio::runtime::Handle;
@@ -95,6 +96,25 @@ pub trait Session {
     fn read_only(&mut self) -> bool {
         false
     }
+    /// `RefreshCustomJumps` : les sauts de `jumps.yaml`, relus à chaque vue ; aucun par défaut.
+    fn custom_jumps(&mut self) -> k9s_config::jumps::CustomJumps {
+        k9s_config::jumps::CustomJumps::new()
+    }
+    /// Les flags kube de la session et le contexte actif, pour `kubectl` (`runK`).
+    fn kubectl_target(&mut self) -> (ConfigFlags, String) {
+        (ConfigFlags::default(), self.active_context())
+    }
+    /// L'environnement du processus (`K9S_EDITOR`, `PATH`…), vide par défaut.
+    fn env(&mut self) -> Arc<Env> {
+        Arc::new(Env::new::<String, String>([], ""))
+    }
+    /// `clipboardWrite` : le texte au presse-papier, par l'outil que trouve [`Self::env`].
+    ///
+    /// # Errors
+    /// Message à afficher.
+    fn copy(&mut self, text: &str) -> Result<(), String> {
+        crate::clipboard::write(&self.env(), text)
+    }
 }
 
 /// La session sur la vraie config k9s et le vrai cluster.
@@ -163,11 +183,30 @@ impl Session for ConfigSession {
             full_screen: self.config.k9s.ui.defaults_to_full_screen,
             auto_refresh: self.config.k9s.live_view_auto_refresh,
             dumps_dir: self.config.k9s.context_screen_dump_dir(&dumps),
+            read_only: self.config.k9s.is_read_only(),
         }
     }
 
     fn read_only(&mut self) -> bool {
         self.config.k9s.is_read_only()
+    }
+
+    fn custom_jumps(&mut self) -> k9s_config::jumps::CustomJumps {
+        let mut j = k9s_config::jumps::CustomJumps::new();
+        let rt = &self.config.rt;
+        if let Err(e) = j.load(&rt.locations.jumps_file, &rt.validator) {
+            tracing::warn!(error = %e, "CustomJumps load failed");
+        }
+        j
+    }
+
+    fn kubectl_target(&mut self) -> (ConfigFlags, String) {
+        let flags = self.api.with_config(|c| c.flags().clone());
+        (flags, self.api.active_context())
+    }
+
+    fn env(&mut self) -> Arc<Env> {
+        Arc::clone(&self.config.rt.env)
     }
 
     fn active_namespace(&mut self) -> String {

@@ -15,10 +15,12 @@
 //! sélecteur est lu sur l'objet entier, demandé à la source ([`DataSource::get`], `Factory.Get`).
 //! La réponse peut tarder : Entrée est alors retenue et reprise à chaque tick.
 //!
-//! Non porté : les sauts personnalisés (`CustomJumps`, lus avant tout le reste en Go), la vue
-//! des règles RBAC (`showRules` des rôles et de leurs liaisons : describe ici).
+//! Avant tout cela, un saut personnalisé de la ressource (`CustomJumps`) l'emporte
+//! ([`super::jump`]).
+//!
+//! Non portée : la vue des règles RBAC (`showRules` des rôles et de leurs liaisons : describe
+//! ici).
 
-use std::rc::Rc;
 use std::sync::Arc;
 
 use k8s_openapi::apimachinery::pkg::apis::meta::v1::LabelSelector;
@@ -27,12 +29,12 @@ use k9s_kube::{Gvr, known, namespaced};
 use kube::core::DynamicObject;
 use serde_json::Value;
 
+use super::jump::Need;
 use super::{Browser, Spec, label_selector_string};
 use crate::app::Cmd;
 use crate::flash::FlashLevel;
 use crate::view::Effect;
 use crate::views::details::DetailKind;
-use crate::views::source::Got;
 
 /// Que fait Entrée.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -132,35 +134,39 @@ fn pod_selector(
     Selector::parse(&text).map_err(|e| (FlashLevel::Err, e.to_string()))
 }
 
-/// `showPods` : les pods de `path` (sélecteur de labels ou de champs), empilés ; le namespace de
-/// `path` devient l'actif (`SetActiveNamespace`).
-fn show_pods(
-    env: &Rc<super::BrowserEnv>,
-    path: &str,
-    labels: Option<Selector>,
-    fields: Option<String>,
-) -> Vec<Effect> {
-    let (ns, _) = namespaced(path);
-    let spec = Spec {
-        filter: labels.as_ref().map(ToString::to_string).unwrap_or_default(),
-        labels,
-        path: Some(path.to_owned()),
-        fields,
-        ..Spec::new(Gvr::new(known::POD), "Pod", true, ns)
-    };
-    vec![
-        Effect::Cmd(Cmd::UseNamespace(ns.to_owned())),
-        Effect::Push(Box::new(Browser::new(spec, Rc::clone(env)))),
-    ]
-}
-
 impl Browser {
-    /// `enterCmd`.
+    /// `showPods` : les pods de `path` (sélecteur de labels ou de champs), empilés ; le
+    /// namespace de `path` devient l'actif (`SetActiveNamespace`).
+    fn show_pods(
+        &self,
+        path: &str,
+        labels: Option<Selector>,
+        fields: Option<String>,
+    ) -> Vec<Effect> {
+        let (ns, _) = namespaced(path);
+        let spec = Spec {
+            filter: labels.as_ref().map(ToString::to_string).unwrap_or_default(),
+            labels,
+            path: Some(path.to_owned()),
+            fields,
+            ..Spec::new(Gvr::new(known::POD), "Pod", true, ns)
+        };
+        vec![
+            Effect::Cmd(Cmd::UseNamespace(ns.to_owned())),
+            Effect::Push(Box::new(self.child(spec))),
+        ]
+    }
+
+    /// `enterCmd` : le saut personnalisé de la ressource s'il y en a un, sinon la fonction
+    /// d'Entrée de la vue.
     pub(super) fn enter(&mut self) -> Vec<Effect> {
         let Some(path) = self.table.selected_item().map(str::to_owned) else {
             return Vec::new();
         };
         self.pending_enter = None;
+        if let Some(rule) = self.jump_rule() {
+            return self.custom_jump(&rule, &path);
+        }
         match self.enter {
             Enter::Goto => vec![Effect::Cmd(Cmd::Command(Gvr::new(&path).to_string()))],
             Enter::SwitchNs => Self::switch_ns(&path),
@@ -172,17 +178,23 @@ impl Browser {
             Enter::NodePods => {
                 // La Table donne `-/<nœud>` ; le Go (rendu typé) a le nom seul.
                 let node = namespaced(&path).1;
-                show_pods(&self.env, node, None, Some(format!("spec.nodeName={node}")))
+                self.show_pods(node, None, Some(format!("spec.nodeName={node}")))
             }
             Enter::Jobs => self.show_jobs(&path),
             Enter::Crd => vec![Effect::Cmd(Cmd::Push(namespaced(&path).1.to_owned()))],
         }
     }
 
-    /// Reprend une Entrée en attente de son objet (au tick).
+    /// Reprend une Entrée, un saut ou un Shift-J en attente de son objet (au tick).
     pub(super) fn poll_enter(&mut self) -> Vec<Effect> {
         match self.pending_enter.take() {
-            Some(path) => self.resolve_enter(path),
+            Some((Need::ShowPods, path)) => self.resolve_enter(path),
+            Some((Need::Jump, path)) => match self.jump_rule() {
+                Some(rule) => self.custom_jump(&rule, &path),
+                None => Vec::new(),
+            },
+            Some((Need::Owner, path)) => self.jump_owner(&path),
+            Some((Need::Logs(prev), path)) => self.workload_logs(&path, prev),
             None => Vec::new(),
         }
     }
@@ -190,19 +202,13 @@ impl Browser {
     /// `Factory.Get` puis `showPods` : l'objet vient du cache du navigateur (rendu typé) s'il y
     /// est, sinon de la source.
     fn resolve_enter(&mut self, path: String) -> Vec<Effect> {
-        let o = match self.cached(&path) {
-            Some(o) => o,
-            None => match self.env.source.get(&self.spec.gvr, &path) {
-                Got::Ready(o) => o,
-                Got::Pending => {
-                    self.pending_enter = Some(path);
-                    return Vec::new();
-                }
-                Got::Failed(e) => return vec![Effect::Flash(FlashLevel::Err, e)],
-            },
+        let o = match self.object(Need::ShowPods, &path) {
+            Ok(o) => o,
+            Err(e) if e.is_empty() => return Vec::new(),
+            Err(e) => return vec![Effect::Flash(FlashLevel::Err, e)],
         };
         match pod_selector(&self.spec.gvr, &path, &o) {
-            Ok(sel) => show_pods(&self.env, &path, Some(sel), None),
+            Ok(sel) => self.show_pods(&path, Some(sel), None),
             Err((level, msg)) => vec![Effect::Flash(level, msg)],
         }
     }
@@ -228,10 +234,7 @@ impl Browser {
             k9s_meta: true,
             ..Spec::new(Gvr::new(known::CO), "Containers", true, ns)
         };
-        vec![Effect::Push(Box::new(Self::new(
-            spec,
-            Rc::clone(&self.env),
-        )))]
+        vec![Effect::Push(Box::new(self.child(spec)))]
     }
 
     /// `CronJob.showJobs` : les jobs du namespace dont le cronjob est propriétaire ; le namespace
@@ -245,7 +248,7 @@ impl Browser {
         };
         vec![
             Effect::Cmd(Cmd::UseNamespace(ns.to_owned())),
-            Effect::Push(Box::new(Self::new(spec, Rc::clone(&self.env)))),
+            Effect::Push(Box::new(self.child(spec))),
         ]
     }
 }

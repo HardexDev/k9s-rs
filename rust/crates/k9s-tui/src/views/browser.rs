@@ -16,12 +16,26 @@
 //! YAML (`y`), describe (`d`), suppression (Ctrl-D, avec le dialogue de k9s) et Ctrl-K sur les
 //! pods (`killCmd`). En lecture seule, les actions dangereuses disparaissent (`ClearDanger`).
 //!
-//! Non portés (tickets suivants) : marques (espace…), donc pas de suppression multiple ;
-//! sauvegarde (Ctrl-S), copie (`c`, `n`), edit, plugins et hotkeys.
+//! Marques (`select_table.go:131-215`) : Espace, Ctrl-Espace, Ctrl-\\ ; Ctrl-D et Ctrl-K
+//! agissent sur les objets marqués, ou sur celui du curseur s'il n'y en a pas.
+//!
+//! Logs (`l`, `p`, `LogsExtender`) : pods, deployments, statefulsets, daemonsets, jobs et
+//! services (les pods du sélecteur), conteneurs.
+//!
+//! Edit (`e`, `editCmd`) : `kubectl edit`, lancé au premier plan par le contrôleur.
+//!
+//! Copie (`c` : noms, `n` : namespaces) des objets marqués ou du curseur, par le contrôleur.
+//!
+//! Sauts ([`jump`]) : Shift-J vers le propriétaire, sauts personnalisés de `jumps.yaml` avant
+//! Entrée ; la vue d'un propriétaire ne montre que lui (`SetInstance`).
+//!
+//! Non portés (tickets suivants) : sauvegarde (Ctrl-S), plugins et hotkeys.
 
 mod enter;
+mod jump;
 mod nsctx;
 
+pub use jump::{Jump, OwnerJump, apply_template, target_namespace};
 pub use nsctx::{CONTEXTS_NAME, context_header};
 
 use std::cell::{Cell, RefCell};
@@ -32,6 +46,7 @@ use std::time::{Duration, Instant};
 use jiff::Timestamp;
 use k8s_openapi::apimachinery::pkg::apis::meta::v1::LabelSelector;
 use k9s_cmd::labels::Selector;
+use k9s_config::jumps::CustomJumps;
 use k9s_kube::{
     CLUSTER_SCOPE, Gvr, NOT_NAMESPACED, cleanse_namespace, is_all_namespaces, is_cluster_scoped,
     is_cluster_wide, known, namespaced, print_namespace,
@@ -45,7 +60,7 @@ use ratatui::buffer::Buffer;
 use ratatui::layout::Rect;
 
 use super::details::{DetailKind, DetailRequest};
-use super::dialog::{DeleteDialog, DeleteRequest};
+use super::dialog::{DeleteDialog, DeleteRequest, delete_message};
 use super::ns::NsState;
 use super::source::{DataSource, Fetch, Fetched, Payload, Query};
 use super::table::{Colorer, TableView, Title, title_filter};
@@ -105,6 +120,8 @@ pub struct Spec {
     pub verbs: Option<Vec<String>>,
     /// Pseudo-ressource de k9s (`IsK9sMeta`) : ni YAML ni describe.
     pub k9s_meta: bool,
+    /// `SetInstance` : la seule ligne montrée (`ns/nom`), le propriétaire d'un Shift-J.
+    pub instance: Option<String>,
 }
 
 impl Spec {
@@ -122,6 +139,7 @@ impl Spec {
             fields: None,
             verbs: None,
             k9s_meta: false,
+            instance: None,
         }
     }
 }
@@ -148,8 +166,20 @@ enum Act {
     Details(DetailKind),
     /// Ctrl-D (`deleteCmd`).
     Delete,
+    /// `e` (`editCmd`).
+    Edit,
+    /// `c` (`cpCmd`) : les noms ; `n` (`cpNsCmd`) : les namespaces.
+    Copy(bool),
     /// Ctrl-K sur un pod (`killCmd`).
     Kill,
+    /// Espace (`markCmd`).
+    Mark,
+    /// Ctrl-Espace (`markSpanCmd`).
+    MarkRange,
+    /// Ctrl-\\ (`clearMarksCmd`).
+    ClearMarks,
+    /// Shift-J (`ownerCmd`).
+    JumpOwner,
 }
 
 /// D'où viennent les lignes.
@@ -176,8 +206,11 @@ pub struct Browser {
     pod_renderer: PodRenderer,
     co_renderer: ContainerRenderer,
     table_renderer: TableRenderer,
-    /// Entrée en attente de l'objet de cette ligne ([`DataSource::get`]).
-    pending_enter: Option<String>,
+    /// Lecture d'objet en attente ([`DataSource::get`]) : Entrée, saut ou Shift-J.
+    pending_enter: Option<(jump::Need, String)>,
+    /// Les sauts personnalisés (`CustomJumps`), donnés par le contrôleur, hérités des vues
+    /// filles.
+    jumps: Rc<CustomJumps>,
     /// Le dernier [`NsState`] appliqué (touches des favoris, marques des namespaces).
     ns_seen: Option<NsState>,
     /// La lecture seule appliquée aux actions (`refreshActions`).
@@ -213,14 +246,22 @@ fn browser_actions(namespaced: bool, path: bool) -> KeyActions<Act> {
             Key::Char('O'),
             hidden("Sort Selected Column", Act::SortSelected),
         ),
+        (Key::Char(' '), shared("Mark", Act::Mark)),
+        (Key::Ctrl(' '), shared("Mark Range", Act::MarkRange)),
+        (Key::Ctrl('\\'), shared("Marks Clear", Act::ClearMarks)),
         (Key::Esc, shared("Filter Reset", Act::Reset)),
         (Key::Char('q'), shared("Filter Reset", Act::Reset)),
         (Key::Enter, hidden("View", Act::Enter)),
+        (Key::Char('c'), hidden("Copy", Act::Copy(false))),
         (Key::Ctrl('r'), hidden("Refresh", Act::Refresh)),
     ]
     .into_iter()
     .collect();
     if namespaced && !path {
+        aa.add(
+            Key::Char('n'),
+            KeyAction::new("Copy Namespace", Act::Copy(true), false),
+        );
         aa.add(
             Key::Char('w'),
             KeyAction::new("Warp To Namespace", Act::Warp, true),
@@ -277,10 +318,22 @@ impl Browser {
         let pod_renderer = PodRenderer::new(env.gpu_vendors.clone());
         let co_renderer = ContainerRenderer::new(env.gpu_vendors.clone());
         let mut actions = browser_actions(spec.namespaced, spec.path.is_some());
-        if [known::POD, known::DP, known::CO]
-            .iter()
-            .any(|g| spec.gvr.is(g))
-        {
+        if jump::has_owner_jump(&spec.gvr, spec.k9s_meta) {
+            actions.add(
+                Key::Char('J'),
+                KeyAction::new("Jump Owner", Act::JumpOwner, true),
+            );
+        }
+        let logs = [
+            known::POD,
+            known::DP,
+            known::CO,
+            known::STS,
+            known::DS,
+            known::JOB,
+            known::SVC,
+        ];
+        if logs.iter().any(|g| spec.gvr.is(g)) {
             actions.bulk([
                 (
                     Key::Char('l'),
@@ -308,6 +361,7 @@ impl Browser {
             co_renderer,
             table_renderer: TableRenderer::new(),
             pending_enter: None,
+            jumps: Rc::default(),
             ns_seen: None,
             ro_seen: None,
         };
@@ -317,6 +371,18 @@ impl Browser {
             b.init_ns_view();
         }
         b
+    }
+
+    /// Les sauts personnalisés de la vue (`RefreshCustomJumps`).
+    #[must_use]
+    pub fn with_jumps(mut self, jumps: Rc<CustomJumps>) -> Self {
+        self.jumps = jumps;
+        self
+    }
+
+    /// Une vue fille : même environnement, mêmes sauts.
+    fn child(&self, spec: Spec) -> Self {
+        Self::new(spec, Rc::clone(&self.env)).with_jumps(Rc::clone(&self.jumps))
     }
 
     /// La vue des alias (`view.Alias`) : une ligne par ressource, ses alias triés.
@@ -443,7 +509,15 @@ impl Browser {
         let gvr = self.spec.gvr.clone();
         let now = (self.env.clock)();
         let res = match f.payload {
-            Payload::Objects(oo) => {
+            Payload::Objects(mut oo) => {
+                if let Some(path) = &self.spec.instance {
+                    let (ns, name) = namespaced(path);
+                    oo.retain(|o| {
+                        o.metadata.name.as_deref() == Some(name)
+                            && o.metadata.namespace.as_deref().unwrap_or_default()
+                                == ns.trim_start_matches('-')
+                    });
+                }
                 self.objects = oo;
                 if gvr.is(known::POD) {
                     let inputs = self
@@ -463,6 +537,9 @@ impl Browser {
                         Ok(r) => r,
                         Err(e) => return vec![Effect::Flash(FlashLevel::Err, e)],
                     }
+                } else if let Some(n) = k9s_render::NativeRenderer::for_gvr(&gvr) {
+                    let inputs = self.objects.iter().map(AsRef::as_ref);
+                    self.table.data_mut().render(&n, inputs, now)
                 } else {
                     Err(k9s_render::Error::NoData(gvr.to_string()))
                 }
@@ -472,6 +549,9 @@ impl Browser {
                     && let Some(path) = &self.spec.path
                 {
                     retain_owned(&mut t, namespaced(path).1);
+                }
+                if let Some(path) = &self.spec.instance {
+                    retain_instance(&mut t, path);
                 }
                 self.table.data_mut().render_table(
                     &mut self.table_renderer,
@@ -561,11 +641,16 @@ impl Browser {
 
     /// `LogsExtender.logsCmd` : les logs de l'objet sélectionné (pod, pods d'un deployment, ou
     /// conteneur du pod de la vue).
-    fn logs(&self, prev: bool) -> Vec<Effect> {
+    fn logs(&mut self, prev: bool) -> Vec<Effect> {
         let Some(sel) = self.table.selected_item() else {
             return Vec::new();
         };
         let co = self.spec.gvr.is(known::CO);
+        if !co && !self.spec.gvr.is(known::POD) {
+            let path = sel.to_owned();
+            self.pending_enter = None;
+            return self.workload_logs(&path, prev);
+        }
         let path = if co {
             self.spec.path.as_deref().unwrap_or_default()
         } else {
@@ -583,13 +668,22 @@ impl Browser {
             )];
         };
         let req = if co {
-            Ok(super::logs::LogRequest::for_container(path, &o, sel, prev))
-        } else if self.spec.gvr.is(known::POD) {
-            Ok(super::logs::LogRequest::for_pod(path, &o, prev))
+            super::logs::LogRequest::for_container(path, &o, sel, prev)
         } else {
-            super::logs::LogRequest::for_workload(path, &o, prev)
+            super::logs::LogRequest::for_pod(path, &o, prev)
         };
-        match req {
+        vec![Effect::Cmd(Cmd::Logs(Box::new(req)))]
+    }
+
+    /// `l` / `p` sur un deployment, statefulset, daemonset, job ou service : l'objet entier
+    /// (cache du rendu typé ou source, reprise au tick), puis les pods de son sélecteur.
+    pub(super) fn workload_logs(&mut self, path: &str, prev: bool) -> Vec<Effect> {
+        let o = match self.object(jump::Need::Logs(prev), path) {
+            Ok(o) => o,
+            Err(e) if e.is_empty() => return Vec::new(),
+            Err(e) => return vec![Effect::Flash(FlashLevel::Err, e)],
+        };
+        match super::logs::LogRequest::for_workload(&self.spec.gvr, path, &o, prev) {
             Ok(r) => vec![Effect::Cmd(Cmd::Logs(Box::new(r)))],
             Err(e) => vec![Effect::Flash(FlashLevel::Err, e)],
         }
@@ -628,6 +722,10 @@ impl Browser {
             };
             KeyAction::with_opts(d, a, opts)
         };
+        // `browser.go:667` : `e` si les verbes permettent `patch` ou `update`.
+        if !self.spec.k9s_meta && k9s_kube::can(self.spec.verbs.as_deref(), "edit") {
+            self.actions.add(Key::Char('e'), danger("Edit", Act::Edit));
+        }
         if !self.spec.k9s_meta && k9s_kube::can(self.spec.verbs.as_deref(), "delete") {
             self.actions
                 .add(Key::Ctrl('d'), danger("Delete", Act::Delete));
@@ -652,12 +750,13 @@ impl Browser {
         vec![Effect::Cmd(Cmd::Details(Box::new(req)))]
     }
 
-    /// `deleteCmd` : le dialogue de confirmation ; `killCmd` : tout de suite, `NowGrace` (1 s).
+    /// `deleteCmd` (`browser.go:493`) : le dialogue de confirmation, sur les objets marqués ou
+    /// celui du curseur ; `killCmd` (`pod.go:188`) : tout de suite, `NowGrace` (1 s).
     fn delete(&self, kill: bool) -> Vec<Effect> {
-        let Some(path) = self.table.selected_item() else {
+        let paths = self.table.selected_items();
+        if paths.is_empty() {
             return Vec::new();
-        };
-        let paths = vec![path.to_owned()];
+        }
         if kill {
             let req = DeleteRequest {
                 gvr: self.spec.gvr.clone(),
@@ -668,10 +767,38 @@ impl Browser {
             };
             return req.effects();
         }
-        vec![Effect::Dialog(Box::new(DeleteDialog::new(
+        let msg = delete_message(&self.spec.gvr, &paths, self.table.hidden_marks(&paths));
+        vec![Effect::Dialog(Box::new(DeleteDialog::with_message(
             self.spec.gvr.clone(),
             paths,
+            msg,
         )))]
+    }
+
+    /// `cpCmd` / `cpNsCmd` (`view/table.go:257,284`) : les noms (ou namespaces) des objets
+    /// marqués, ou de celui du curseur, un par ligne.
+    fn copy(&self, ns: bool) -> Vec<Effect> {
+        let paths = self.table.selected_items();
+        if paths.is_empty() {
+            return Vec::new();
+        }
+        let parts: Vec<&str> = paths
+            .iter()
+            .map(|p| {
+                let (n, name) = namespaced(p);
+                if ns { n } else { name }
+            })
+            .collect();
+        let (one, many) = if ns {
+            ("Resource namespace", "resource namespaces")
+        } else {
+            ("Resource name", "resource names")
+        };
+        let msg = match parts.len() {
+            1 => format!("{one} copied to clipboard..."),
+            n => format!("{n} {many} copied to clipboard..."),
+        };
+        vec![Effect::Cmd(Cmd::Copy(parts.join("\n"), msg))]
     }
 
     /// `resetCmd` : un filtre posé est d'abord effacé (et la liste relue si c'était un
@@ -713,6 +840,22 @@ impl Browser {
             Act::Details(kind) => return self.details(kind),
             Act::Delete => return self.delete(false),
             Act::Kill => return self.delete(true),
+            Act::Edit => {
+                if let Some(path) = self.table.selected_item() {
+                    let edit = Cmd::Edit(self.spec.gvr.clone(), path.to_owned());
+                    return vec![Effect::Cmd(edit)];
+                }
+            }
+            Act::Copy(ns) => return self.copy(ns),
+            Act::Mark => self.table.toggle_mark(),
+            Act::MarkRange => self.table.span_mark(),
+            Act::ClearMarks => self.table.clear_marks(),
+            Act::JumpOwner => {
+                if let Some(path) = self.table.selected_item().map(str::to_owned) {
+                    self.pending_enter = None;
+                    return self.jump_owner(&path);
+                }
+            }
         }
         Vec::new()
     }
@@ -770,6 +913,16 @@ impl View for Browser {
         true
     }
 
+    fn selected_items(&self) -> Vec<String> {
+        self.table.selected_items()
+    }
+
+    fn delete_marks(&mut self, paths: &[String]) {
+        for p in paths {
+            self.table.delete_mark(p);
+        }
+    }
+
     /// Le filtre change à chaque frappe ; un sélecteur de labels valide part dans la requête
     /// (`BufferCompleted` en Go ne le fait qu'à la validation).
     fn set_filter(&mut self, filter: &str) {
@@ -824,6 +977,18 @@ impl View for Browser {
             }
         }
     }
+}
+
+/// `SetInstance` : seule reste la ligne de `path` (`model.Table.list` fait un `Get`).
+fn retain_instance(t: &mut k9s_kube::Table, path: &str) {
+    let (ns, name) = namespaced(path);
+    let ns = ns.trim_start_matches('-');
+    t.rows.retain(|r| {
+        r.object.as_ref().is_some_and(|o| {
+            o.metadata.name.as_deref() == Some(name)
+                && o.metadata.namespace.as_deref().unwrap_or_default() == ns
+        })
+    });
 }
 
 /// `Job.List` sous un cronjob : seuls restent les jobs dont un propriétaire s'appelle `owner`.

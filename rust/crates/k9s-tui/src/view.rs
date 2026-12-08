@@ -60,6 +60,14 @@ pub trait View {
     fn full_screen(&self) -> bool {
         false
     }
+
+    /// `GetSelectedItems` : les objets marqués, sinon celui du curseur.
+    fn selected_items(&self) -> Vec<String> {
+        Vec::new()
+    }
+
+    /// `DeleteMark` : des objets supprimés perdent leur marque.
+    fn delete_marks(&mut self, _paths: &[String]) {}
 }
 
 /// Une boîte de dialogue modale (`Pages.AddPage` d'un `ModalForm`) : tant qu'elle est ouverte,
@@ -70,6 +78,16 @@ pub trait Dialog {
 
     /// Traite une touche ; `Some` ferme la boîte et applique ses effets.
     fn handle_key(&mut self, key: Key) -> Option<Vec<Effect>>;
+
+    /// Titre du cadre (`<Delete>`, `<error>`…).
+    fn title(&self) -> &str {
+        ""
+    }
+
+    /// Texte affiché au-dessus du formulaire.
+    fn message(&self) -> &str {
+        ""
+    }
 }
 
 /// Réponse d'une vue à une touche.

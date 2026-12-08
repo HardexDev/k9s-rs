@@ -120,6 +120,8 @@ impl Browser {
     pub(super) fn fav_ns(&mut self, ns: &str) -> Vec<Effect> {
         let clean = cleanse_namespace(ns).to_owned();
         if self.table.namespace() != clean {
+            // `setNamespace` : les marques ne survivent pas au changement de namespace.
+            self.table.clear_marks();
             ns.clone_into(&mut self.spec.ns);
             self.table.data_mut().reset(&clean);
             self.objects.clear();

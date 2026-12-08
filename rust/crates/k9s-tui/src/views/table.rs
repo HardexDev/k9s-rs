@@ -9,11 +9,12 @@
 //! l'autre (tview garde l'indice de ligne) ; si la ligne disparaît, il garde son indice.
 
 use std::cell::Cell;
+use std::collections::BTreeSet;
 
-use k9s_kube::{Gvr, is_cluster_wide};
+use k9s_kube::{Gvr, is_cluster_wide, known};
 use k9s_render::{
-    Align, ContainerRenderer, FilterOpts, Header, HeaderColumn, PodRenderer, Renderer, RowEvent,
-    RowStyle, SortColumn, TableData, default_colorer,
+    Align, ContainerRenderer, FilterOpts, Header, HeaderColumn, NativeRenderer, PodRenderer,
+    Renderer, RowEvent, RowStyle, SortColumn, TableData, default_colorer,
 };
 use ratatui::buffer::Buffer;
 use ratatui::layout::{Alignment, Rect};
@@ -31,6 +32,8 @@ const DESC_INDICATOR: &str = "↓";
 const ASC_INDICATOR: &str = "↑";
 /// `maxTruncate` : longueur maximale du filtre dans le titre.
 const MAX_TRUNCATE: usize = 50;
+/// `faultsFilter` de la vue des événements (`view/event.go`) : Ctrl-Z n'y garde que ces lignes.
+pub const FAULTS_FILTER: &str = "Warning|Error";
 
 /// Le colorer des lignes (`ColorerFunc` du renderer de la ressource).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -43,6 +46,8 @@ pub enum Colorer {
     Container,
     /// `render.Context` : le contexte courant (`(*)`) en évidence.
     Context,
+    /// Le colorer d'un renderer natif (deployments, namespaces, volumes…).
+    Native(NativeRenderer),
 }
 
 impl Colorer {
@@ -51,6 +56,7 @@ impl Colorer {
             Self::Default => default_colorer(ns, h, re),
             Self::Pod => PodRenderer::default().color(ns, h, re),
             Self::Container => ContainerRenderer::default().color(ns, h, re),
+            Self::Native(n) => n.color(ns, h, re),
             Self::Context => {
                 let c = default_colorer(ns, h, re);
                 let name = re.row.fields.first().map_or("", |f| f.trim());
@@ -81,6 +87,8 @@ pub struct TableView {
     ns_marks: Option<NsState>,
     cursor: usize,
     selected: Option<String>,
+    /// Les objets marqués (`SelectTable.marks`).
+    marks: BTreeSet<String>,
     /// Largeur de chaque colonne de l'en-tête (masquées comprises), avant expansion.
     widths: Vec<usize>,
     offset: Cell<usize>,
@@ -88,15 +96,26 @@ pub struct TableView {
 }
 
 impl TableView {
-    /// Tableau vide de `gvr` dans `ns`.
+    /// Tableau vide de `gvr` dans `ns`. Le colorer par défaut cède la place à celui du renderer
+    /// natif de `gvr` s'il y en a un ; les événements sont triés par `LAST SEEN` décroissant
+    /// (`NewEvent`).
     #[must_use]
     pub fn new(gvr: Gvr, ns: &str, colorer: Colorer) -> Self {
+        let colorer = match (colorer, NativeRenderer::for_gvr(&gvr)) {
+            (Colorer::Default, Some(n)) => Colorer::Native(n),
+            (c, _) => c,
+        };
+        let sort = if gvr.is(known::EV) {
+            SortColumn::new("LAST SEEN", false)
+        } else {
+            SortColumn::new("", true)
+        };
         let mut data = TableData::new(gvr);
         data.reset(ns);
         Self {
             shown: data.clone(),
             data,
-            sort: SortColumn::new("", true),
+            sort,
             manual_sort: false,
             selected_col: 0,
             wide: false,
@@ -107,6 +126,7 @@ impl TableView {
             ns_marks: None,
             cursor: 0,
             selected: None,
+            marks: BTreeSet::new(),
             widths: Vec::new(),
             offset: Cell::new(0),
             page: Cell::new(1),
@@ -192,6 +212,81 @@ impl TableView {
     #[must_use]
     pub fn selected_item(&self) -> Option<&str> {
         self.shown.row_at(self.cursor).map(|re| re.row.id.as_str())
+    }
+
+    /// `GetSelectedItems` : les objets marqués (triés ; Go les rend dans le désordre d'un
+    /// ensemble), sinon celui du curseur.
+    #[must_use]
+    pub fn selected_items(&self) -> Vec<String> {
+        if self.marks.is_empty() {
+            return self
+                .selected_item()
+                .map(str::to_owned)
+                .into_iter()
+                .collect();
+        }
+        self.marks.iter().cloned().collect()
+    }
+
+    /// `IsMarked`.
+    #[must_use]
+    pub fn is_marked(&self, id: &str) -> bool {
+        self.marks.contains(id)
+    }
+
+    /// `ToggleMark` (Espace).
+    pub fn toggle_mark(&mut self) {
+        let Some(sel) = self.selected_item().map(str::to_owned) else {
+            return;
+        };
+        if !self.marks.remove(&sel) {
+            self.marks.insert(sel);
+        }
+    }
+
+    /// `SpanMark` (Ctrl-Espace) : marque de la marque précédente jusqu'au curseur ; sans marque
+    /// avant, de la ligne après le curseur jusqu'à la marque suivante (le curseur reste non
+    /// marqué, comme en Go).
+    pub fn span_mark(&mut self) {
+        let id = |i: usize| self.shown.row_at(i).map(|re| re.row.id.clone());
+        let cur = self.cursor;
+        let back = (0..cur)
+            .rev()
+            .find(|&i| id(i).is_some_and(|x| self.marks.contains(&x)));
+        let (from, to) = match back {
+            Some(p) => (p + 1, cur),
+            None => {
+                let Some(next) = (cur..self.shown.row_count())
+                    .find(|&i| id(i).is_some_and(|x| self.marks.contains(&x)))
+                else {
+                    return;
+                };
+                (cur + 1, next)
+            }
+        };
+        let ids: Vec<String> = (from..=to).filter_map(id).collect();
+        self.marks.extend(ids);
+    }
+
+    /// `ClearMarks` (Ctrl-\, changement de namespace).
+    pub fn clear_marks(&mut self) {
+        self.marks.clear();
+    }
+
+    /// `DeleteMark`.
+    pub fn delete_mark(&mut self, id: &str) {
+        self.marks.remove(id);
+    }
+
+    /// `countHiddenMarks` : les marques que le filtre `/` cache.
+    #[must_use]
+    pub fn hidden_marks(&self, ids: &[String]) -> usize {
+        if self.filter.is_empty() {
+            return 0;
+        }
+        ids.iter()
+            .filter(|id| self.shown.row_events().find_index(id).is_none())
+            .count()
     }
 
     /// Nombre de lignes affichées.
@@ -319,7 +414,19 @@ impl TableView {
     }
 
     /// `ToggleToast`.
+    ///
+    /// Sur les événements, Ctrl-Z bascule plutôt le filtre [`FAULTS_FILTER`]
+    /// (`Event.toggleFaults`) ; le flash du Go n'est pas porté.
     pub fn toggle_toast(&mut self) {
+        if self.data.gvr().is(known::EV) {
+            let f = if self.filter == FAULTS_FILTER {
+                ""
+            } else {
+                FAULTS_FILTER
+            };
+            self.set_filter(f);
+            return;
+        }
         self.toast = !self.toast;
         self.refresh();
     }
@@ -528,7 +635,12 @@ impl TableView {
         let ns = self.data.namespace();
         for (r, re) in self.shown.rows().enumerate().skip(off).take(rows) {
             let y = inner.y + 1 + u16::try_from(r - off).unwrap_or(u16::MAX);
-            let row_color = theme.row_color(self.colorer.style(ns, h, re));
+            // `buildRow` : une ligne marquée prend `markColor`.
+            let row_color = if self.marks.contains(&re.row.id) {
+                color(&tbl.mark_color)
+            } else {
+                theme.row_color(self.colorer.style(ns, h, re))
+            };
             let selected = r == self.cursor;
             let style = if selected {
                 Style::new()

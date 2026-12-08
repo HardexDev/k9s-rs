@@ -4,7 +4,7 @@
 
 use std::collections::BTreeMap;
 
-use k9s_kube::namespaced;
+use k9s_kube::{Gvr, known, namespaced};
 use kube::core::DynamicObject;
 use serde_json::Value;
 
@@ -280,32 +280,66 @@ impl LogRequest {
         }
     }
 
-    /// `Deploy.logOptions` + `Deployment.TailLogs` : les logs des pods du sélecteur.
+    /// Les logs des pods du sélecteur d'un deployment, statefulset, daemonset ou job
+    /// (`logOptions` de `dp.go`, `sts.go`, `ds.go`, `job.go` : `podLogOptions` sur le gabarit de
+    /// pod, puis `TailLogs` sur `matchLabels`) ou d'un service (`LogsExtender` sans options :
+    /// `buildLogOpts`, tous les conteneurs ; `Service.TailLogs` sur `spec.selector`).
     ///
     /// # Errors
-    /// Pas de `matchLabels` (`no valid selector found on deployment`).
-    pub fn for_workload(fqn: &str, obj: &DynamicObject, prev: bool) -> Result<Self, String> {
+    /// Pas de sélecteur : le message de `TailLogs` de la ressource.
+    pub fn for_workload(
+        gvr: &Gvr,
+        fqn: &str,
+        obj: &DynamicObject,
+        prev: bool,
+    ) -> Result<Self, String> {
         let spec = obj.data.get("spec").unwrap_or(&Value::Null);
-        let template = spec
-            .get("template")
-            .and_then(|t| t.get("spec"))
-            .unwrap_or(&Value::Null);
-        let cc = Containers::from_spec(obj.metadata.annotations.as_ref(), template);
-        let labels: BTreeMap<String, String> = spec
-            .get("selector")
-            .and_then(|s| s.get("matchLabels"))
+        let svc = gvr.is(known::SVC);
+        let sel = spec.get("selector");
+        let sel = if svc {
+            sel
+        } else {
+            sel.and_then(|s| s.get("matchLabels"))
+        };
+        let labels: BTreeMap<String, String> = sel
             .and_then(|m| serde_json::from_value(m.clone()).ok())
             .unwrap_or_default();
         if labels.is_empty() {
-            return Err(format!("no valid selector found on deployment: {fqn}"));
+            return Err(if svc {
+                format!("no valid selector found on Service {fqn}")
+            } else if gvr.is(known::STS) {
+                format!("no valid selector found on statefulset: {fqn}")
+            } else if gvr.is(known::DS) {
+                format!("no valid selector found on daemonset {fqn:?}")
+            } else if gvr.is(known::JOB) {
+                format!("no valid selector found for job: {fqn}")
+            } else {
+                format!("no valid selector found on deployment: {fqn}")
+            });
         }
+        let opts = if svc {
+            LogOptions {
+                path: fqn.to_owned(),
+                previous: prev,
+                since_seconds: -1,
+                all_containers: true,
+                ..LogOptions::default()
+            }
+        } else {
+            let template = spec
+                .get("template")
+                .and_then(|t| t.get("spec"))
+                .unwrap_or(&Value::Null);
+            let cc = Containers::from_spec(obj.metadata.annotations.as_ref(), template);
+            pod_log_options(fqn, &cc, prev)
+        };
         let selector = labels
             .iter()
             .map(|(k, v)| format!("{k}={v}"))
             .collect::<Vec<_>>()
             .join(",");
         Ok(Self {
-            opts: pod_log_options(fqn, &cc, prev),
+            opts,
             target: LogTarget::Pods { selector },
         })
     }
@@ -465,7 +499,8 @@ mod tests {
             },
         }))
         .expect("dp");
-        let r = LogRequest::for_workload("ns/d", &dp, false).expect("request");
+        let r =
+            LogRequest::for_workload(&Gvr::new(known::DP), "ns/d", &dp, false).expect("request");
         assert_eq!(
             r.target,
             LogTarget::Pods {
@@ -481,6 +516,6 @@ mod tests {
         assert_eq!((item.pod.as_str(), item.container.as_str()), ("d-123", "a"));
 
         let bare = pod(&[], serde_json::json!({}));
-        assert!(LogRequest::for_workload("ns/d", &bare, false).is_err());
+        assert!(LogRequest::for_workload(&Gvr::new(known::DP), "ns/d", &bare, false).is_err());
     }
 }

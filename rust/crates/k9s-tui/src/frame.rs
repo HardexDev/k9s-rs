@@ -145,11 +145,12 @@ pub fn render(state: &AppState, area: Rect, buf: &mut Buffer) {
     if let Some(v) = state.stack.top() {
         v.render(l.content, buf, theme);
     }
-    if let Some(d) = state.dialog() {
-        d.render(l.content, buf, theme);
-    }
     if let Some(r) = l.crumbs {
         Crumbs::new(&state.stack.crumbs(), theme).render(r, buf);
     }
     Flash::new(state.flash().message(), state.ui.no_icons).render(l.flash, buf);
+    // `Pages.AddPage(dialog)` : la boîte est centrée dans l'écran, par-dessus tout.
+    if let Some(d) = state.dialog() {
+        d.render(area, buf, theme);
+    }
 }

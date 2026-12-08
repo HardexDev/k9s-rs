@@ -7,7 +7,7 @@ use std::rc::Rc;
 use k9s_cmd::Interpreter;
 use k9s_kube::known;
 use k9s_render::Row;
-use k9s_tui::views::{Browser, BrowserEnv, Help, NsState, Spec};
+use k9s_tui::views::{Browser, BrowserEnv, ErrorDialog, Help, Jump, NsState, OwnerJump, Spec};
 use k9s_tui::{AppState, Cmd, HELP_NAME, View};
 
 use crate::command::{Action, Commands, active_view_line, alias_header};
@@ -48,7 +48,7 @@ impl<S: Session> Controller<S> {
         match c {
             Cmd::Command(l) => self.goto(st, &l, true),
             Cmd::Replay(l) => self.goto(st, &l, false),
-            Cmd::Push(l) => self.report(st, &l, |me, st| me.run_in(st, &l, false, true)),
+            Cmd::Push(l) => self.report(st, &l, |me, st| me.run_in(st, &l, false, true, None)),
             Cmd::UseContext(name) => self.use_context(st, &name),
             Cmd::UseNamespace(ns) => self.use_namespace(st, &ns),
             Cmd::Persist => match self.session.save() {
@@ -59,9 +59,99 @@ impl<S: Session> Controller<S> {
             Cmd::Logs(req) => self.open_logs(st, *req),
             Cmd::Details(req) => self.open_details(st, *req),
             Cmd::Delete(req) => self.delete(st, &req),
+            Cmd::Edit(gvr, path) => self.edit(st, &gvr, &path),
+            Cmd::Copy(text, done) => match self.session.copy(&text) {
+                Ok(()) => st.flash_mut().info(done),
+                Err(e) => st.flash_mut().err(e),
+            },
+            Cmd::Jump(j) => self.jump(st, *j),
+            Cmd::JumpOwner(o) => self.jump_owner(st, &o),
             Cmd::Quit | Cmd::Handover(_) => {}
         }
         self.sync_read_only(st);
+    }
+
+    /// `editRes` (`browser.go:558`) : `kubectl edit` au premier plan, jamais en lecture seule.
+    fn edit(&mut self, st: &mut AppState, gvr: &k9s_kube::Gvr, path: &str) {
+        if self.session.read_only() {
+            st.flash_mut().err("edit is disabled in read-only mode");
+            return;
+        }
+        let (flags, ctx) = self.session.kubectl_target();
+        let env = self.session.env();
+        let child = crate::exec::edit_command(&flags, &ctx, gvr, path, &env);
+        st.post(Cmd::Handover(child));
+    }
+
+    /// Un navigateur avec les sauts personnalisés du moment (`RefreshCustomJumps` de
+    /// `Table.Init`).
+    fn browser(&mut self, spec: Spec) -> Browser {
+        Browser::new(spec, Rc::clone(&self.env)).with_jumps(Rc::new(self.session.custom_jumps()))
+    }
+
+    /// `customJump` (`custom_jump.go`), la cible calculée par le navigateur : le namespace
+    /// cible devient l'actif (sauf tous et hors namespace), puis la vue est empilée (`inject`).
+    fn jump(&mut self, st: &mut AppState, j: Jump) {
+        let gvr = j.gvr.to_string();
+        let Some(meta) = self.commands.metas.get(&gvr).cloned() else {
+            st.flash_mut().err(format!(
+                "Custom jump failed: failed to inject target view: no resource meta defined for\n {gvr:?}"
+            ));
+            return;
+        };
+        if !j.ns.is_empty()
+            && j.ns != k9s_kube::CLUSTER_SCOPE
+            && let Err(e) = self.session.set_active_namespace(&j.ns)
+        {
+            tracing::error!(error = %e, "Unable to set active namespace during custom jump");
+        }
+        let ns = self.session.active_namespace();
+        let spec = Spec {
+            labels: j.labels,
+            fields: j.fields,
+            verbs: meta.verbs.clone(),
+            k9s_meta: meta.is_k9s(),
+            ..Spec::new(j.gvr, &meta.kind, meta.namespaced, &ns)
+        };
+        let b = self.browser(spec);
+        st.push_view(Box::new(b));
+        self.sync_ns();
+    }
+
+    /// `jumpOwner` (`owner_extender.go:101`) : le GVR du propriétaire (`GVK2GVR`), puis
+    /// `gotoResource(gvr, fqn, false, true)` sur cet objet seul.
+    fn jump_owner(&mut self, st: &mut AppState, o: &OwnerJump) {
+        let (group, version) = o
+            .api_version
+            .split_once('/')
+            .unwrap_or(("", o.api_version.as_str()));
+        let found = self.commands.metas.gvrs().find_map(|g| {
+            let meta = self.commands.metas.get(g)?;
+            let gvr = k9s_kube::Gvr::new(g);
+            (gvr.g() == group && gvr.v() == version && meta.kind == o.kind)
+                .then(|| (g.to_owned(), meta.namespaced))
+        });
+        let Some((gvr, namespaced)) = found else {
+            let e = format!("unsupported GVK: {}/{}", o.api_version, o.kind);
+            tracing::warn!(error = %e, "Unable to jump to owner of resource");
+            if !o.quiet {
+                st.flash_mut().warn(format!("Unable to jump owner: {e}"));
+            }
+            return;
+        };
+        let ns = if namespaced {
+            o.ns.as_str()
+        } else {
+            k9s_kube::CLUSTER_SCOPE
+        };
+        let fqn = if ns.is_empty() {
+            o.name.clone()
+        } else {
+            format!("{ns}/{}", o.name)
+        };
+        self.report(st, &gvr, |me, st| {
+            me.run_in(st, &gvr, false, true, Some(fqn))
+        });
     }
 
     /// `Config.IsReadOnly` peut changer avec le contexte : en-tête et navigateurs suivent.
@@ -71,7 +161,7 @@ impl<S: Session> Controller<S> {
         self.env.read_only.set(ro);
     }
 
-    /// `gotoResource` : une erreur part en flash (le Go ouvre une boîte de dialogue).
+    /// `gotoResource` (`app.go:790`) : une erreur ouvre la boîte d'erreur (`ShowError`).
     pub fn goto(&mut self, st: &mut AppState, line: &str, push: bool) {
         self.report(st, line, |me, st| me.run(st, line, push));
     }
@@ -84,7 +174,7 @@ impl<S: Session> Controller<S> {
     ) {
         if let Err(e) = f(self, st) {
             tracing::warn!(line, error = %e, "Command failed");
-            st.flash_mut().err(e);
+            st.open_dialog(Box::new(ErrorDialog::new(&e)));
         }
     }
 
@@ -93,16 +183,18 @@ impl<S: Session> Controller<S> {
     /// # Errors
     /// Le message à afficher.
     pub fn run(&mut self, st: &mut AppState, line: &str, push: bool) -> Result<(), String> {
-        self.run_in(st, line, true, push)
+        self.run_in(st, line, true, push, None)
     }
 
-    /// `Command.run` : `clear` vide la pile et retient la vue active (`clearStack`).
+    /// `Command.run` : `clear` vide la pile et retient la vue active (`clearStack`) ;
+    /// `instance` ne montre que cet objet (`SetInstance`).
     fn run_in(
         &mut self,
         st: &mut AppState,
         line: &str,
         clear: bool,
         push: bool,
+        instance: Option<String>,
     ) -> Result<(), String> {
         let ns = self.session.active_namespace();
         match self.commands.interpret(line, &ns)? {
@@ -133,7 +225,14 @@ impl<S: Session> Controller<S> {
                     st.cmd_history.push(line.trim());
                 }
             }
-            Action::UseContext(name) => self.switch_context(st, &name, None)?,
+            Action::UseContext(name) => {
+                // `specialCmd` : l'erreur de `contextCmd` part en flash.
+                if let Err(e) = self.switch_context(st, &name, None) {
+                    st.flash_mut().err(e);
+                }
+            }
+            Action::Cow(msg) => st.open_dialog(Box::new(ErrorDialog::new(&msg))),
+            Action::Flash(msg) => st.flash_mut().err(msg),
             Action::Browse(b) => {
                 // `@contexte` : changement de contexte d'abord, puis la ligne est relue dans le
                 // nouveau contexte (alias et namespace actif ont changé).
@@ -141,7 +240,7 @@ impl<S: Session> Controller<S> {
                     && ctx != self.session.active_context()
                 {
                     self.switch_context(st, ctx, b.ns_arg.as_deref())?;
-                    return self.run_in(st, line, clear, push);
+                    return self.run_in(st, line, clear, push, instance);
                 }
                 if let Some(ns) = &b.switch_ns {
                     let ns = if ns == k9s_kube::CLUSTER_SCOPE {
@@ -155,7 +254,9 @@ impl<S: Session> Controller<S> {
                     self.session.set_active_view(&active_view_line(&b.line));
                     st.stack.clear();
                 }
-                st.push_view(Box::new(Browser::new(b.spec, Rc::clone(&self.env))));
+                let spec = Spec { instance, ..b.spec };
+                let v = self.browser(spec);
+                st.push_view(Box::new(v));
                 if push {
                     st.cmd_history.push(&b.line);
                 }
@@ -308,7 +409,8 @@ impl<S: Session> Controller<S> {
                 let ns = self.session.active_namespace();
                 let spec = Spec::new(k9s_kube::Gvr::new(known::POD), "Pod", true, &ns);
                 st.stack.clear();
-                st.push_view(Box::new(Browser::new(spec, Rc::clone(&self.env))));
+                let v = self.browser(spec);
+                st.push_view(Box::new(v));
             }
         }
     }
@@ -343,9 +445,18 @@ mod tests {
         /// Les changements de contexte : `(nom, namespace de la ligne)`.
         switches: Vec<(String, Option<String>)>,
         commands: Commands,
+        /// Le presse-papier : ce qui y a été copié.
+        clipboard: Vec<String>,
     }
 
     impl Session for FakeSession {
+        fn copy(&mut self, text: &str) -> Result<(), String> {
+            if text == "boom" {
+                return Err(crate::clipboard::MISSING.to_owned());
+            }
+            self.clipboard.push(text.to_owned());
+            Ok(())
+        }
         fn read_only(&mut self) -> bool {
             self.read_only
         }
@@ -583,10 +694,44 @@ mod tests {
 
         type_cmd(&mut c, &mut st, "nope");
         assert_eq!(
-            st.flash().message(),
-            Some((FlashLevel::Err, "`nope` command not found"))
+            dialog(&st),
+            Some(("<error>", "< Ruroh? `nope` command not found >"))
         );
         assert_eq!(crumbs(&st), ["Node"], "erreur : la vue reste");
+        key(&mut c, &mut st, Key::Enter);
+        assert!(st.dialog().is_none(), "Dismiss");
+    }
+
+    /// Titre et première ligne de la boîte ouverte.
+    fn dialog(st: &AppState) -> Option<(&str, &str)> {
+        st.dialog()
+            .map(|d| (d.title(), d.message().lines().next().unwrap_or_default()))
+    }
+
+    #[test]
+    fn erreurs_de_commande_en_boite_ou_en_flash() {
+        let mut c = controller("v1/pods");
+        let mut st = AppState::default();
+        c.start(&mut st, true);
+        type_cmd(&mut c, &mut st, "cow moo");
+        assert_eq!(dialog(&st), Some(("<error>", "< Ruroh? moo >")));
+        key(&mut c, &mut st, Key::Esc);
+        assert!(st.dialog().is_none());
+
+        type_cmd(&mut c, &mut st, "cow");
+        assert!(st.dialog().is_none());
+        assert_eq!(
+            st.flash().message(),
+            Some((FlashLevel::Err, "Invalid command. Use `cow xxx`"))
+        );
+        type_cmd(&mut c, &mut st, "xray po");
+        assert!(st.dialog().is_none(), "commande spéciale : flash");
+        // Entrée sur un namespace inconnu de la vue (`gotoResource`) : la boîte.
+        c.on_cmd(&mut st, Cmd::Push("nope".to_owned()));
+        assert_eq!(
+            dialog(&st),
+            Some(("<error>", "< Ruroh? `nope` command not found >"))
+        );
     }
 
     #[test]
@@ -809,6 +954,135 @@ mod tests {
         type_cmd(&mut c, &mut st, "nope @prod");
         assert_eq!(c.session.switches.len(), 1);
         assert_eq!(c.session.context, "dev");
+    }
+
+    #[test]
+    fn edit_rend_la_main_a_kubectl() {
+        let mut c = controller("v1/pods");
+        let mut st = AppState::default();
+        c.start(&mut st, true);
+        let pods = k9s_kube::Gvr::new(known::POD);
+        c.on_cmd(&mut st, Cmd::Edit(pods.clone(), "default/api".to_owned()));
+        let posted = st.take_posted();
+        let [Cmd::Handover(child)] = posted.as_slice() else {
+            panic!("{posted:?}")
+        };
+        assert_eq!(child.program, "kubectl");
+        assert_eq!(
+            child.args,
+            ["edit", "--context", "prod", "pods/api", "-n", "default"]
+        );
+        assert!(
+            child.env.is_empty(),
+            "environnement vide : pas de KUBE_EDITOR"
+        );
+
+        c.session.read_only = true;
+        c.on_cmd(&mut st, Cmd::Edit(pods, "default/api".to_owned()));
+        assert!(st.take_posted().is_empty());
+        assert_eq!(
+            st.flash().message(),
+            Some((FlashLevel::Err, "edit is disabled in read-only mode"))
+        );
+    }
+
+    #[test]
+    fn saut_vers_le_proprietaire() {
+        let mut c = controller("v1/pods");
+        let mut st = AppState::default();
+        c.start(&mut st, true);
+        let owner = |api: &str, kind: &str, quiet| {
+            Cmd::JumpOwner(Box::new(OwnerJump {
+                ns: "default".to_owned(),
+                api_version: api.to_owned(),
+                kind: kind.to_owned(),
+                name: "web".to_owned(),
+                quiet,
+            }))
+        };
+        c.on_cmd(&mut st, owner("apps/v1", "Deployment", false));
+        assert_eq!(st.stack.len(), 2, "sans vider la pile");
+        let top = st.stack.top().expect("vue");
+        assert!(
+            top.title().contains("deployments(default)"),
+            "{}",
+            top.title()
+        );
+        assert_eq!(
+            st.cmd_history.list().last().map(String::as_str),
+            Some("apps/v1/deployments default"),
+            "historique, namespace ajouté par `SwitchNS` comme en Go"
+        );
+
+        c.on_cmd(&mut st, owner("v1", "Node", false));
+        assert_eq!(st.stack.len(), 3);
+        assert_eq!(st.stack.top().expect("vue").name(), "Node");
+
+        c.on_cmd(&mut st, owner("foo/v1", "Bar", false));
+        assert_eq!(
+            st.flash().message(),
+            Some((
+                FlashLevel::Warn,
+                "Unable to jump owner: unsupported GVK: foo/v1/Bar"
+            ))
+        );
+        st.flash_mut().clear();
+        c.on_cmd(&mut st, owner("foo/v1", "Bar", true));
+        assert_eq!(
+            st.flash().message(),
+            None,
+            "choix de la liste : erreur perdue"
+        );
+        assert_eq!(st.stack.len(), 3);
+    }
+
+    #[test]
+    fn saut_personnalise_par_le_controleur() {
+        let mut c = controller("v1/pods");
+        let mut st = AppState::default();
+        c.start(&mut st, true);
+        let jump = |gvr: &str, ns: &str| {
+            Cmd::Jump(Box::new(Jump {
+                gvr: k9s_kube::Gvr::new(gvr),
+                ns: ns.to_owned(),
+                labels: k9s_cmd::labels::Selector::parse("app=web").ok(),
+                fields: Some("spec.nodeName=n1".to_owned()),
+            }))
+        };
+        c.on_cmd(&mut st, jump("apps/v1/deployments", "team"));
+        assert_eq!(c.session.ns, "team", "le namespace cible devient l'actif");
+        assert_eq!(st.stack.len(), 2);
+        let title = st.stack.top().expect("vue").title();
+        assert!(title.contains("deployments(team)"), "{title}");
+        assert!(title.contains("app=web"), "{title}");
+
+        c.on_cmd(&mut st, jump("v1/pods", ""));
+        assert_eq!(c.session.ns, "team", "tous : namespace actif inchangé");
+        assert_eq!(st.stack.len(), 3);
+
+        c.on_cmd(&mut st, jump("v1/nope", "x"));
+        assert_eq!(
+            st.flash().message(),
+            Some((
+                FlashLevel::Err,
+                "Custom jump failed: failed to inject target view: no resource meta defined for\n \"v1/nope\""
+            ))
+        );
+        assert_eq!(st.stack.len(), 3);
+    }
+
+    #[test]
+    fn copie_par_le_controleur() {
+        let mut c = controller("v1/pods");
+        let mut st = AppState::default();
+        c.on_cmd(&mut st, Cmd::Copy("a\nb".to_owned(), "2 copied".to_owned()));
+        assert_eq!(c.session.clipboard, ["a\nb"]);
+        assert_eq!(st.flash().message(), Some((FlashLevel::Info, "2 copied")));
+        c.on_cmd(&mut st, Cmd::Copy("boom".to_owned(), "copied".to_owned()));
+        assert_eq!(
+            st.flash().message(),
+            Some((FlashLevel::Err, crate::clipboard::MISSING))
+        );
     }
 
     /// Note les suppressions demandées.

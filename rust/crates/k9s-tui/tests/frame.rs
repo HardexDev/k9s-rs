@@ -483,3 +483,28 @@ fn couleurs_par_defaut_du_terminal() {
     let b = draw(&s);
     assert_eq!(b[(0, 0)].bg, Color::Reset);
 }
+
+#[test]
+fn boite_d_erreur_par_dessus_tout() {
+    let (mut s, _) = state();
+    s.flash_mut().info("sous la boîte");
+    s.open_dialog(Box::new(k9s_tui::views::ErrorDialog::new("boom")));
+    let buf = draw(&s);
+    // 120 × 20 : cadre de 44 × 12, centré dans l'écran (pas dans la zone des vues).
+    let (x, y) = find(&buf, "<error>");
+    assert_eq!(y, 4);
+    assert_eq!(buf[(38, y)].symbol(), "┌");
+    assert!(x > 38);
+    let (_, by) = find(&buf, "< Ruroh? boom >");
+    assert_eq!(by, y + 2);
+    assert_eq!(
+        buf[find(&buf, "Dismiss")].bg,
+        named("dodgerblue"),
+        "bouton qui a le focus"
+    );
+    // La boîte prend les touches, sauf Ctrl-C.
+    assert!(update(&mut s, Msg::Key(Key::Char(':'))).is_empty());
+    assert!(!s.in_cmd_mode());
+    assert!(update(&mut s, Msg::Key(Key::Enter)).is_empty());
+    assert!(s.dialog().is_none());
+}

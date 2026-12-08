@@ -4,8 +4,10 @@
 pub mod app;
 pub mod boot;
 pub mod cli;
+pub mod clipboard;
 pub mod command;
 pub mod details;
+pub mod exec;
 pub mod logs;
 pub mod meta;
 pub mod session;

@@ -196,13 +196,20 @@ fn read_loop<M, S: EventSource>(
     }
 }
 
-/// Commande lancée au premier plan à la place de la TUI.
-#[derive(Debug, Clone, PartialEq, Eq)]
+/// Commande lancée au premier plan à la place de la TUI (`shellOpts` de `view/exec.go`).
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct ChildCommand {
     /// Programme (cherché dans le `PATH`).
     pub program: String,
     /// Arguments, passés tels quels.
     pub args: Vec<String>,
+    /// Variables ajoutées à l'environnement hérité (`cmd.Env`, `KUBE_EDITOR` de l'edit).
+    pub env: Vec<(String, String)>,
+    /// Efface l'écran avant (`shellOpts.clear`, `clearScreen`).
+    pub clear: bool,
+    /// Préfixe du flash d'erreur quand l'enfant échoue (`Edit command failed`) ; `None` : un
+    /// code de sortie non nul ne s'affiche pas.
+    pub failure: Option<String>,
 }
 
 impl ChildCommand {
@@ -214,7 +221,30 @@ impl ChildCommand {
         Self {
             program: program.into(),
             args: args.into_iter().map(Into::into).collect(),
+            ..Self::default()
         }
+    }
+
+    /// Le flash d'erreur d'un passage de main terminé (`runK` puis `editRes`) : l'enfant
+    /// introuvable, ou sorti en erreur (`command failed. Check k9s logs: exit status N`). Un
+    /// enfant tué par un signal ne compte pas comme une erreur (`!ex.Exited()`).
+    #[must_use]
+    pub fn failure_message(&self, res: &Result<HandoverReport, TerminalError>) -> Option<String> {
+        let err = match res {
+            Ok(r) => {
+                let code = r.status.code()?;
+                if code == 0 {
+                    return None;
+                }
+                format!("command failed. Check k9s logs: exit status {code}")
+            }
+            Err(e) => e.to_string(),
+        };
+        Some(match &self.failure {
+            Some(p) => format!("{p}: {err}"),
+            None if res.is_err() => err,
+            None => return None,
+        })
     }
 }
 
@@ -281,7 +311,18 @@ fn run_child(
         let got_sigint = Arc::new(AtomicBool::new(false));
         let sig = signal_hook::flag::register(signal_hook::consts::SIGINT, got_sigint.clone())
             .map_err(TerminalError::Signal)?;
-        let status = Command::new(&cmd.program).args(&cmd.args).status();
+        if cmd.clear {
+            // `clearScreen` : `\033[H\033[2J`.
+            let _ = crossterm::execute!(
+                io::stdout(),
+                crossterm::cursor::MoveTo(0, 0),
+                Clear(ClearType::All)
+            );
+        }
+        let status = Command::new(&cmd.program)
+            .args(&cmd.args)
+            .envs(cmd.env.iter().map(|(k, v)| (k, v)))
+            .status();
         signal_hook::low_level::unregister(sig);
         let status = status.map_err(|source| TerminalError::Spawn {
             program: cmd.program.clone(),
@@ -372,6 +413,35 @@ mod tests {
         input.resume().unwrap();
         assert_eq!(rx.recv_timeout(Duration::from_secs(1)).unwrap(), key('b'));
         assert!(input.is_alive());
+    }
+
+    #[test]
+    fn message_d_echec_de_l_enfant() {
+        use std::os::unix::process::ExitStatusExt;
+
+        let report = |raw| {
+            Ok(HandoverReport {
+                status: ExitStatus::from_raw(raw),
+                sigint: false,
+            })
+        };
+        let mut c = ChildCommand::new("kubectl", ["edit"]);
+        assert_eq!(c.failure_message(&report(256)), None, "sans préfixe : muet");
+        c.failure = Some("Edit command failed".to_owned());
+        assert_eq!(c.failure_message(&report(0)), None);
+        assert_eq!(
+            c.failure_message(&report(256)).as_deref(),
+            Some("Edit command failed: command failed. Check k9s logs: exit status 1")
+        );
+        assert_eq!(c.failure_message(&report(9)), None, "tué par un signal");
+        let e = Err(TerminalError::Spawn {
+            program: "kubectl".to_owned(),
+            source: io::Error::from(io::ErrorKind::NotFound),
+        });
+        assert!(
+            c.failure_message(&e)
+                .is_some_and(|m| m.starts_with("Edit command failed: lancement de kubectl"))
+        );
     }
 
     #[test]

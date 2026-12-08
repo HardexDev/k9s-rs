@@ -70,7 +70,20 @@ pub trait Deleter {
 /// `--token` : un jeton dans la ligne de commande se lirait dans la liste des processus.
 #[must_use]
 pub fn describe_args(flags: &ConfigFlags, context: &str, gvr: &Gvr, path: &str) -> Vec<String> {
-    let mut a = vec!["describe".to_owned()];
+    kubectl_args("describe", flags, context, gvr, path)
+}
+
+/// `runK` (`exec.go:58`) : `[verbe, flags…, --context c, --kubeconfig k, <res.v.g>/<nom>, -n ns]`,
+/// les flags de [`describe_args`] ; jamais `--token`.
+#[must_use]
+pub fn kubectl_args(
+    verb: &str,
+    flags: &ConfigFlags,
+    context: &str,
+    gvr: &Gvr,
+    path: &str,
+) -> Vec<String> {
+    let mut a = vec![verb.to_owned()];
     let mut opt = |k: &str, v: &str| {
         if !v.is_empty() {
             a.push(k.to_owned());

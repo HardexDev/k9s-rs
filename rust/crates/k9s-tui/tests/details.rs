@@ -458,3 +458,79 @@ fn lecture_seule_et_verbes() {
     b.tick(Instant::now());
     assert!(!hints(&b).contains(&"Delete".to_owned()));
 }
+
+#[test]
+fn edit_par_kubectl() {
+    let hints =
+        |b: &Browser| -> Vec<String> { b.hints().into_iter().map(|h| h.description).collect() };
+    let e = env(false);
+    let mut b = pods(&e, None);
+    assert!(hints(&b).contains(&"Edit".to_owned()));
+    let fx = handled(b.handle_key(Key::Char('e')));
+    let [Effect::Cmd(Cmd::Edit(gvr, path))] = fx.as_slice() else {
+        panic!("{fx:?}")
+    };
+    assert_eq!(
+        (gvr.to_string(), path.as_str()),
+        ("v1/pods".to_owned(), "default/api")
+    );
+
+    let b = pods(&e, Some(&["get", "list", "delete"]));
+    assert!(
+        !hints(&b).contains(&"Edit".to_owned()),
+        "ni patch ni update"
+    );
+    let b = pods(&e, Some(&["get", "update"]));
+    assert!(hints(&b).contains(&"Edit".to_owned()));
+    let ro = env(true);
+    let mut b = pods(&ro, None);
+    assert!(!hints(&b).contains(&"Edit".to_owned()), "lecture seule");
+    assert!(matches!(b.handle_key(Key::Char('e')), KeyOutcome::Ignored));
+}
+
+#[test]
+fn edit_depuis_le_yaml() {
+    let src = Rc::new(Text::default());
+    *src.answer.borrow_mut() = Some(Ok(YAML.to_owned()));
+    let mut v = details(&src, DetailKind::Yaml, DetailSettings::default());
+    assert!(
+        v.hints()
+            .iter()
+            .any(|h| h.description == "Edit" && h.visible)
+    );
+    let fx = handled(v.handle_key(Key::Char('e')));
+    let [Effect::Cmd(Cmd::Edit(gvr, path))] = fx.as_slice() else {
+        panic!("{fx:?}")
+    };
+    assert_eq!(
+        (gvr.to_string(), path.as_str()),
+        ("v1/pods".to_owned(), "default/api")
+    );
+
+    let ro = DetailSettings {
+        read_only: true,
+        ..DetailSettings::default()
+    };
+    let mut v = details(&src, DetailKind::Describe, ro);
+    assert!(matches!(v.handle_key(Key::Char('e')), KeyOutcome::Ignored));
+}
+
+#[test]
+fn copie_du_texte() {
+    let src = Rc::new(Text::default());
+    *src.answer.borrow_mut() = Some(Ok("Name: api\nNamespace: default\n".to_owned()));
+    let mut v = details(&src, DetailKind::Describe, DetailSettings::default());
+    v.tick(Instant::now());
+    assert!(
+        v.hints()
+            .iter()
+            .any(|h| h.description == "Copy" && h.visible)
+    );
+    let fx = handled(v.handle_key(Key::Char('c')));
+    let [Effect::Cmd(Cmd::Copy(text, msg))] = fx.as_slice() else {
+        panic!("{fx:?}")
+    };
+    assert_eq!(text, &v.text());
+    assert!(text.starts_with("Name:"), "{text:?}");
+    assert_eq!(msg, "Content copied to clipboard...");
+}

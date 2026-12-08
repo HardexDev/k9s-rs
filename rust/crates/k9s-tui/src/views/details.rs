@@ -7,7 +7,8 @@
 //! Touches portées : Échap/`q`, Ctrl-S (sauvegarde), `f` (plein écran), `r` (rafraîchissement
 //! auto toutes les 5 s), `n`/`N` (correspondance suivante/précédente), `m` (managedFields, YAML
 //! seulement), `/`, déplacements de tview. Le retour à la ligne est toujours actif, comme en Go.
-//! Non portés : `c` (copie), `e` (edit), `x` (décodage des secrets).
+//! `e` (`editCmd`) : `kubectl edit` de l'objet, hors lecture seule. `c` (`cpCmd`) : le texte
+//! affiché part au presse-papier. Non porté : `x` (décodage des secrets).
 //!
 //! Écarts voulus avec le Go :
 //! - la recherche s'applique à chaque frappe (Go : à la validation) ;
@@ -96,6 +97,8 @@ pub struct DetailSettings {
     pub auto_refresh: bool,
     /// Dossier des screen dumps du contexte (`ContextScreenDumpDir`).
     pub dumps_dir: String,
+    /// Lecture seule (`Config.IsReadOnly`) : pas de `e`.
+    pub read_only: bool,
 }
 
 /// Le texte, ou le message d'erreur à afficher.
@@ -269,14 +272,17 @@ enum Act {
     Next,
     Prev,
     Managed,
+    Edit,
+    Copy,
 }
 
-fn detail_actions(kind: DetailKind) -> KeyActions<Act> {
+fn detail_actions(kind: DetailKind, read_only: bool) -> KeyActions<Act> {
     let mut aa: KeyActions<Act> = [
         (Key::Enter, KeyAction::shared("Filter", Act::Filter, false)),
         (Key::Esc, KeyAction::new("Back", Act::Back, false)),
         (Key::Char('q'), KeyAction::new("Back", Act::Back, false)),
         (Key::Ctrl('s'), KeyAction::new("Save", Act::Save, false)),
+        (Key::Char('c'), KeyAction::new("Copy", Act::Copy, true)),
         (
             Key::Char('f'),
             KeyAction::new("Toggle FullScreen", Act::FullScreen, true),
@@ -296,6 +302,10 @@ fn detail_actions(kind: DetailKind) -> KeyActions<Act> {
     ]
     .into_iter()
     .collect();
+    // `live_view.go:160` : `e` hors lecture seule.
+    if !read_only {
+        aa.add(Key::Char('e'), KeyAction::new("Edit", Act::Edit, true));
+    }
     if kind == DetailKind::Yaml {
         aa.add(
             Key::Char('m'),
@@ -341,7 +351,7 @@ impl DetailsView {
     #[must_use]
     pub fn new(req: DetailRequest, settings: DetailSettings, source: Rc<dyn DetailSource>) -> Self {
         Self {
-            actions: detail_actions(req.kind),
+            actions: detail_actions(req.kind, settings.read_only),
             full_screen: settings.full_screen,
             auto_refresh: settings.auto_refresh,
             source,
@@ -530,6 +540,15 @@ impl DetailsView {
                 }
                 Vec::new()
             }
+            // `cpCmd` (`helpers.go:54`) : le texte affiché.
+            Act::Copy => vec![Effect::Cmd(crate::app::Cmd::Copy(
+                self.text(),
+                "Content copied to clipboard...".to_owned(),
+            ))],
+            Act::Edit => vec![Effect::Cmd(crate::app::Cmd::Edit(
+                self.req.gvr.clone(),
+                self.req.path.clone(),
+            ))],
             Act::Managed => {
                 self.req.managed = !self.req.managed;
                 // Une lecture en cours porte l'ancienne option : on relance.

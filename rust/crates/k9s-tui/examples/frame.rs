@@ -297,14 +297,6 @@ fn main() -> std::io::Result<()> {
             s.cmd_history.push(&line);
         }
         Cmd::Persist => s.flash_mut().info("current context config saved"),
-        Cmd::Quit
-        | Cmd::Handover(_)
-        | Cmd::Replay(_)
-        | Cmd::Push(_)
-        | Cmd::UseContext(_)
-        | Cmd::UseNamespace(_)
-        | Cmd::Logs(_)
-        | Cmd::Details(_)
-        | Cmd::Delete(_) => {}
+        _ => {}
     })
 }

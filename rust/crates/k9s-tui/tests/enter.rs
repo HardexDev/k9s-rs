@@ -533,3 +533,124 @@ fn crd_vers_ses_ressources_et_describe_ailleurs() {
         "{fx:?}"
     );
 }
+
+/// `l` / `p` sur sts, ds, job et svc (`LogsExtender`, `sts.go:29`, `ds.go:28`, `job.go:29`,
+/// `svc.go:40`) : les logs des pods du sélecteur, l'objet lu à la source (rendu en Table).
+#[test]
+fn logs_des_workloads_et_des_services() {
+    let template = json!({"spec": {"containers": [{"name": "app", "image": "a"}]}});
+    let cases = [
+        (
+            known::STS,
+            "StatefulSet",
+            json!({"matchLabels": {"app": "web"}}),
+            true,
+        ),
+        (
+            known::DS,
+            "DaemonSet",
+            json!({"matchLabels": {"app": "web"}}),
+            true,
+        ),
+        (
+            known::JOB,
+            "Job",
+            json!({"matchLabels": {"app": "web"}}),
+            true,
+        ),
+        (known::SVC, "Service", json!({"app": "web"}), false),
+    ];
+    for (gvr, kind, sel, single) in cases {
+        let src = Rc::new(Fake::default());
+        src.list(gvr, table(&[("default", "web", None)]));
+        src.object(
+            gvr,
+            "default/web",
+            Got::Ready(obj(json!({
+                "apiVersion": "v1", "kind": kind,
+                "metadata": {"name": "web", "namespace": "default"},
+                "spec": {"selector": sel, "template": template},
+            }))),
+        );
+        let mut b = browser(&src, gvr, kind, true, "default");
+        let hints = b.hints();
+        assert!(
+            hints.iter().any(|h| h.description == "Logs Previous"),
+            "{kind}"
+        );
+        let fx = handled(b.handle_key(Key::Char('p')));
+        let [Effect::Cmd(Cmd::Logs(req))] = fx.as_slice() else {
+            panic!("{kind} : {fx:?}")
+        };
+        assert_eq!(
+            req.target,
+            LogTarget::Pods {
+                selector: "app=web".to_owned()
+            },
+            "{kind}"
+        );
+        assert_eq!(req.opts.path, "default/web");
+        assert!(req.opts.previous, "{kind}");
+        assert_eq!(req.opts.single_container, single, "{kind}");
+        assert_eq!(
+            req.opts.all_containers, !single,
+            "{kind} : un seul conteneur, sauf svc (`buildLogOpts`)"
+        );
+    }
+
+    // Sans sélecteur : les messages de `TailLogs` de chaque ressource.
+    let cases = [
+        (
+            known::STS,
+            "no valid selector found on statefulset: default/bare",
+        ),
+        (
+            known::DS,
+            "no valid selector found on daemonset \"default/bare\"",
+        ),
+        (known::JOB, "no valid selector found for job: default/bare"),
+        (
+            known::SVC,
+            "no valid selector found on Service default/bare",
+        ),
+    ];
+    for (gvr, want) in cases {
+        let src = Rc::new(Fake::default());
+        src.list(gvr, table(&[("default", "bare", None)]));
+        src.object(
+            gvr,
+            "default/bare",
+            Got::Ready(obj(json!({
+                "apiVersion": "v1", "kind": "X",
+                "metadata": {"name": "bare", "namespace": "default"},
+                "spec": {},
+            }))),
+        );
+        let mut b = browser(&src, gvr, "X", true, "default");
+        assert_eq!(
+            flashes(&handled(b.handle_key(Key::Char('l')))),
+            [(FlashLevel::Err, want.to_owned())]
+        );
+    }
+
+    // Objet en attente : `l` est repris au tick.
+    let src = Rc::new(Fake::default());
+    src.list(known::DS, table(&[("default", "web", None)]));
+    src.object(known::DS, "default/web", Got::Pending);
+    let mut b = browser(&src, known::DS, "DaemonSet", true, "default");
+    assert!(handled(b.handle_key(Key::Char('l'))).is_empty());
+    src.object(
+        known::DS,
+        "default/web",
+        Got::Ready(obj(json!({
+            "apiVersion": "apps/v1", "kind": "DaemonSet",
+            "metadata": {"name": "web", "namespace": "default"},
+            "spec": {"selector": {"matchLabels": {"app": "web"}}},
+        }))),
+    );
+    let fx = b.tick(Instant::now());
+    assert!(
+        matches!(fx.as_slice(), [Effect::Cmd(Cmd::Logs(r))] if !r.opts.previous),
+        "{fx:?}"
+    );
+}

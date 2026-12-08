@@ -2,9 +2,13 @@
 //! spéciales, puis résolution des alias vers une ressource et ses arguments.
 //!
 //! Portés : `:q`, `:help`, `:aliases [/filtre]`, `:ns <nom>` (pods du namespace), `:ctx`
-//! (vue des contextes), `:ctx <nom>` (changement de contexte), et
+//! (vue des contextes), `:ctx <nom>` (changement de contexte), `:cow <texte>`, et
 //! `:<ressource> [ns] [/filtre] [-f flou] [labels] [@contexte]`. Non portés (tickets suivants) :
-//! `:xray`, `:dir`, `:can`, `:cow`, et les autres vues des pseudo-ressources k9s.
+//! `:xray`, `:dir`, `:can`, et les autres vues des pseudo-ressources k9s.
+//!
+//! Comme `Command.run` : l'erreur d'une commande spéciale (`specialCmd`) part en flash
+//! ([`Action::Flash`]), les autres (`` `x` command not found ``…) dans la boîte d'erreur
+//! (`gotoResource`, `app.go:791`).
 
 use k9s_cmd::Interpreter;
 use k9s_config::alias::Aliases;
@@ -31,6 +35,10 @@ pub enum Action {
     Contexts,
     /// `:ctx <nom>` : changement de contexte (`useContext`).
     UseContext(String),
+    /// `:cow <texte>` : la vache qui parle (`cowCmd`, une boîte d'erreur).
+    Cow(String),
+    /// Erreur d'une commande spéciale (`specialCmd`) : un flash, pas la boîte d'erreur.
+    Flash(String),
 }
 
 /// Un navigateur à ouvrir.
@@ -129,6 +137,7 @@ impl Commands {
             fields: None,
             verbs: meta.verbs.clone(),
             k9s_meta: meta.is_k9s(),
+            instance: None,
         };
         Ok(Action::Browse(Box::new(Browse {
             spec,
@@ -214,7 +223,10 @@ pub fn alias_header() -> k9s_render::Header {
 /// `specialCmd` ; `:ns <nom>` réécrit la ligne en `v1/pods <nom>` et continue (`namespaceCmd`).
 fn special(p: &mut Interpreter) -> Result<Option<Action>, String> {
     if p.is_cow_cmd() {
-        return Err(not_ported("cow"));
+        return Ok(Some(match p.cow_arg() {
+            Some(msg) => Action::Cow(msg.to_owned()),
+            None => Action::Flash("Invalid command. Use `cow xxx`".to_owned()),
+        }));
     }
     if p.is_bail_cmd() {
         return Ok(Some(Action::Quit));
@@ -227,15 +239,17 @@ fn special(p: &mut Interpreter) -> Result<Option<Action>, String> {
         return Ok(Some(Action::Aliases { filter }));
     }
     if p.is_xray_cmd() {
-        return Err(not_ported("xray"));
+        return Ok(Some(Action::Flash(not_ported("xray"))));
     }
     if p.is_rbac_cmd() {
-        return Err(not_ported("can"));
+        return Ok(Some(Action::Flash(not_ported("can"))));
     }
     if p.is_context_cmd() {
         // `contextCmd` : avec un nom, `useContext` ; sans nom, la vue des contextes.
         let Some(ct) = p.context_arg() else {
-            return Err("invalid command use `context xxx`".to_owned());
+            return Ok(Some(Action::Flash(
+                "invalid command use `context xxx`".to_owned(),
+            )));
         };
         return Ok(Some(if ct.is_empty() {
             Action::Contexts
@@ -251,7 +265,7 @@ fn special(p: &mut Interpreter) -> Result<Option<Action>, String> {
         return Ok(None);
     }
     if p.is_dir_cmd() {
-        return Err(not_ported("dir"));
+        return Ok(Some(Action::Flash(not_ported("dir"))));
     }
     Ok(None)
 }
@@ -376,8 +390,16 @@ mod tests {
             Err("`nope` command not found".to_owned())
         );
         assert!(
-            c.interpret("xray po", "default")
-                .is_err_and(|e| e.contains("not ported"))
+            matches!(c.interpret("xray po", "default"), Ok(Action::Flash(e)) if e.contains("not ported")),
+            "commande spéciale : un flash (`specialCmd`)"
+        );
+        assert_eq!(
+            c.interpret("cow moo", "default"),
+            Ok(Action::Cow("moo".to_owned()))
+        );
+        assert_eq!(
+            c.interpret("cow", "default"),
+            Ok(Action::Flash("Invalid command. Use `cow xxx`".to_owned()))
         );
         assert!(
             c.interpret("wk", "default")

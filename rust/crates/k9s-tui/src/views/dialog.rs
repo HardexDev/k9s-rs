@@ -76,9 +76,9 @@ impl Field {
 
     fn label(&self) -> &str {
         match self {
-            Self::DropDown { label, .. } | Self::Checkbox { label, .. } | Self::Input { label, .. } => {
-                label
-            }
+            Self::DropDown { label, .. }
+            | Self::Checkbox { label, .. }
+            | Self::Input { label, .. } => label,
         }
     }
 
@@ -267,6 +267,15 @@ impl Form {
             y += 1; // `SetBorders(0, 0, 1, …)` : une ligne entre le texte et le formulaire.
         }
 
+        // `Form.Draw` : un champ par ligne, puis les boutons après une ligne vide ; si l'élément
+        // qui a le focus sort du cadre, tout remonte d'autant (`offset`).
+        let (top, bottom) = (usize::from(y), usize::from(inner.bottom()));
+        let at = |row: usize| (top + row, top + row < bottom);
+        let n = self.fields.len();
+        let focus_row = if self.focus < n { self.focus } else { n + 1 };
+        let offset = (top + focus_row + 1).saturating_sub(bottom);
+        let row = |r: usize| r.checked_sub(offset).map(at).filter(|(_, ok)| *ok);
+
         let label_w = self
             .fields
             .iter()
@@ -277,10 +286,9 @@ impl Form {
         let iw = usize::from(inner.width);
         let mut list_at = None;
         for (i, f) in self.fields.iter().enumerate() {
-            if y >= inner.bottom() {
-                return;
-            }
-            buf.set_stringn(inner.x, y, f.label(), iw, label);
+            let Some((yy, _)) = row(i) else { continue };
+            let yy = u16::try_from(yy).unwrap_or(u16::MAX);
+            buf.set_stringn(inner.x, yy, f.label(), iw, label);
             let vx = inner.x + u16::try_from(label_w).unwrap_or(u16::MAX);
             let fw = f.width().min(iw.saturating_sub(label_w));
             let st = if self.focus == i { focused } else { field };
@@ -289,7 +297,7 @@ impl Form {
                     options, selected, ..
                 } => {
                     if self.focus == i && self.open.is_some() {
-                        list_at = Some((vx, y + 1, options, fw));
+                        list_at = Some((vx, yy + 1, options, fw));
                     }
                     options.get(*selected).cloned().unwrap_or_default()
                 }
@@ -300,13 +308,11 @@ impl Form {
                     text.chars().skip(skip).collect()
                 }
             };
-            buf.set_stringn(vx, y, format!("{value:<fw$}"), fw, st);
-            y += 1;
+            buf.set_stringn(vx, yy, format!("{value:<fw$}"), fw, st);
         }
 
-        // `Form.Draw` : boutons centrés, après une ligne vide.
-        y += 1;
-        if y < inner.bottom() {
+        if let Some((yy, _)) = row(n + 1) {
+            let yy = u16::try_from(yy).unwrap_or(u16::MAX);
             let total = self
                 .buttons
                 .iter()
@@ -315,14 +321,10 @@ impl Form {
                 .saturating_sub(1);
             let mut x = usize::from(inner.x) + iw.saturating_sub(total) / 2;
             for (i, b) in self.buttons.iter().enumerate() {
-                let st = if self.focus == self.fields.len() + i {
-                    focused
-                } else {
-                    button
-                };
+                let st = if self.focus == n + i { focused } else { button };
                 let w = b.width() + 4;
                 let xx = u16::try_from(x).unwrap_or(u16::MAX);
-                buf.set_stringn(xx, y, format!("{b:^w$}"), w, st);
+                buf.set_stringn(xx, yy, format!("{b:^w$}"), w, st);
                 x += w + 1;
             }
         }
@@ -431,6 +433,9 @@ pub fn word_wrap(text: &str, width: usize) -> Vec<String> {
                 }
                 w += cw;
                 cut = i + c.len_utf8();
+            }
+            if line[cut..].starts_with(' ') {
+                last_space = Some(cut);
             }
             match last_space.filter(|&i| i > 0) {
                 Some(i) => {
@@ -937,19 +942,31 @@ mod tests {
             d.message(),
             "< Ruroh? `nope` command not found >\n\\   ^__^            \n \\  (oo)\\_______    \n    (__)\\       )\\/\\\n        ||----w |   \n        ||     ||   "
         );
-        // 90 colonnes : largeur 30 + 4, hauteur 6 lignes + 0 + 1 + 5.
-        let buf = draw(&d, 90, 20);
+        // 120 colonnes : largeur 40 + 4 ; hauteur 6 lignes + 0 champ + 1 bouton + 5.
+        let buf = draw(&d, 120, 20);
         let ll = lines(&buf);
-        let top = ll.iter().position(|l| l.contains("<error>")).expect("titre");
+        let top = ll
+            .iter()
+            .position(|l| l.contains("<error>"))
+            .expect("titre");
         assert_eq!(top, 4, "(20 - 12) / 2");
-        let left = ll[top].find('┌').expect("coin");
-        assert_eq!(left, 28, "(90 - 34) / 2");
-        assert!(ll[top + 2].contains("< Ruroh? `nope` command"), "{ll:#?}");
-        assert!(ll[top + 3].contains("not found >"), "{ll:#?}");
-        assert!(ll[top + 4].contains(r"\   ^__^"), "{ll:#?}");
-        assert!(ll[top + 10].contains("Dismiss"), "{ll:#?}");
+        assert_eq!(ll[top].find('┌'), Some(38), "(120 - 44) / 2");
+        assert!(
+            ll[top + 2].contains("< Ruroh? `nope` command not found >"),
+            "{ll:#?}"
+        );
+        assert!(ll[top + 3].contains(r"\   ^__^"), "{ll:#?}");
+        assert!(ll[top + 9].contains("Dismiss"), "bouton remonté : {ll:#?}");
         assert!(ll[top + 11].contains('└'), "{ll:#?}");
-        assert!(matches!(d.handle_key(Key::Char('x')), None));
+        // Plus étroit, le message se replie.
+        let ll = lines(&draw(&d, 90, 20));
+        assert!(
+            ll.iter()
+                .any(|l| l.contains("< Ruroh? `nope` command not ")),
+            "{ll:#?}"
+        );
+        assert!(ll.iter().any(|l| l.contains(" found > ")), "{ll:#?}");
+        assert!(d.handle_key(Key::Char('x')).is_none());
         assert!(matches!(d.handle_key(Key::Enter), Some(v) if v.is_empty()));
         let mut d = ErrorDialog::new("boom");
         assert!(matches!(d.handle_key(Key::Esc), Some(v) if v.is_empty()));
@@ -967,10 +984,17 @@ mod tests {
         let fx = d.handle_key(Key::Enter).expect("fermé");
         assert!(matches!(fx.as_slice(), [Effect::Flash(FlashLevel::Info, m)] if m == "done"));
 
-        let buf = draw(&ConfirmDialog::new("Confirm Delete", "Delete it?", ok()), 90, 20);
+        let buf = draw(
+            &ConfirmDialog::new("Confirm Delete", "Delete it?", ok()),
+            90,
+            20,
+        );
         let ll = lines(&buf);
         assert!(ll.iter().any(|l| l.contains("<Confirm Delete>")));
-        assert!(ll.iter().any(|l| l.contains(" Cancel ") && l.contains(" OK ")));
+        assert!(
+            ll.iter()
+                .any(|l| l.contains(" Cancel ") && l.contains(" OK "))
+        );
     }
 
     #[test]
@@ -984,7 +1008,10 @@ mod tests {
         // Entrée dans le champ passe au bouton suivant (Cancel), Tab à OK.
         d.handle_key(Key::Enter);
         d.handle_key(Key::Tab);
-        assert!(d.handle_key(Key::Enter).is_none(), "texte faux : OK ne fait rien");
+        assert!(
+            d.handle_key(Key::Enter).is_none(),
+            "texte faux : OK ne fait rien"
+        );
         d.handle_key(Key::BackTab);
         d.handle_key(Key::BackTab);
         d.handle_key(Key::Char('!'));
@@ -1011,9 +1038,9 @@ mod tests {
         assert_eq!(d.labels(), ["0: ReplicaSet", "1: Job"]);
         let buf = draw(&d, 40, 12);
         let ll = lines(&buf);
-        // Largeur 12 + 2 + 2 = 16, hauteur 2 + 4 = 6.
+        // Largeur 13 + 2 + 2 = 17, hauteur 2 + 4 = 6.
         assert!(ll[3].contains("<Jump To>"), "{ll:#?}");
-        assert_eq!(ll[3].find('┌'), Some(12));
+        assert_eq!(ll[3].find('┌'), Some(11));
         assert!(ll[5].contains("0: ReplicaSet"), "{ll:#?}");
         assert!(d.handle_key(Key::Up).is_none());
         assert_eq!(d.cursor(), 1, "en boucle");

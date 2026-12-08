@@ -70,7 +70,8 @@ impl Runtime {
                     queue.push_back(Msg::Tick(last_tick));
                 }
                 while let Some(m) = queue.pop_front() {
-                    for c in update(state, m) {
+                    let mut cmds: VecDeque<Cmd> = update(state, m).into();
+                    while let Some(c) = cmds.pop_front() {
                         match c {
                             Cmd::Quit => return Ok(()),
                             Cmd::Handover(child) => {
@@ -82,11 +83,15 @@ impl Runtime {
                                     &child,
                                 );
                                 queue.extend(h.pending);
-                                if let Err(e) = h.result {
-                                    queue.push_back(Msg::Flash(FlashLevel::Err, e.to_string()));
+                                if let Some(e) = child.failure_message(&h.result) {
+                                    queue.push_back(Msg::Flash(FlashLevel::Err, e));
                                 }
                             }
-                            other => on_cmd(state, other),
+                            other => {
+                                on_cmd(state, other);
+                                // Ce que l'appelant renvoie à la boucle (`AppState::post`).
+                                cmds.extend(state.take_posted());
+                            }
                         }
                     }
                 }
