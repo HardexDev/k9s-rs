@@ -1,0 +1,312 @@
+{
+  "cases": [
+    {
+      "arg": "blee blah",
+      "out": "blee blah",
+      "error": ""
+    },
+    {
+      "arg": "$A",
+      "out": "10",
+      "error": ""
+    },
+    {
+      "arg": "$A and $AA",
+      "out": "10 and 20",
+      "error": ""
+    },
+    {
+      "arg": "Something $A",
+      "out": "Something 10",
+      "error": ""
+    },
+    {
+      "arg": "blah blah and $BLEE",
+      "out": "blah blah and $BLEE",
+      "error": ""
+    },
+    {
+      "arg": "And then $b happened",
+      "out": "And then blee happened",
+      "error": ""
+    },
+    {
+      "arg": "$col0",
+      "out": "fred",
+      "error": ""
+    },
+    {
+      "arg": "$RESOURCE_GROUP",
+      "out": "foo",
+      "error": ""
+    },
+    {
+      "arg": "$col0 and then $a but $B",
+      "out": "fred and then 10 but blee",
+      "error": ""
+    },
+    {
+      "arg": "{\"spec\" : {\"suspend\" : $COL0 }}",
+      "out": "{\"spec\" : {\"suspend\" : fred }}",
+      "error": ""
+    },
+    {
+      "arg": "$COL-BOOL",
+      "out": "false",
+      "error": ""
+    },
+    {
+      "arg": "$!COL-BOOL",
+      "out": "true",
+      "error": ""
+    },
+    {
+      "arg": "$A_ZERO",
+      "out": "0",
+      "error": ""
+    },
+    {
+      "arg": "$A_ONE",
+      "out": "1",
+      "error": ""
+    },
+    {
+      "arg": "--replicas=$A_ONE",
+      "out": "--replicas=1",
+      "error": ""
+    },
+    {
+      "arg": "${A}",
+      "out": "10",
+      "error": ""
+    },
+    {
+      "arg": "blabla${A}blabla",
+      "out": "blabla10blabla",
+      "error": ""
+    },
+    {
+      "arg": "${A",
+      "out": "${A",
+      "error": ""
+    },
+    {
+      "arg": "$A}",
+      "out": "10}",
+      "error": ""
+    },
+    {
+      "arg": "${A} and ${AA}",
+      "out": "10 and 20",
+      "error": ""
+    },
+    {
+      "arg": "Something ${A}",
+      "out": "Something 10",
+      "error": ""
+    },
+    {
+      "arg": "blah blah and ${BLEE}",
+      "out": "blah blah and ${BLEE}",
+      "error": ""
+    },
+    {
+      "arg": "And then ${b} happened",
+      "out": "And then blee happened",
+      "error": ""
+    },
+    {
+      "arg": "${col0}",
+      "out": "fred",
+      "error": ""
+    },
+    {
+      "arg": "${RESOURCE_GROUP}",
+      "out": "foo",
+      "error": ""
+    },
+    {
+      "arg": "${col0} and then ${a} but ${B}",
+      "out": "fred and then 10 but blee",
+      "error": ""
+    },
+    {
+      "arg": "{\"spec\" : {\"suspend\" : ${COL0} }}",
+      "out": "{\"spec\" : {\"suspend\" : fred }}",
+      "error": ""
+    },
+    {
+      "arg": "${COL-BOOL}",
+      "out": "false",
+      "error": ""
+    },
+    {
+      "arg": "${!COL-BOOL}",
+      "out": "true",
+      "error": ""
+    },
+    {
+      "arg": "${COL-%CPU/L}/${COL-MEM/R:L}",
+      "out": "10/32:32",
+      "error": ""
+    },
+    {
+      "arg": "${READINESS GATES}",
+      "out": "bar",
+      "error": ""
+    },
+    {
+      "arg": "$T1 $!T1 $T2 $!T2 $T3",
+      "out": "true false true false true",
+      "error": ""
+    },
+    {
+      "arg": "$F1 $!F1 $F2",
+      "out": "false true false",
+      "error": ""
+    },
+    {
+      "arg": "$YES $!YES",
+      "out": "yes yes",
+      "error": ""
+    },
+    {
+      "arg": "$FLOAT $EXP $NEG",
+      "out": "1.5 1e3 -1",
+      "error": ""
+    },
+    {
+      "arg": "$!A_ZERO $!A_ONE",
+      "out": "0 1",
+      "error": ""
+    },
+    {
+      "arg": "$EMPTY|",
+      "out": "|",
+      "error": ""
+    },
+    {
+      "arg": "$!EMPTY",
+      "out": "",
+      "error": ""
+    },
+    {
+      "arg": "$INF $NAN $HEXF",
+      "out": "inf NaN 0x1p4",
+      "error": ""
+    },
+    {
+      "arg": "$!INF",
+      "out": "inf",
+      "error": ""
+    },
+    {
+      "arg": "$$A",
+      "out": "$10",
+      "error": ""
+    },
+    {
+      "arg": "$",
+      "out": "$",
+      "error": ""
+    },
+    {
+      "arg": "${}",
+      "out": "${}",
+      "error": ""
+    },
+    {
+      "arg": "$!",
+      "out": "$!",
+      "error": ""
+    },
+    {
+      "arg": "${!}",
+      "out": "${!}",
+      "error": ""
+    },
+    {
+      "arg": "$A$AA",
+      "out": "1020",
+      "error": ""
+    },
+    {
+      "arg": "$AAA",
+      "out": "$AAA",
+      "error": ""
+    },
+    {
+      "arg": "${A}${AA}",
+      "out": "1020",
+      "error": ""
+    },
+    {
+      "arg": "$é",
+      "out": "$é",
+      "error": ""
+    },
+    {
+      "arg": "$Aé",
+      "out": "10é",
+      "error": ""
+    },
+    {
+      "arg": "$COL-NAME-X",
+      "out": "$COL-NAME-X",
+      "error": ""
+    },
+    {
+      "arg": "${COL-NAME}-X",
+      "out": "zorg-X",
+      "error": ""
+    },
+    {
+      "arg": "$!B",
+      "out": "blee",
+      "error": ""
+    },
+    {
+      "arg": "${ A}",
+      "out": "${ A}",
+      "error": ""
+    },
+    {
+      "arg": "$A-",
+      "out": "$A-",
+      "error": ""
+    },
+    {
+      "arg": "$col0$col0",
+      "out": "fredfred",
+      "error": ""
+    }
+  ],
+  "env": {
+    "A": "10",
+    "AA": "20",
+    "A_ONE": "1",
+    "A_ZERO": "0",
+    "B": "blee",
+    "COL-%CPU/L": "10",
+    "COL-BOOL": "false",
+    "COL-MEM/R:L": "32:32",
+    "COL-NAME": "zorg",
+    "COL0": "fred",
+    "EMPTY": "",
+    "EXP": "1e3",
+    "F1": "F",
+    "F2": "FALSE",
+    "FLOAT": "1.5",
+    "FRED": "fred",
+    "HEXF": "0x1p4",
+    "INF": "inf",
+    "NAN": "NaN",
+    "NEG": "-1",
+    "READINESS GATES": "bar",
+    "RESOURCE_GROUP": "foo",
+    "T1": "t",
+    "T2": "TRUE",
+    "T3": "True",
+    "YES": "yes"
+  }
+}

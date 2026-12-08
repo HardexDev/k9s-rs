@@ -1,0 +1,176 @@
+{
+  "cases": [
+    {
+      "command": "q",
+      "suggestions": []
+    },
+    {
+      "command": "xray  dp",
+      "suggestions": []
+    },
+    {
+      "command": "help  k",
+      "suggestions": []
+    },
+    {
+      "command": "ctx p",
+      "suggestions": [
+        "re",
+        "rod"
+      ]
+    },
+    {
+      "command": "ctx   p",
+      "suggestions": [
+        "re",
+        "rod"
+      ]
+    },
+    {
+      "command": "ctx pr",
+      "suggestions": [
+        "e",
+        "od"
+      ]
+    },
+    {
+      "command": "ctx",
+      "suggestions": [
+        " develop",
+        " pre",
+        " prod",
+        " test"
+      ]
+    },
+    {
+      "command": "ctx ",
+      "suggestions": [
+        "develop",
+        "pre",
+        "prod",
+        "test"
+      ]
+    },
+    {
+      "command": "context   d",
+      "suggestions": [
+        "evelop"
+      ]
+    },
+    {
+      "command": "contexts   t",
+      "suggestions": [
+        "est"
+      ]
+    },
+    {
+      "command": "po ",
+      "suggestions": []
+    },
+    {
+      "command": "po  x",
+      "suggestions": []
+    },
+    {
+      "command": "po k",
+      "suggestions": [
+        "ube-public",
+        "ube-system"
+      ]
+    },
+    {
+      "command": "po  kube-",
+      "suggestions": [
+        "public",
+        "system"
+      ]
+    },
+    {
+      "command": "po a",
+      "suggestions": [
+        "ll"
+      ]
+    },
+    {
+      "command": "po al",
+      "suggestions": [
+        "l"
+      ]
+    },
+    {
+      "command": "po all",
+      "suggestions": []
+    },
+    {
+      "command": "po @p",
+      "suggestions": [
+        "re",
+        "rod"
+      ]
+    },
+    {
+      "command": "po @pr",
+      "suggestions": [
+        "e",
+        "od"
+      ]
+    },
+    {
+      "command": "po k @p",
+      "suggestions": [
+        "re",
+        "rod"
+      ]
+    },
+    {
+      "command": "xray dp k",
+      "suggestions": [
+        "ube-public",
+        "ube-system"
+      ]
+    },
+    {
+      "command": "xray dp",
+      "suggestions": []
+    },
+    {
+      "command": "dir /k",
+      "suggestions": []
+    },
+    {
+      "command": "po @",
+      "suggestions": []
+    },
+    {
+      "command": "ctx prod",
+      "suggestions": []
+    },
+    {
+      "command": "po kube-system",
+      "suggestions": []
+    },
+    {
+      "command": "PO K",
+      "suggestions": [
+        "ube-public",
+        "ube-system"
+      ]
+    },
+    {
+      "command": "ctx P",
+      "suggestions": []
+    }
+  ],
+  "contexts": [
+    "develop",
+    "test",
+    "pre",
+    "prod"
+  ],
+  "namespaces": [
+    "kube-system",
+    "kube-public",
+    "default",
+    "nginx-ingress"
+  ]
+}

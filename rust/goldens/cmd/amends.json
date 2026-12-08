@@ -1,0 +1,327 @@
+[
+  {
+    "a": "po ns1 /fred",
+    "b": "dp",
+    "state": {
+      "cmd": "dp",
+      "args": "po ns1 /fred",
+      "line": "po ns1 /fred",
+      "isBlank": false,
+      "hasNS": true,
+      "ns": {
+        "v": "ns1",
+        "ok": true
+      },
+      "filter": {
+        "v": "fred",
+        "ok": true
+      },
+      "fuzzy": {
+        "v": "",
+        "ok": false
+      },
+      "hasContext": {
+        "v": "",
+        "ok": false
+      },
+      "context": {
+        "v": "",
+        "ok": false
+      },
+      "dir": {
+        "v": "",
+        "ok": false
+      },
+      "cow": {
+        "v": "",
+        "ok": false
+      },
+      "rbac": [
+        "",
+        "",
+        false
+      ],
+      "xray": [
+        "",
+        "",
+        false
+      ],
+      "labels": {
+        "selector": "",
+        "error": ""
+      },
+      "is": {
+        "alias": false,
+        "bail": false,
+        "context": false,
+        "cow": false,
+        "dir": false,
+        "help": false,
+        "namespace": false,
+        "rbac": false,
+        "xray": false
+      },
+      "aliases": []
+    }
+  },
+  {
+    "a": "po",
+    "b": "dp ns2 -f x",
+    "state": {
+      "cmd": "dp",
+      "args": "po",
+      "line": "po",
+      "isBlank": false,
+      "hasNS": true,
+      "ns": {
+        "v": "ns2",
+        "ok": true
+      },
+      "filter": {
+        "v": "",
+        "ok": false
+      },
+      "fuzzy": {
+        "v": "x",
+        "ok": true
+      },
+      "hasContext": {
+        "v": "",
+        "ok": false
+      },
+      "context": {
+        "v": "",
+        "ok": false
+      },
+      "dir": {
+        "v": "",
+        "ok": false
+      },
+      "cow": {
+        "v": "",
+        "ok": false
+      },
+      "rbac": [
+        "",
+        "",
+        false
+      ],
+      "xray": [
+        "",
+        "",
+        false
+      ],
+      "labels": {
+        "selector": "",
+        "error": ""
+      },
+      "is": {
+        "alias": false,
+        "bail": false,
+        "context": false,
+        "cow": false,
+        "dir": false,
+        "help": false,
+        "namespace": false,
+        "rbac": false,
+        "xray": false
+      },
+      "aliases": []
+    }
+  },
+  {
+    "a": "po ns1",
+    "b": "po /x",
+    "state": {
+      "cmd": "po",
+      "args": "ns1",
+      "line": "po ns1",
+      "isBlank": false,
+      "hasNS": true,
+      "ns": {
+        "v": "ns1",
+        "ok": true
+      },
+      "filter": {
+        "v": "x",
+        "ok": true
+      },
+      "fuzzy": {
+        "v": "",
+        "ok": false
+      },
+      "hasContext": {
+        "v": "",
+        "ok": false
+      },
+      "context": {
+        "v": "",
+        "ok": false
+      },
+      "dir": {
+        "v": "",
+        "ok": false
+      },
+      "cow": {
+        "v": "",
+        "ok": false
+      },
+      "rbac": [
+        "",
+        "",
+        false
+      ],
+      "xray": [
+        "",
+        "",
+        false
+      ],
+      "labels": {
+        "selector": "",
+        "error": ""
+      },
+      "is": {
+        "alias": false,
+        "bail": false,
+        "context": false,
+        "cow": false,
+        "dir": false,
+        "help": false,
+        "namespace": false,
+        "rbac": false,
+        "xray": false
+      },
+      "aliases": []
+    }
+  },
+  {
+    "a": "po @a",
+    "b": "po @b ns1",
+    "state": {
+      "cmd": "po",
+      "args": "@a",
+      "line": "po @a",
+      "isBlank": false,
+      "hasNS": true,
+      "ns": {
+        "v": "ns1",
+        "ok": true
+      },
+      "filter": {
+        "v": "",
+        "ok": false
+      },
+      "fuzzy": {
+        "v": "",
+        "ok": false
+      },
+      "hasContext": {
+        "v": "b",
+        "ok": true
+      },
+      "context": {
+        "v": "b",
+        "ok": true
+      },
+      "dir": {
+        "v": "",
+        "ok": false
+      },
+      "cow": {
+        "v": "",
+        "ok": false
+      },
+      "rbac": [
+        "",
+        "",
+        false
+      ],
+      "xray": [
+        "",
+        "",
+        false
+      ],
+      "labels": {
+        "selector": "",
+        "error": ""
+      },
+      "is": {
+        "alias": false,
+        "bail": false,
+        "context": false,
+        "cow": false,
+        "dir": false,
+        "help": false,
+        "namespace": false,
+        "rbac": false,
+        "xray": false
+      },
+      "aliases": []
+    }
+  },
+  {
+    "a": "",
+    "b": "po ns1",
+    "state": {
+      "cmd": "po",
+      "args": "",
+      "line": "",
+      "isBlank": true,
+      "hasNS": true,
+      "ns": {
+        "v": "ns1",
+        "ok": true
+      },
+      "filter": {
+        "v": "",
+        "ok": false
+      },
+      "fuzzy": {
+        "v": "",
+        "ok": false
+      },
+      "hasContext": {
+        "v": "",
+        "ok": false
+      },
+      "context": {
+        "v": "",
+        "ok": false
+      },
+      "dir": {
+        "v": "",
+        "ok": false
+      },
+      "cow": {
+        "v": "",
+        "ok": false
+      },
+      "rbac": [
+        "",
+        "",
+        false
+      ],
+      "xray": [
+        "",
+        "",
+        false
+      ],
+      "labels": {
+        "selector": "",
+        "error": ""
+      },
+      "is": {
+        "alias": false,
+        "bail": false,
+        "context": false,
+        "cow": false,
+        "dir": false,
+        "help": false,
+        "namespace": false,
+        "rbac": false,
+        "xray": false
+      },
+      "aliases": []
+    }
+  }
+]

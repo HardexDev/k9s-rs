@@ -1,0 +1,652 @@
+[
+  {
+    "a": "pod -f fred",
+    "b": "pod -f fred",
+    "state": {
+      "cmd": "pod",
+      "args": "-f fred",
+      "line": "pod -f fred",
+      "isBlank": false,
+      "hasNS": false,
+      "ns": {
+        "v": "",
+        "ok": false
+      },
+      "filter": {
+        "v": "",
+        "ok": false
+      },
+      "fuzzy": {
+        "v": "fred",
+        "ok": true
+      },
+      "hasContext": {
+        "v": "",
+        "ok": false
+      },
+      "context": {
+        "v": "",
+        "ok": false
+      },
+      "dir": {
+        "v": "",
+        "ok": false
+      },
+      "cow": {
+        "v": "",
+        "ok": false
+      },
+      "rbac": [
+        "",
+        "",
+        false
+      ],
+      "xray": [
+        "",
+        "",
+        false
+      ],
+      "labels": {
+        "selector": "",
+        "error": ""
+      },
+      "is": {
+        "alias": false,
+        "bail": false,
+        "context": false,
+        "cow": false,
+        "dir": false,
+        "help": false,
+        "namespace": false,
+        "rbac": false,
+        "xray": false
+      },
+      "aliases": []
+    }
+  },
+  {
+    "a": "pod -ffred",
+    "b": "pod -ffred",
+    "state": {
+      "cmd": "pod",
+      "args": "-f fred",
+      "line": "pod -f fred",
+      "isBlank": false,
+      "hasNS": false,
+      "ns": {
+        "v": "",
+        "ok": false
+      },
+      "filter": {
+        "v": "",
+        "ok": false
+      },
+      "fuzzy": {
+        "v": "fred",
+        "ok": true
+      },
+      "hasContext": {
+        "v": "",
+        "ok": false
+      },
+      "context": {
+        "v": "",
+        "ok": false
+      },
+      "dir": {
+        "v": "",
+        "ok": false
+      },
+      "cow": {
+        "v": "",
+        "ok": false
+      },
+      "rbac": [
+        "",
+        "",
+        false
+      ],
+      "xray": [
+        "",
+        "",
+        false
+      ],
+      "labels": {
+        "selector": "",
+        "error": ""
+      },
+      "is": {
+        "alias": false,
+        "bail": false,
+        "context": false,
+        "cow": false,
+        "dir": false,
+        "help": false,
+        "namespace": false,
+        "rbac": false,
+        "xray": false
+      },
+      "aliases": []
+    }
+  },
+  {
+    "a": "po",
+    "b": "dp ns1",
+    "state": {
+      "cmd": "dp",
+      "args": "ns1",
+      "line": "dp ns1",
+      "isBlank": false,
+      "hasNS": true,
+      "ns": {
+        "v": "ns1",
+        "ok": true
+      },
+      "filter": {
+        "v": "",
+        "ok": false
+      },
+      "fuzzy": {
+        "v": "",
+        "ok": false
+      },
+      "hasContext": {
+        "v": "",
+        "ok": false
+      },
+      "context": {
+        "v": "",
+        "ok": false
+      },
+      "dir": {
+        "v": "",
+        "ok": false
+      },
+      "cow": {
+        "v": "",
+        "ok": false
+      },
+      "rbac": [
+        "",
+        "",
+        false
+      ],
+      "xray": [
+        "",
+        "",
+        false
+      ],
+      "labels": {
+        "selector": "",
+        "error": ""
+      },
+      "is": {
+        "alias": false,
+        "bail": false,
+        "context": false,
+        "cow": false,
+        "dir": false,
+        "help": false,
+        "namespace": false,
+        "rbac": false,
+        "xray": false
+      },
+      "aliases": []
+    }
+  },
+  {
+    "a": "po ns1 /fred",
+    "b": "dp -f blee",
+    "state": {
+      "cmd": "dp",
+      "args": "/fred -f blee ns1",
+      "line": "dp /fred -f blee ns1",
+      "isBlank": false,
+      "hasNS": true,
+      "ns": {
+        "v": "ns1",
+        "ok": true
+      },
+      "filter": {
+        "v": "fred",
+        "ok": true
+      },
+      "fuzzy": {
+        "v": "blee",
+        "ok": true
+      },
+      "hasContext": {
+        "v": "",
+        "ok": false
+      },
+      "context": {
+        "v": "",
+        "ok": false
+      },
+      "dir": {
+        "v": "",
+        "ok": false
+      },
+      "cow": {
+        "v": "",
+        "ok": false
+      },
+      "rbac": [
+        "",
+        "",
+        false
+      ],
+      "xray": [
+        "",
+        "",
+        false
+      ],
+      "labels": {
+        "selector": "",
+        "error": ""
+      },
+      "is": {
+        "alias": false,
+        "bail": false,
+        "context": false,
+        "cow": false,
+        "dir": false,
+        "help": false,
+        "namespace": false,
+        "rbac": false,
+        "xray": false
+      },
+      "aliases": []
+    }
+  },
+  {
+    "a": "po @ctx1",
+    "b": "dp app=fred",
+    "state": {
+      "cmd": "dp",
+      "args": "@ctx1 'app=fred'",
+      "line": "dp @ctx1 'app=fred'",
+      "isBlank": false,
+      "hasNS": false,
+      "ns": {
+        "v": "",
+        "ok": false
+      },
+      "filter": {
+        "v": "",
+        "ok": false
+      },
+      "fuzzy": {
+        "v": "",
+        "ok": false
+      },
+      "hasContext": {
+        "v": "ctx1",
+        "ok": true
+      },
+      "context": {
+        "v": "ctx1",
+        "ok": true
+      },
+      "dir": {
+        "v": "",
+        "ok": false
+      },
+      "cow": {
+        "v": "",
+        "ok": false
+      },
+      "rbac": [
+        "",
+        "",
+        false
+      ],
+      "xray": [
+        "",
+        "",
+        false
+      ],
+      "labels": {
+        "selector": "app=fred",
+        "error": ""
+      },
+      "is": {
+        "alias": false,
+        "bail": false,
+        "context": false,
+        "cow": false,
+        "dir": false,
+        "help": false,
+        "namespace": false,
+        "rbac": false,
+        "xray": false
+      },
+      "aliases": []
+    }
+  },
+  {
+    "a": "po 'a=b'",
+    "b": "dp /x",
+    "state": {
+      "cmd": "dp",
+      "args": "/x 'a=b'",
+      "line": "dp /x 'a=b'",
+      "isBlank": false,
+      "hasNS": false,
+      "ns": {
+        "v": "",
+        "ok": false
+      },
+      "filter": {
+        "v": "x",
+        "ok": true
+      },
+      "fuzzy": {
+        "v": "",
+        "ok": false
+      },
+      "hasContext": {
+        "v": "",
+        "ok": false
+      },
+      "context": {
+        "v": "",
+        "ok": false
+      },
+      "dir": {
+        "v": "",
+        "ok": false
+      },
+      "cow": {
+        "v": "",
+        "ok": false
+      },
+      "rbac": [
+        "",
+        "",
+        false
+      ],
+      "xray": [
+        "",
+        "",
+        false
+      ],
+      "labels": {
+        "selector": "a=b",
+        "error": ""
+      },
+      "is": {
+        "alias": false,
+        "bail": false,
+        "context": false,
+        "cow": false,
+        "dir": false,
+        "help": false,
+        "namespace": false,
+        "rbac": false,
+        "xray": false
+      },
+      "aliases": []
+    }
+  },
+  {
+    "a": "",
+    "b": "po ns1",
+    "state": {
+      "cmd": "po",
+      "args": "ns1",
+      "line": "po ns1",
+      "isBlank": false,
+      "hasNS": true,
+      "ns": {
+        "v": "ns1",
+        "ok": true
+      },
+      "filter": {
+        "v": "",
+        "ok": false
+      },
+      "fuzzy": {
+        "v": "",
+        "ok": false
+      },
+      "hasContext": {
+        "v": "",
+        "ok": false
+      },
+      "context": {
+        "v": "",
+        "ok": false
+      },
+      "dir": {
+        "v": "",
+        "ok": false
+      },
+      "cow": {
+        "v": "",
+        "ok": false
+      },
+      "rbac": [
+        "",
+        "",
+        false
+      ],
+      "xray": [
+        "",
+        "",
+        false
+      ],
+      "labels": {
+        "selector": "",
+        "error": ""
+      },
+      "is": {
+        "alias": false,
+        "bail": false,
+        "context": false,
+        "cow": false,
+        "dir": false,
+        "help": false,
+        "namespace": false,
+        "rbac": false,
+        "xray": false
+      },
+      "aliases": []
+    }
+  },
+  {
+    "a": "po ns1",
+    "b": "",
+    "state": {
+      "cmd": "",
+      "args": "ns1",
+      "line": "ns1",
+      "isBlank": false,
+      "hasNS": true,
+      "ns": {
+        "v": "ns1",
+        "ok": true
+      },
+      "filter": {
+        "v": "",
+        "ok": false
+      },
+      "fuzzy": {
+        "v": "",
+        "ok": false
+      },
+      "hasContext": {
+        "v": "",
+        "ok": false
+      },
+      "context": {
+        "v": "",
+        "ok": false
+      },
+      "dir": {
+        "v": "",
+        "ok": false
+      },
+      "cow": {
+        "v": "",
+        "ok": false
+      },
+      "rbac": [
+        "",
+        "",
+        false
+      ],
+      "xray": [
+        "",
+        "",
+        false
+      ],
+      "labels": {
+        "selector": "",
+        "error": ""
+      },
+      "is": {
+        "alias": false,
+        "bail": false,
+        "context": false,
+        "cow": false,
+        "dir": false,
+        "help": false,
+        "namespace": false,
+        "rbac": false,
+        "xray": false
+      },
+      "aliases": []
+    }
+  },
+  {
+    "a": "xray po",
+    "b": "xray dp ns1",
+    "state": {
+      "cmd": "xray",
+      "args": "ns1 dp",
+      "line": "xray ns1 dp",
+      "isBlank": false,
+      "hasNS": true,
+      "ns": {
+        "v": "ns1",
+        "ok": true
+      },
+      "filter": {
+        "v": "",
+        "ok": false
+      },
+      "fuzzy": {
+        "v": "",
+        "ok": false
+      },
+      "hasContext": {
+        "v": "",
+        "ok": false
+      },
+      "context": {
+        "v": "",
+        "ok": false
+      },
+      "dir": {
+        "v": "",
+        "ok": false
+      },
+      "cow": {
+        "v": "",
+        "ok": false
+      },
+      "rbac": [
+        "",
+        "",
+        false
+      ],
+      "xray": [
+        "dp",
+        "ns1",
+        true
+      ],
+      "labels": {
+        "selector": "",
+        "error": ""
+      },
+      "is": {
+        "alias": false,
+        "bail": false,
+        "context": false,
+        "cow": false,
+        "dir": false,
+        "help": false,
+        "namespace": false,
+        "rbac": false,
+        "xray": true
+      },
+      "aliases": []
+    }
+  },
+  {
+    "a": "dir /tmp",
+    "b": "dir /var",
+    "state": {
+      "cmd": "dir",
+      "args": "/var",
+      "line": "dir /var",
+      "isBlank": false,
+      "hasNS": false,
+      "ns": {
+        "v": "",
+        "ok": false
+      },
+      "filter": {
+        "v": "",
+        "ok": false
+      },
+      "fuzzy": {
+        "v": "",
+        "ok": false
+      },
+      "hasContext": {
+        "v": "",
+        "ok": false
+      },
+      "context": {
+        "v": "",
+        "ok": false
+      },
+      "dir": {
+        "v": "/var",
+        "ok": true
+      },
+      "cow": {
+        "v": "",
+        "ok": false
+      },
+      "rbac": [
+        "",
+        "",
+        false
+      ],
+      "xray": [
+        "",
+        "",
+        false
+      ],
+      "labels": {
+        "selector": "",
+        "error": ""
+      },
+      "is": {
+        "alias": false,
+        "bail": false,
+        "context": false,
+        "cow": false,
+        "dir": true,
+        "help": false,
+        "namespace": false,
+        "rbac": false,
+        "xray": false
+      },
+      "aliases": []
+    }
+  }
+]

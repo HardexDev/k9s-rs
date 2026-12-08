@@ -1,0 +1,678 @@
+{
+  "cases": [
+    {
+      "in": "",
+      "string": "",
+      "error": "",
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "in": "a",
+      "string": "a",
+      "error": "",
+      "matches": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "in": "!a",
+      "string": "!a",
+      "error": "",
+      "matches": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "in": "a=b",
+      "string": "a=b",
+      "error": "",
+      "matches": [
+        false,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "in": "a==b",
+      "string": "a==b",
+      "error": "",
+      "matches": [
+        false,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "in": "a!=b",
+      "string": "a!=b",
+      "error": "",
+      "matches": [
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "in": "a=",
+      "string": "a=",
+      "error": "",
+      "matches": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "in": "a in (b,c)",
+      "string": "a in (b,c)",
+      "error": "",
+      "matches": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "in": "a notin (b,c)",
+      "string": "a notin (b,c)",
+      "error": "",
+      "matches": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "in": "a in ()",
+      "string": "a in ()",
+      "error": "",
+      "matches": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "in": "a in (,)",
+      "string": "a in ()",
+      "error": "",
+      "matches": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "in": "a in (b,,c)",
+      "string": "a in (,b,c)",
+      "error": "",
+      "matches": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "in": "a\u003e1",
+      "string": "a\u003e1",
+      "error": "",
+      "matches": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "in": "a\u003c10",
+      "string": "a\u003c10",
+      "error": "",
+      "matches": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "in": "a\u003ex",
+      "string": "",
+      "error": "unable to parse requirement: values[0]: Invalid value: \"x\": for 'Gt', 'Lt' operators, the value must be an integer",
+      "matches": []
+    },
+    {
+      "in": "a\u003e-1",
+      "string": "",
+      "error": "unable to parse requirement: values[0][a]: Invalid value: \"-1\": a valid label must be an empty string or consist of alphanumeric characters, '-', '_' or '.', and must start and end with an alphanumeric character (e.g. 'MyValue',  or 'my_value',  or '12345', regex used for validation is '(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?')",
+      "matches": []
+    },
+    {
+      "in": "a\u003c01",
+      "string": "a\u003c01",
+      "error": "",
+      "matches": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "in": "a=b,c",
+      "string": "a=b,c",
+      "error": "",
+      "matches": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "in": "c,a=b,!d",
+      "string": "a=b,c,!d",
+      "error": "",
+      "matches": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "in": "a=b,a=c",
+      "string": "a=b,a=c",
+      "error": "",
+      "matches": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "in": "x in (a",
+      "string": "",
+      "error": "unable to parse requirement: found '', expected: ',' or ')'",
+      "matches": []
+    },
+    {
+      "in": "x in (a,",
+      "string": "",
+      "error": "unable to parse requirement: found '', expected: ',', or identifier",
+      "matches": []
+    },
+    {
+      "in": "a=b,",
+      "string": "",
+      "error": "found '', expected: identifier after ','",
+      "matches": []
+    },
+    {
+      "in": "=b",
+      "string": "",
+      "error": "found '=', expected: !, identifier, or 'end of string'",
+      "matches": []
+    },
+    {
+      "in": ",a",
+      "string": "",
+      "error": "found ',', expected: !, identifier, or 'end of string'",
+      "matches": []
+    },
+    {
+      "in": "a b",
+      "string": "",
+      "error": "unable to parse requirement: found 'b', expected: in, notin, =, ==, !=, gt, lt",
+      "matches": []
+    },
+    {
+      "in": "a=b c",
+      "string": "",
+      "error": "found 'c', expected: ',' or 'end of string'",
+      "matches": []
+    },
+    {
+      "in": "a in b",
+      "string": "",
+      "error": "unable to parse requirement: found 'b' expected: '('",
+      "matches": []
+    },
+    {
+      "in": "a=(b)",
+      "string": "",
+      "error": "unable to parse requirement: found '(', expected: identifier",
+      "matches": []
+    },
+    {
+      "in": "!",
+      "string": "",
+      "error": "unable to parse requirement: found '', expected: identifier",
+      "matches": []
+    },
+    {
+      "in": "!a=b",
+      "string": "",
+      "error": "found '=', expected: ',' or 'end of string'",
+      "matches": []
+    },
+    {
+      "in": "in in (in)",
+      "string": "in in (in)",
+      "error": "",
+      "matches": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "in": "notin notin (notin)",
+      "string": "notin notin (notin)",
+      "error": "",
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "in": "a/b=c",
+      "string": "a/b=c",
+      "error": "",
+      "matches": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "in": "ex.com/b=c",
+      "string": "ex.com/b=c",
+      "error": "",
+      "matches": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "in": "Ex.com/b=c",
+      "string": "",
+      "error": "unable to parse requirement: \u003cnil\u003e: Invalid value: \"Ex.com/b\": prefix part a lowercase RFC 1123 subdomain must consist of lower case alphanumeric characters, '-' or '.', and must start and end with an alphanumeric character (e.g. 'example.com', regex used for validation is '[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*')",
+      "matches": []
+    },
+    {
+      "in": "/b=c",
+      "string": "",
+      "error": "unable to parse requirement: \u003cnil\u003e: Invalid value: \"/b\": prefix part must be non-empty",
+      "matches": []
+    },
+    {
+      "in": "a/=c",
+      "string": "",
+      "error": "unable to parse requirement: \u003cnil\u003e: Invalid value: \"a/\": name part must be non-empty; name part must consist of alphanumeric characters, '-', '_' or '.', and must start and end with an alphanumeric character (e.g. 'MyName',  or 'my.name',  or '123-abc', regex used for validation is '([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9]')",
+      "matches": []
+    },
+    {
+      "in": "a=b_",
+      "string": "",
+      "error": "unable to parse requirement: values[0][a]: Invalid value: \"b_\": a valid label must be an empty string or consist of alphanumeric characters, '-', '_' or '.', and must start and end with an alphanumeric character (e.g. 'MyValue',  or 'my_value',  or '12345', regex used for validation is '(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?')",
+      "matches": []
+    },
+    {
+      "in": "a=_b",
+      "string": "",
+      "error": "unable to parse requirement: values[0][a]: Invalid value: \"_b\": a valid label must be an empty string or consist of alphanumeric characters, '-', '_' or '.', and must start and end with an alphanumeric character (e.g. 'MyValue',  or 'my_value',  or '12345', regex used for validation is '(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?')",
+      "matches": []
+    },
+    {
+      "in": "a=b.c-d_e",
+      "string": "a=b.c-d_e",
+      "error": "",
+      "matches": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "in": "  a  =  b  ,  c  in  ( d , e )  ",
+      "string": "a=b,c in (d,e)",
+      "error": "",
+      "matches": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "in": "a\tin\t(b)",
+      "string": "a in (b)",
+      "error": "",
+      "matches": [
+        false,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "in": "a=é",
+      "string": "",
+      "error": "unable to parse requirement: values[0][a]: Invalid value: \"é\": a valid label must be an empty string or consist of alphanumeric characters, '-', '_' or '.', and must start and end with an alphanumeric character (e.g. 'MyValue',  or 'my_value',  or '12345', regex used for validation is '(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?')",
+      "matches": []
+    },
+    {
+      "in": "é=a",
+      "string": "",
+      "error": "unable to parse requirement: \u003cnil\u003e: Invalid value: \"é\": name part must consist of alphanumeric characters, '-', '_' or '.', and must start and end with an alphanumeric character (e.g. 'MyName',  or 'my.name',  or '123-abc', regex used for validation is '([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9]')",
+      "matches": []
+    },
+    {
+      "in": "a=b\u0000c",
+      "string": "",
+      "error": "found 'c', expected: ',' or 'end of string'",
+      "matches": []
+    },
+    {
+      "in": "a=!b",
+      "string": "",
+      "error": "unable to parse requirement: found '!', expected: identifier",
+      "matches": []
+    },
+    {
+      "in": "a!b",
+      "string": "",
+      "error": "unable to parse requirement: found '!', expected: in, notin, =, ==, !=, gt, lt",
+      "matches": []
+    },
+    {
+      "in": "a\u003c=1",
+      "string": "",
+      "error": "unable to parse requirement: found '=', expected: identifier",
+      "matches": []
+    },
+    {
+      "in": "a\u003e=1",
+      "string": "",
+      "error": "unable to parse requirement: found '=', expected: identifier",
+      "matches": []
+    },
+    {
+      "in": "a=\u003e1",
+      "string": "",
+      "error": "unable to parse requirement: found '\u003e', expected: identifier",
+      "matches": []
+    },
+    {
+      "in": "a\u003ex_",
+      "string": "",
+      "error": "unable to parse requirement: [values[0]: Invalid value: \"x_\": for 'Gt', 'Lt' operators, the value must be an integer, values[0][a]: Invalid value: \"x_\": a valid label must be an empty string or consist of alphanumeric characters, '-', '_' or '.', and must start and end with an alphanumeric character (e.g. 'MyValue',  or 'my_value',  or '12345', regex used for validation is '(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?')]",
+      "matches": []
+    },
+    {
+      "in": "a in (c_,b_)",
+      "string": "",
+      "error": "unable to parse requirement: [values[0][a]: Invalid value: \"b_\": a valid label must be an empty string or consist of alphanumeric characters, '-', '_' or '.', and must start and end with an alphanumeric character (e.g. 'MyValue',  or 'my_value',  or '12345', regex used for validation is '(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?'), values[1][a]: Invalid value: \"c_\": a valid label must be an empty string or consist of alphanumeric characters, '-', '_' or '.', and must start and end with an alphanumeric character (e.g. 'MyValue',  or 'my_value',  or '12345', regex used for validation is '(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?')]",
+      "matches": []
+    },
+    {
+      "in": "a in (b_,b_)",
+      "string": "",
+      "error": "unable to parse requirement: values[0][a]: Invalid value: \"b_\": a valid label must be an empty string or consist of alphanumeric characters, '-', '_' or '.', and must start and end with an alphanumeric character (e.g. 'MyValue',  or 'my_value',  or '12345', regex used for validation is '(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?')",
+      "matches": []
+    },
+    {
+      "in": "a=\"b\"",
+      "string": "",
+      "error": "unable to parse requirement: values[0][a]: Invalid value: \"\\\"b\\\"\": a valid label must be an empty string or consist of alphanumeric characters, '-', '_' or '.', and must start and end with an alphanumeric character (e.g. 'MyValue',  or 'my_value',  or '12345', regex used for validation is '(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?')",
+      "matches": []
+    },
+    {
+      "in": "a/b/c",
+      "string": "",
+      "error": "unable to parse requirement: \u003cnil\u003e: Invalid value: \"a/b/c\": a valid label key must consist of alphanumeric characters, '-', '_' or '.', and must start and end with an alphanumeric character (e.g. 'MyName',  or 'my.name',  or '123-abc', regex used for validation is '([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9]') with an optional DNS subdomain prefix and '/' (e.g. 'example.com/MyName')",
+      "matches": []
+    }
+  ],
+  "sets": [
+    {},
+    {
+      "a": "b"
+    },
+    {
+      "a": "c"
+    },
+    {
+      "a": ""
+    },
+    {
+      "a": "b",
+      "c": "x"
+    },
+    {
+      "a": "b",
+      "c": "x",
+      "d": "y"
+    },
+    {
+      "a": "5"
+    },
+    {
+      "a": "-3"
+    },
+    {
+      "a": "x"
+    },
+    {
+      "in": "in",
+      "notin": "z"
+    },
+    {
+      "a/b": "c",
+      "ex.com/b": "c"
+    }
+  ]
+}
