@@ -1,0 +1,17 @@
+{
+  "gvrs": ["apps/v1/deployments", "v1/pods", "v1beta1/pods", "pods", "", "users", "helm", "helm-history", "v1/secrets", "v1/namespaces",
+    "v1/pods:logs", "apps/v1/deployments:scale", "a/b/c/d", "a:b:c", "apps/v1/deployments:", ":x", "/", "//", "v1/", "/v1/pods",
+    "contexts", "aliases", "rbac", "policy", "quit", "metrics.k8s.io/v1beta1/pods", "my crd/v1/x", "a /b", "x/y z", "cert-manager.io/v1/certificates",
+    "Pods", "apps//deployments", "rbac.authorization.k8s.io/v1/clusterroles", "events.k8s.io/v1/events", "screendumps", "dirs", "cpu", "workloads"],
+  "subresources": ["scale", "", "logs"],
+  "fqnNames": ["", "foo", "ns/foo", "../x", "/abs", "a//b/"],
+  "gvAndR": [["apps/v1", "deployments"], ["v1", "pods"], ["", "pods"], ["apps/v1/", "x"], ["apps/v1", ""], ["a/../b", "c"], ["", ""], ["/v1", "/pods/"]],
+  "fromMeta": [["apps", "v1", "deployments"], ["", "v1", "pods"], ["", "", "pods"], ["g", "", "r"], ["", "", ""], ["a.b", "v1", "c/d"]],
+  "crds": [
+    {"group": "cert-manager.io", "kind": "Certificate", "plural": "certificates",
+     "versions": [{"name": "v1", "served": true, "deprecated": false}, {"name": "v1alpha2", "served": true, "deprecated": true}, {"name": "v1beta1", "served": false, "deprecated": false}]},
+    {"group": "keda.sh", "kind": "ScaledObject", "plural": "scaledobjects", "versions": []}
+  ],
+  "natural": ["a", "a1", "a01", "a001", "a2", "a10", "a10b", "a10a", "", "1", "01", "001", "10", "2", "abc", "ab", "ab1", "abc1", "Abc", "z", "0", "00",
+    "v1", "v1beta1", "v1beta2", "v1alpha1", "v2", "v10", "apps", "apps.k8s.io", "x9y", "x09y", "x9y1", "é", "e", "1a", "1b", "a 1", "a  1", "007", "7"]
+}

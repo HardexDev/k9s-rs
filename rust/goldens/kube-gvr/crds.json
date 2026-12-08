@@ -1,0 +1,12 @@
+[
+  {
+    "name": "certificates.cert-manager.io",
+    "versions": {
+      "cert-manager.io/v1/certificates": "v1"
+    }
+  },
+  {
+    "name": "scaledobjects.keda.sh",
+    "versions": {}
+  }
+]

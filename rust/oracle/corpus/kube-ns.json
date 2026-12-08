@@ -1,0 +1,12 @@
+{
+  "namespaces": ["", "all", "-", "*", "default", "kube-system", "ALL", " all", "all ", "n/a"],
+  "paths": ["a/b", "b", "/b", "a/b/c", "", "a/", "-/b", "a//b", "/", "//"],
+  "fqn": [["", "n"], ["ns", "n"], ["-", "n"], ["ns", ""], ["", ""], ["all", "x"]],
+  "can": [
+    {"verbs": null, "v": "describe"}, {"verbs": null, "v": "bozo"}, {"verbs": [], "v": "describe"},
+    {"verbs": ["get"], "v": "describe"}, {"verbs": ["get", "list", "watch"], "v": "view"}, {"verbs": ["list"], "v": "view"},
+    {"verbs": ["delete", "list", "watch"], "v": "delete"}, {"verbs": ["get", "list", "watch"], "v": "delete"},
+    {"verbs": ["path", "update", "watch"], "v": "edit"}, {"verbs": ["patch"], "v": "edit"}, {"verbs": ["get", "list", "watch"], "v": "edit"},
+    {"verbs": ["get"], "v": "get"}, {"verbs": ["*"], "v": "describe"}, {"verbs": ["get"], "v": ""}
+  ]
+}

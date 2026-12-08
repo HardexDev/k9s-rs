@@ -1,0 +1,526 @@
+[
+  {
+    "in": [
+      "gvAndR",
+      "apps/v1",
+      "deployments"
+    ],
+    "out": {
+      "asResourceName": "deployments.v1.apps",
+      "g": "apps",
+      "gr": {
+        "group": "apps",
+        "resource": "deployments"
+      },
+      "gv": {
+        "group": "apps",
+        "version": "v1"
+      },
+      "gvSub": "apps/v1",
+      "gvk": {
+        "group": "apps",
+        "kind": "deployments",
+        "version": "v1"
+      },
+      "gvr": {
+        "group": "apps",
+        "resource": "deployments",
+        "version": "v1"
+      },
+      "isAlias": false,
+      "isDecodable": false,
+      "isK8sRes": true,
+      "r": "deployments",
+      "sr": "",
+      "string": "apps/v1/deployments",
+      "v": "v1"
+    }
+  },
+  {
+    "in": [
+      "gvAndR",
+      "v1",
+      "pods"
+    ],
+    "out": {
+      "asResourceName": "pods",
+      "g": "",
+      "gr": {
+        "group": "",
+        "resource": "pods"
+      },
+      "gv": {
+        "group": "",
+        "version": "v1"
+      },
+      "gvSub": "v1",
+      "gvk": {
+        "group": "",
+        "kind": "pods",
+        "version": "v1"
+      },
+      "gvr": {
+        "group": "",
+        "resource": "pods",
+        "version": "v1"
+      },
+      "isAlias": false,
+      "isDecodable": false,
+      "isK8sRes": true,
+      "r": "pods",
+      "sr": "",
+      "string": "v1/pods",
+      "v": "v1"
+    }
+  },
+  {
+    "in": [
+      "gvAndR",
+      "",
+      "pods"
+    ],
+    "out": {
+      "asResourceName": "pods",
+      "g": "",
+      "gr": {
+        "group": "",
+        "resource": "pods"
+      },
+      "gv": {
+        "group": "",
+        "version": ""
+      },
+      "gvSub": "",
+      "gvk": {
+        "group": "",
+        "kind": "pods",
+        "version": ""
+      },
+      "gvr": {
+        "group": "",
+        "resource": "pods",
+        "version": ""
+      },
+      "isAlias": true,
+      "isDecodable": false,
+      "isK8sRes": false,
+      "r": "pods",
+      "sr": "",
+      "string": "pods",
+      "v": ""
+    }
+  },
+  {
+    "in": [
+      "gvAndR",
+      "apps/v1/",
+      "x"
+    ],
+    "out": {
+      "asResourceName": "x.v1.apps",
+      "g": "apps",
+      "gr": {
+        "group": "apps",
+        "resource": "x"
+      },
+      "gv": {
+        "group": "apps",
+        "version": "v1"
+      },
+      "gvSub": "apps/v1",
+      "gvk": {
+        "group": "apps",
+        "kind": "x",
+        "version": "v1"
+      },
+      "gvr": {
+        "group": "apps",
+        "resource": "x",
+        "version": "v1"
+      },
+      "isAlias": false,
+      "isDecodable": false,
+      "isK8sRes": true,
+      "r": "x",
+      "sr": "",
+      "string": "apps/v1/x",
+      "v": "v1"
+    }
+  },
+  {
+    "in": [
+      "gvAndR",
+      "apps/v1",
+      ""
+    ],
+    "out": {
+      "asResourceName": "v1",
+      "g": "",
+      "gr": {
+        "group": "",
+        "resource": "v1"
+      },
+      "gv": {
+        "group": "",
+        "version": "apps"
+      },
+      "gvSub": "apps",
+      "gvk": {
+        "group": "",
+        "kind": "v1",
+        "version": "apps"
+      },
+      "gvr": {
+        "group": "",
+        "resource": "v1",
+        "version": "apps"
+      },
+      "isAlias": false,
+      "isDecodable": false,
+      "isK8sRes": true,
+      "r": "v1",
+      "sr": "",
+      "string": "apps/v1",
+      "v": "apps"
+    }
+  },
+  {
+    "in": [
+      "gvAndR",
+      "a/../b",
+      "c"
+    ],
+    "out": {
+      "asResourceName": "c",
+      "g": "",
+      "gr": {
+        "group": "",
+        "resource": "c"
+      },
+      "gv": {
+        "group": "",
+        "version": "b"
+      },
+      "gvSub": "b",
+      "gvk": {
+        "group": "",
+        "kind": "c",
+        "version": "b"
+      },
+      "gvr": {
+        "group": "",
+        "resource": "c",
+        "version": "b"
+      },
+      "isAlias": false,
+      "isDecodable": false,
+      "isK8sRes": true,
+      "r": "c",
+      "sr": "",
+      "string": "b/c",
+      "v": "b"
+    }
+  },
+  {
+    "in": [
+      "gvAndR",
+      "",
+      ""
+    ],
+    "out": {
+      "asResourceName": "",
+      "g": "",
+      "gr": {
+        "group": "",
+        "resource": ""
+      },
+      "gv": {
+        "group": "",
+        "version": ""
+      },
+      "gvSub": "",
+      "gvk": {
+        "group": "",
+        "kind": "",
+        "version": ""
+      },
+      "gvr": {
+        "group": "",
+        "resource": "",
+        "version": ""
+      },
+      "isAlias": true,
+      "isDecodable": false,
+      "isK8sRes": false,
+      "r": "",
+      "sr": "",
+      "string": "",
+      "v": ""
+    }
+  },
+  {
+    "in": [
+      "gvAndR",
+      "/v1",
+      "/pods/"
+    ],
+    "out": {
+      "asResourceName": "pods",
+      "g": "",
+      "gr": {
+        "group": "",
+        "resource": "pods"
+      },
+      "gv": {
+        "group": "",
+        "version": "v1"
+      },
+      "gvSub": "v1",
+      "gvk": {
+        "group": "",
+        "kind": "pods",
+        "version": "v1"
+      },
+      "gvr": {
+        "group": "",
+        "resource": "pods",
+        "version": "v1"
+      },
+      "isAlias": false,
+      "isDecodable": false,
+      "isK8sRes": true,
+      "r": "pods",
+      "sr": "",
+      "string": "/v1/pods",
+      "v": "v1"
+    }
+  },
+  {
+    "in": [
+      "fromMeta",
+      "apps",
+      "v1",
+      "deployments"
+    ],
+    "out": {
+      "asResourceName": "deployments.v1.apps",
+      "g": "apps",
+      "gr": {
+        "group": "apps",
+        "resource": "deployments"
+      },
+      "gv": {
+        "group": "apps",
+        "version": "v1"
+      },
+      "gvSub": "apps/v1",
+      "gvk": {
+        "group": "apps",
+        "kind": "deployments",
+        "version": "v1"
+      },
+      "gvr": {
+        "group": "apps",
+        "resource": "deployments",
+        "version": "v1"
+      },
+      "isAlias": false,
+      "isDecodable": false,
+      "isK8sRes": true,
+      "r": "deployments",
+      "sr": "",
+      "string": "apps/v1/deployments",
+      "v": "v1"
+    }
+  },
+  {
+    "in": [
+      "fromMeta",
+      "",
+      "v1",
+      "pods"
+    ],
+    "out": {
+      "asResourceName": "pods",
+      "g": "",
+      "gr": {
+        "group": "",
+        "resource": "pods"
+      },
+      "gv": {
+        "group": "",
+        "version": "v1"
+      },
+      "gvSub": "v1",
+      "gvk": {
+        "group": "",
+        "kind": "pods",
+        "version": "v1"
+      },
+      "gvr": {
+        "group": "",
+        "resource": "pods",
+        "version": "v1"
+      },
+      "isAlias": false,
+      "isDecodable": false,
+      "isK8sRes": true,
+      "r": "pods",
+      "sr": "",
+      "string": "v1/pods",
+      "v": "v1"
+    }
+  },
+  {
+    "in": [
+      "fromMeta",
+      "",
+      "",
+      "pods"
+    ],
+    "out": {
+      "asResourceName": "pods",
+      "g": "",
+      "gr": {
+        "group": "",
+        "resource": "pods"
+      },
+      "gv": {
+        "group": "",
+        "version": ""
+      },
+      "gvSub": "",
+      "gvk": {
+        "group": "",
+        "kind": "pods",
+        "version": ""
+      },
+      "gvr": {
+        "group": "",
+        "resource": "pods",
+        "version": ""
+      },
+      "isAlias": true,
+      "isDecodable": false,
+      "isK8sRes": false,
+      "r": "pods",
+      "sr": "",
+      "string": "pods",
+      "v": ""
+    }
+  },
+  {
+    "in": [
+      "fromMeta",
+      "g",
+      "",
+      "r"
+    ],
+    "out": {
+      "asResourceName": "r",
+      "g": "",
+      "gr": {
+        "group": "",
+        "resource": "r"
+      },
+      "gv": {
+        "group": "",
+        "version": "g"
+      },
+      "gvSub": "g",
+      "gvk": {
+        "group": "",
+        "kind": "r",
+        "version": "g"
+      },
+      "gvr": {
+        "group": "",
+        "resource": "r",
+        "version": "g"
+      },
+      "isAlias": false,
+      "isDecodable": false,
+      "isK8sRes": true,
+      "r": "r",
+      "sr": "",
+      "string": "g/r",
+      "v": "g"
+    }
+  },
+  {
+    "in": [
+      "fromMeta",
+      "",
+      "",
+      ""
+    ],
+    "out": {
+      "asResourceName": "",
+      "g": "",
+      "gr": {
+        "group": "",
+        "resource": ""
+      },
+      "gv": {
+        "group": "",
+        "version": ""
+      },
+      "gvSub": "",
+      "gvk": {
+        "group": "",
+        "kind": "",
+        "version": ""
+      },
+      "gvr": {
+        "group": "",
+        "resource": "",
+        "version": ""
+      },
+      "isAlias": true,
+      "isDecodable": false,
+      "isK8sRes": false,
+      "r": "",
+      "sr": "",
+      "string": "",
+      "v": ""
+    }
+  },
+  {
+    "in": [
+      "fromMeta",
+      "a.b",
+      "v1",
+      "c/d"
+    ],
+    "out": {
+      "asResourceName": "",
+      "g": "",
+      "gr": {
+        "group": "",
+        "resource": ""
+      },
+      "gv": {
+        "group": "",
+        "version": ""
+      },
+      "gvSub": "",
+      "gvk": {
+        "group": "",
+        "kind": "",
+        "version": ""
+      },
+      "gvr": {
+        "group": "",
+        "resource": "",
+        "version": ""
+      },
+      "isAlias": false,
+      "isDecodable": false,
+      "isK8sRes": true,
+      "r": "",
+      "sr": "",
+      "string": "a.b/v1/c/d",
+      "v": ""
+    }
+  }
+]

@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Config
+current-context: plain
+clusters:
+  - name: plain
+    cluster:
+      server: http://plain.example:8080
+  - name: noscheme
+    cluster:
+      server: noscheme.example:6443
+  - name: noserver
+    cluster:
+      insecure-skip-tls-verify: true
+contexts:
+  - name: plain
+    context:
+      cluster: plain
+      user: tok
+  - name: noscheme
+    context:
+      cluster: noscheme
+      user: tok
+  - name: noserver
+    context:
+      cluster: noserver
+      user: tok
+users:
+  - name: tok
+    user:
+      token: plain-token

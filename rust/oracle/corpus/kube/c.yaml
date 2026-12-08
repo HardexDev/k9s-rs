@@ -1,0 +1,62 @@
+apiVersion: v1
+kind: Config
+clusters:
+  - name: c-proxy
+    cluster:
+      server: https://c.example:443/prefix/?q=1#frag
+      proxy-url: http://proxy.example:3128
+      tls-server-name: tls.example
+      certificate-authority-data: ZmFrZQ==
+  - name: c-badproxy
+    cluster:
+      server: https://c.example:443
+      proxy-url: ftp://proxy.example
+contexts:
+  - name: ctx-exec
+    context:
+      cluster: nope
+      user: u-exec
+  - name: ctx-proxy
+    context:
+      cluster: c-proxy
+      user: u-file
+      namespace: ns-c
+  - name: ctx-bad-user
+    context:
+      cluster: c-proxy
+      user: u-bad
+  - name: ctx-exec-v1
+    context:
+      cluster: c-proxy
+      user: u-exec-v1
+  - name: ctx-badproxy
+    context:
+      cluster: c-badproxy
+      user: u-file
+  - name: ctx-nouser
+    context:
+      cluster: c-proxy
+      user: ghost
+users:
+  - name: u-exec
+    user:
+      exec:
+        apiVersion: client.authentication.k8s.io/v1beta1
+        command: ./bin/auth
+        args: ["x"]
+  - name: u-exec-v1
+    user:
+      exec:
+        apiVersion: client.authentication.k8s.io/v1
+        command: gcloud-auth
+  - name: u-file
+    user:
+      tokenFile: certs/token
+      as: imp-user
+      as-groups: [ga, gb]
+  - name: u-bad
+    user:
+      token: tok
+      username: bob
+      password: secret
+      client-certificate-data: ZnJlZA==

@@ -1,0 +1,4980 @@
+[
+  {
+    "asResourceName": "deployments.v1.apps",
+    "fqn": {
+      "": "deployments.v1.apps",
+      "../x": "x",
+      "/abs": "deployments.v1.apps/abs",
+      "a//b/": "deployments.v1.apps/a/b",
+      "foo": "deployments.v1.apps/foo",
+      "ns/foo": "deployments.v1.apps/ns/foo"
+    },
+    "g": "apps",
+    "gr": {
+      "group": "apps",
+      "resource": "deployments"
+    },
+    "gv": {
+      "group": "apps",
+      "version": "v1"
+    },
+    "gvSub": "apps/v1",
+    "gvk": {
+      "group": "apps",
+      "kind": "deployments",
+      "version": "v1"
+    },
+    "gvr": {
+      "group": "apps",
+      "resource": "deployments",
+      "version": "v1"
+    },
+    "in": "apps/v1/deployments",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "deployments",
+    "sr": "",
+    "string": "apps/v1/deployments",
+    "v": "v1",
+    "withSub": {
+      "": {
+        "asResourceName": "deployments.v1.apps",
+        "g": "apps",
+        "gr": {
+          "group": "apps",
+          "resource": "deployments"
+        },
+        "gv": {
+          "group": "apps",
+          "version": "v1"
+        },
+        "gvSub": "apps/v1",
+        "gvk": {
+          "group": "apps",
+          "kind": "deployments",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "apps",
+          "resource": "deployments",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "deployments",
+        "sr": "",
+        "string": "apps/v1/deployments:",
+        "v": "v1"
+      },
+      "logs": {
+        "asResourceName": "deployments.v1.apps",
+        "g": "apps",
+        "gr": {
+          "group": "apps",
+          "resource": "deployments"
+        },
+        "gv": {
+          "group": "apps",
+          "version": "v1"
+        },
+        "gvSub": "apps/v1",
+        "gvk": {
+          "group": "apps",
+          "kind": "deployments",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "apps",
+          "resource": "deployments",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "deployments",
+        "sr": "logs",
+        "string": "apps/v1/deployments:logs",
+        "v": "v1"
+      },
+      "scale": {
+        "asResourceName": "deployments.v1.apps",
+        "g": "apps",
+        "gr": {
+          "group": "apps",
+          "resource": "deployments"
+        },
+        "gv": {
+          "group": "apps",
+          "version": "v1"
+        },
+        "gvSub": "apps/v1",
+        "gvk": {
+          "group": "apps",
+          "kind": "deployments",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "apps",
+          "resource": "deployments",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "deployments",
+        "sr": "scale",
+        "string": "apps/v1/deployments:scale",
+        "v": "v1"
+      }
+    }
+  },
+  {
+    "asResourceName": "pods",
+    "fqn": {
+      "": "pods",
+      "../x": "x",
+      "/abs": "pods/abs",
+      "a//b/": "pods/a/b",
+      "foo": "pods/foo",
+      "ns/foo": "pods/ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": "pods"
+    },
+    "gv": {
+      "group": "",
+      "version": "v1"
+    },
+    "gvSub": "v1",
+    "gvk": {
+      "group": "",
+      "kind": "pods",
+      "version": "v1"
+    },
+    "gvr": {
+      "group": "",
+      "resource": "pods",
+      "version": "v1"
+    },
+    "in": "v1/pods",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "pods",
+    "sr": "",
+    "string": "v1/pods",
+    "v": "v1",
+    "withSub": {
+      "": {
+        "asResourceName": "pods",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "pods"
+        },
+        "gv": {
+          "group": "",
+          "version": "v1"
+        },
+        "gvSub": "v1",
+        "gvk": {
+          "group": "",
+          "kind": "pods",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "",
+          "resource": "pods",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "pods",
+        "sr": "",
+        "string": "v1/pods:",
+        "v": "v1"
+      },
+      "logs": {
+        "asResourceName": "pods",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "pods"
+        },
+        "gv": {
+          "group": "",
+          "version": "v1"
+        },
+        "gvSub": "v1",
+        "gvk": {
+          "group": "",
+          "kind": "pods",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "",
+          "resource": "pods",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "pods",
+        "sr": "logs",
+        "string": "v1/pods:logs",
+        "v": "v1"
+      },
+      "scale": {
+        "asResourceName": "pods",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "pods"
+        },
+        "gv": {
+          "group": "",
+          "version": "v1"
+        },
+        "gvSub": "v1",
+        "gvk": {
+          "group": "",
+          "kind": "pods",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "",
+          "resource": "pods",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "pods",
+        "sr": "scale",
+        "string": "v1/pods:scale",
+        "v": "v1"
+      }
+    }
+  },
+  {
+    "asResourceName": "pods",
+    "fqn": {
+      "": "pods",
+      "../x": "x",
+      "/abs": "pods/abs",
+      "a//b/": "pods/a/b",
+      "foo": "pods/foo",
+      "ns/foo": "pods/ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": "pods"
+    },
+    "gv": {
+      "group": "",
+      "version": "v1beta1"
+    },
+    "gvSub": "v1beta1",
+    "gvk": {
+      "group": "",
+      "kind": "pods",
+      "version": "v1beta1"
+    },
+    "gvr": {
+      "group": "",
+      "resource": "pods",
+      "version": "v1beta1"
+    },
+    "in": "v1beta1/pods",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "pods",
+    "sr": "",
+    "string": "v1beta1/pods",
+    "v": "v1beta1",
+    "withSub": {
+      "": {
+        "asResourceName": "pods",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "pods"
+        },
+        "gv": {
+          "group": "",
+          "version": "v1beta1"
+        },
+        "gvSub": "v1beta1",
+        "gvk": {
+          "group": "",
+          "kind": "pods",
+          "version": "v1beta1"
+        },
+        "gvr": {
+          "group": "",
+          "resource": "pods",
+          "version": "v1beta1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "pods",
+        "sr": "",
+        "string": "v1beta1/pods:",
+        "v": "v1beta1"
+      },
+      "logs": {
+        "asResourceName": "pods",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "pods"
+        },
+        "gv": {
+          "group": "",
+          "version": "v1beta1"
+        },
+        "gvSub": "v1beta1",
+        "gvk": {
+          "group": "",
+          "kind": "pods",
+          "version": "v1beta1"
+        },
+        "gvr": {
+          "group": "",
+          "resource": "pods",
+          "version": "v1beta1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "pods",
+        "sr": "logs",
+        "string": "v1beta1/pods:logs",
+        "v": "v1beta1"
+      },
+      "scale": {
+        "asResourceName": "pods",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "pods"
+        },
+        "gv": {
+          "group": "",
+          "version": "v1beta1"
+        },
+        "gvSub": "v1beta1",
+        "gvk": {
+          "group": "",
+          "kind": "pods",
+          "version": "v1beta1"
+        },
+        "gvr": {
+          "group": "",
+          "resource": "pods",
+          "version": "v1beta1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "pods",
+        "sr": "scale",
+        "string": "v1beta1/pods:scale",
+        "v": "v1beta1"
+      }
+    }
+  },
+  {
+    "asResourceName": "pods",
+    "fqn": {
+      "": "pods",
+      "../x": "x",
+      "/abs": "pods/abs",
+      "a//b/": "pods/a/b",
+      "foo": "pods/foo",
+      "ns/foo": "pods/ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": "pods"
+    },
+    "gv": {
+      "group": "",
+      "version": ""
+    },
+    "gvSub": "",
+    "gvk": {
+      "group": "",
+      "kind": "pods",
+      "version": ""
+    },
+    "gvr": {
+      "group": "",
+      "resource": "pods",
+      "version": ""
+    },
+    "in": "pods",
+    "isAlias": true,
+    "isDecodable": false,
+    "isK8sRes": false,
+    "r": "pods",
+    "sr": "",
+    "string": "pods",
+    "v": "",
+    "withSub": {
+      "": {
+        "asResourceName": "pods",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "pods"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "pods",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "pods",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "pods",
+        "sr": "",
+        "string": "pods:",
+        "v": ""
+      },
+      "logs": {
+        "asResourceName": "pods",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "pods"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "pods",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "pods",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "pods",
+        "sr": "logs",
+        "string": "pods:logs",
+        "v": ""
+      },
+      "scale": {
+        "asResourceName": "pods",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "pods"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "pods",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "pods",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "pods",
+        "sr": "scale",
+        "string": "pods:scale",
+        "v": ""
+      }
+    }
+  },
+  {
+    "asResourceName": "",
+    "fqn": {
+      "": "",
+      "../x": "../x",
+      "/abs": "/abs",
+      "a//b/": "a/b",
+      "foo": "foo",
+      "ns/foo": "ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": ""
+    },
+    "gv": {
+      "group": "",
+      "version": ""
+    },
+    "gvSub": "",
+    "gvk": {
+      "group": "",
+      "kind": "",
+      "version": ""
+    },
+    "gvr": {
+      "group": "",
+      "resource": "",
+      "version": ""
+    },
+    "in": "",
+    "isAlias": true,
+    "isDecodable": false,
+    "isK8sRes": false,
+    "r": "",
+    "sr": "",
+    "string": "",
+    "v": "",
+    "withSub": {
+      "": {
+        "asResourceName": "",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": ""
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "",
+        "sr": "",
+        "string": ":",
+        "v": ""
+      },
+      "logs": {
+        "asResourceName": "",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": ""
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "",
+        "sr": "logs",
+        "string": ":logs",
+        "v": ""
+      },
+      "scale": {
+        "asResourceName": "",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": ""
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "",
+        "sr": "scale",
+        "string": ":scale",
+        "v": ""
+      }
+    }
+  },
+  {
+    "asResourceName": "users",
+    "fqn": {
+      "": "users",
+      "../x": "x",
+      "/abs": "users/abs",
+      "a//b/": "users/a/b",
+      "foo": "users/foo",
+      "ns/foo": "users/ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": "users"
+    },
+    "gv": {
+      "group": "",
+      "version": ""
+    },
+    "gvSub": "",
+    "gvk": {
+      "group": "",
+      "kind": "users",
+      "version": ""
+    },
+    "gvr": {
+      "group": "",
+      "resource": "users",
+      "version": ""
+    },
+    "in": "users",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "users",
+    "sr": "",
+    "string": "users",
+    "v": "",
+    "withSub": {
+      "": {
+        "asResourceName": "users",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "users"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "users",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "users",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "users",
+        "sr": "",
+        "string": "users:",
+        "v": ""
+      },
+      "logs": {
+        "asResourceName": "users",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "users"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "users",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "users",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "users",
+        "sr": "logs",
+        "string": "users:logs",
+        "v": ""
+      },
+      "scale": {
+        "asResourceName": "users",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "users"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "users",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "users",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "users",
+        "sr": "scale",
+        "string": "users:scale",
+        "v": ""
+      }
+    }
+  },
+  {
+    "asResourceName": "helm",
+    "fqn": {
+      "": "helm",
+      "../x": "x",
+      "/abs": "helm/abs",
+      "a//b/": "helm/a/b",
+      "foo": "helm/foo",
+      "ns/foo": "helm/ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": "helm"
+    },
+    "gv": {
+      "group": "",
+      "version": ""
+    },
+    "gvSub": "",
+    "gvk": {
+      "group": "",
+      "kind": "helm",
+      "version": ""
+    },
+    "gvr": {
+      "group": "",
+      "resource": "helm",
+      "version": ""
+    },
+    "in": "helm",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "helm",
+    "sr": "",
+    "string": "helm",
+    "v": "",
+    "withSub": {
+      "": {
+        "asResourceName": "helm",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "helm"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "helm",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "helm",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "helm",
+        "sr": "",
+        "string": "helm:",
+        "v": ""
+      },
+      "logs": {
+        "asResourceName": "helm",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "helm"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "helm",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "helm",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "helm",
+        "sr": "logs",
+        "string": "helm:logs",
+        "v": ""
+      },
+      "scale": {
+        "asResourceName": "helm",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "helm"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "helm",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "helm",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "helm",
+        "sr": "scale",
+        "string": "helm:scale",
+        "v": ""
+      }
+    }
+  },
+  {
+    "asResourceName": "helm-history",
+    "fqn": {
+      "": "helm-history",
+      "../x": "x",
+      "/abs": "helm-history/abs",
+      "a//b/": "helm-history/a/b",
+      "foo": "helm-history/foo",
+      "ns/foo": "helm-history/ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": "helm-history"
+    },
+    "gv": {
+      "group": "",
+      "version": ""
+    },
+    "gvSub": "",
+    "gvk": {
+      "group": "",
+      "kind": "helm-history",
+      "version": ""
+    },
+    "gvr": {
+      "group": "",
+      "resource": "helm-history",
+      "version": ""
+    },
+    "in": "helm-history",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "helm-history",
+    "sr": "",
+    "string": "helm-history",
+    "v": "",
+    "withSub": {
+      "": {
+        "asResourceName": "helm-history",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "helm-history"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "helm-history",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "helm-history",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "helm-history",
+        "sr": "",
+        "string": "helm-history:",
+        "v": ""
+      },
+      "logs": {
+        "asResourceName": "helm-history",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "helm-history"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "helm-history",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "helm-history",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "helm-history",
+        "sr": "logs",
+        "string": "helm-history:logs",
+        "v": ""
+      },
+      "scale": {
+        "asResourceName": "helm-history",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "helm-history"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "helm-history",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "helm-history",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "helm-history",
+        "sr": "scale",
+        "string": "helm-history:scale",
+        "v": ""
+      }
+    }
+  },
+  {
+    "asResourceName": "secrets",
+    "fqn": {
+      "": "secrets",
+      "../x": "x",
+      "/abs": "secrets/abs",
+      "a//b/": "secrets/a/b",
+      "foo": "secrets/foo",
+      "ns/foo": "secrets/ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": "secrets"
+    },
+    "gv": {
+      "group": "",
+      "version": "v1"
+    },
+    "gvSub": "v1",
+    "gvk": {
+      "group": "",
+      "kind": "secrets",
+      "version": "v1"
+    },
+    "gvr": {
+      "group": "",
+      "resource": "secrets",
+      "version": "v1"
+    },
+    "in": "v1/secrets",
+    "isAlias": false,
+    "isDecodable": true,
+    "isK8sRes": true,
+    "r": "secrets",
+    "sr": "",
+    "string": "v1/secrets",
+    "v": "v1",
+    "withSub": {
+      "": {
+        "asResourceName": "secrets",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "secrets"
+        },
+        "gv": {
+          "group": "",
+          "version": "v1"
+        },
+        "gvSub": "v1",
+        "gvk": {
+          "group": "",
+          "kind": "secrets",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "",
+          "resource": "secrets",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "secrets",
+        "sr": "",
+        "string": "v1/secrets:",
+        "v": "v1"
+      },
+      "logs": {
+        "asResourceName": "secrets",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "secrets"
+        },
+        "gv": {
+          "group": "",
+          "version": "v1"
+        },
+        "gvSub": "v1",
+        "gvk": {
+          "group": "",
+          "kind": "secrets",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "",
+          "resource": "secrets",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "secrets",
+        "sr": "logs",
+        "string": "v1/secrets:logs",
+        "v": "v1"
+      },
+      "scale": {
+        "asResourceName": "secrets",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "secrets"
+        },
+        "gv": {
+          "group": "",
+          "version": "v1"
+        },
+        "gvSub": "v1",
+        "gvk": {
+          "group": "",
+          "kind": "secrets",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "",
+          "resource": "secrets",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "secrets",
+        "sr": "scale",
+        "string": "v1/secrets:scale",
+        "v": "v1"
+      }
+    }
+  },
+  {
+    "asResourceName": "namespaces",
+    "fqn": {
+      "": "namespaces",
+      "../x": "x",
+      "/abs": "namespaces/abs",
+      "a//b/": "namespaces/a/b",
+      "foo": "namespaces/foo",
+      "ns/foo": "namespaces/ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": "namespaces"
+    },
+    "gv": {
+      "group": "",
+      "version": "v1"
+    },
+    "gvSub": "v1",
+    "gvk": {
+      "group": "",
+      "kind": "namespaces",
+      "version": "v1"
+    },
+    "gvr": {
+      "group": "",
+      "resource": "namespaces",
+      "version": "v1"
+    },
+    "in": "v1/namespaces",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "namespaces",
+    "sr": "",
+    "string": "v1/namespaces",
+    "v": "v1",
+    "withSub": {
+      "": {
+        "asResourceName": "namespaces",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "namespaces"
+        },
+        "gv": {
+          "group": "",
+          "version": "v1"
+        },
+        "gvSub": "v1",
+        "gvk": {
+          "group": "",
+          "kind": "namespaces",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "",
+          "resource": "namespaces",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "namespaces",
+        "sr": "",
+        "string": "v1/namespaces:",
+        "v": "v1"
+      },
+      "logs": {
+        "asResourceName": "namespaces",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "namespaces"
+        },
+        "gv": {
+          "group": "",
+          "version": "v1"
+        },
+        "gvSub": "v1",
+        "gvk": {
+          "group": "",
+          "kind": "namespaces",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "",
+          "resource": "namespaces",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "namespaces",
+        "sr": "logs",
+        "string": "v1/namespaces:logs",
+        "v": "v1"
+      },
+      "scale": {
+        "asResourceName": "namespaces",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "namespaces"
+        },
+        "gv": {
+          "group": "",
+          "version": "v1"
+        },
+        "gvSub": "v1",
+        "gvk": {
+          "group": "",
+          "kind": "namespaces",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "",
+          "resource": "namespaces",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "namespaces",
+        "sr": "scale",
+        "string": "v1/namespaces:scale",
+        "v": "v1"
+      }
+    }
+  },
+  {
+    "asResourceName": "pods",
+    "fqn": {
+      "": "pods",
+      "../x": "x",
+      "/abs": "pods/abs",
+      "a//b/": "pods/a/b",
+      "foo": "pods/foo",
+      "ns/foo": "pods/ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": "pods"
+    },
+    "gv": {
+      "group": "",
+      "version": "v1"
+    },
+    "gvSub": "v1",
+    "gvk": {
+      "group": "",
+      "kind": "pods",
+      "version": "v1"
+    },
+    "gvr": {
+      "group": "",
+      "resource": "pods",
+      "version": "v1"
+    },
+    "in": "v1/pods:logs",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "pods",
+    "sr": "logs",
+    "string": "v1/pods:logs",
+    "v": "v1",
+    "withSub": {
+      "": {
+        "asResourceName": "pods:logs:",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "pods:logs:"
+        },
+        "gv": {
+          "group": "",
+          "version": "v1"
+        },
+        "gvSub": "v1",
+        "gvk": {
+          "group": "",
+          "kind": "pods:logs:",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "",
+          "resource": "pods:logs:",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "pods:logs:",
+        "sr": "",
+        "string": "v1/pods:logs:",
+        "v": "v1"
+      },
+      "logs": {
+        "asResourceName": "pods:logs:logs",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "pods:logs:logs"
+        },
+        "gv": {
+          "group": "",
+          "version": "v1"
+        },
+        "gvSub": "v1",
+        "gvk": {
+          "group": "",
+          "kind": "pods:logs:logs",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "",
+          "resource": "pods:logs:logs",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "pods:logs:logs",
+        "sr": "",
+        "string": "v1/pods:logs:logs",
+        "v": "v1"
+      },
+      "scale": {
+        "asResourceName": "pods:logs:scale",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "pods:logs:scale"
+        },
+        "gv": {
+          "group": "",
+          "version": "v1"
+        },
+        "gvSub": "v1",
+        "gvk": {
+          "group": "",
+          "kind": "pods:logs:scale",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "",
+          "resource": "pods:logs:scale",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "pods:logs:scale",
+        "sr": "",
+        "string": "v1/pods:logs:scale",
+        "v": "v1"
+      }
+    }
+  },
+  {
+    "asResourceName": "deployments.v1.apps",
+    "fqn": {
+      "": "deployments.v1.apps",
+      "../x": "x",
+      "/abs": "deployments.v1.apps/abs",
+      "a//b/": "deployments.v1.apps/a/b",
+      "foo": "deployments.v1.apps/foo",
+      "ns/foo": "deployments.v1.apps/ns/foo"
+    },
+    "g": "apps",
+    "gr": {
+      "group": "apps",
+      "resource": "deployments"
+    },
+    "gv": {
+      "group": "apps",
+      "version": "v1"
+    },
+    "gvSub": "apps/v1",
+    "gvk": {
+      "group": "apps",
+      "kind": "deployments",
+      "version": "v1"
+    },
+    "gvr": {
+      "group": "apps",
+      "resource": "deployments",
+      "version": "v1"
+    },
+    "in": "apps/v1/deployments:scale",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "deployments",
+    "sr": "scale",
+    "string": "apps/v1/deployments:scale",
+    "v": "v1",
+    "withSub": {
+      "": {
+        "asResourceName": "deployments:scale:.v1.apps",
+        "g": "apps",
+        "gr": {
+          "group": "apps",
+          "resource": "deployments:scale:"
+        },
+        "gv": {
+          "group": "apps",
+          "version": "v1"
+        },
+        "gvSub": "apps/v1",
+        "gvk": {
+          "group": "apps",
+          "kind": "deployments:scale:",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "apps",
+          "resource": "deployments:scale:",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "deployments:scale:",
+        "sr": "",
+        "string": "apps/v1/deployments:scale:",
+        "v": "v1"
+      },
+      "logs": {
+        "asResourceName": "deployments:scale:logs.v1.apps",
+        "g": "apps",
+        "gr": {
+          "group": "apps",
+          "resource": "deployments:scale:logs"
+        },
+        "gv": {
+          "group": "apps",
+          "version": "v1"
+        },
+        "gvSub": "apps/v1",
+        "gvk": {
+          "group": "apps",
+          "kind": "deployments:scale:logs",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "apps",
+          "resource": "deployments:scale:logs",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "deployments:scale:logs",
+        "sr": "",
+        "string": "apps/v1/deployments:scale:logs",
+        "v": "v1"
+      },
+      "scale": {
+        "asResourceName": "deployments:scale:scale.v1.apps",
+        "g": "apps",
+        "gr": {
+          "group": "apps",
+          "resource": "deployments:scale:scale"
+        },
+        "gv": {
+          "group": "apps",
+          "version": "v1"
+        },
+        "gvSub": "apps/v1",
+        "gvk": {
+          "group": "apps",
+          "kind": "deployments:scale:scale",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "apps",
+          "resource": "deployments:scale:scale",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "deployments:scale:scale",
+        "sr": "",
+        "string": "apps/v1/deployments:scale:scale",
+        "v": "v1"
+      }
+    }
+  },
+  {
+    "asResourceName": "",
+    "fqn": {
+      "": "",
+      "../x": "../x",
+      "/abs": "/abs",
+      "a//b/": "a/b",
+      "foo": "foo",
+      "ns/foo": "ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": ""
+    },
+    "gv": {
+      "group": "",
+      "version": ""
+    },
+    "gvSub": "",
+    "gvk": {
+      "group": "",
+      "kind": "",
+      "version": ""
+    },
+    "gvr": {
+      "group": "",
+      "resource": "",
+      "version": ""
+    },
+    "in": "a/b/c/d",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "",
+    "sr": "",
+    "string": "a/b/c/d",
+    "v": "",
+    "withSub": {
+      "": {
+        "asResourceName": "",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": ""
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "",
+          "version": ""
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "",
+        "sr": "",
+        "string": "a/b/c/d:",
+        "v": ""
+      },
+      "logs": {
+        "asResourceName": "",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": ""
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "",
+          "version": ""
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "",
+        "sr": "logs",
+        "string": "a/b/c/d:logs",
+        "v": ""
+      },
+      "scale": {
+        "asResourceName": "",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": ""
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "",
+          "version": ""
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "",
+        "sr": "scale",
+        "string": "a/b/c/d:scale",
+        "v": ""
+      }
+    }
+  },
+  {
+    "asResourceName": "a:b:c",
+    "fqn": {
+      "": "a:b:c",
+      "../x": "x",
+      "/abs": "a:b:c/abs",
+      "a//b/": "a:b:c/a/b",
+      "foo": "a:b:c/foo",
+      "ns/foo": "a:b:c/ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": "a:b:c"
+    },
+    "gv": {
+      "group": "",
+      "version": ""
+    },
+    "gvSub": "",
+    "gvk": {
+      "group": "",
+      "kind": "a:b:c",
+      "version": ""
+    },
+    "gvr": {
+      "group": "",
+      "resource": "a:b:c",
+      "version": ""
+    },
+    "in": "a:b:c",
+    "isAlias": true,
+    "isDecodable": false,
+    "isK8sRes": false,
+    "r": "a:b:c",
+    "sr": "",
+    "string": "a:b:c",
+    "v": "",
+    "withSub": {
+      "": {
+        "asResourceName": "a:b:c:",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "a:b:c:"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "a:b:c:",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "a:b:c:",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "a:b:c:",
+        "sr": "",
+        "string": "a:b:c:",
+        "v": ""
+      },
+      "logs": {
+        "asResourceName": "a:b:c:logs",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "a:b:c:logs"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "a:b:c:logs",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "a:b:c:logs",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "a:b:c:logs",
+        "sr": "",
+        "string": "a:b:c:logs",
+        "v": ""
+      },
+      "scale": {
+        "asResourceName": "a:b:c:scale",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "a:b:c:scale"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "a:b:c:scale",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "a:b:c:scale",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "a:b:c:scale",
+        "sr": "",
+        "string": "a:b:c:scale",
+        "v": ""
+      }
+    }
+  },
+  {
+    "asResourceName": "deployments.v1.apps",
+    "fqn": {
+      "": "deployments.v1.apps",
+      "../x": "x",
+      "/abs": "deployments.v1.apps/abs",
+      "a//b/": "deployments.v1.apps/a/b",
+      "foo": "deployments.v1.apps/foo",
+      "ns/foo": "deployments.v1.apps/ns/foo"
+    },
+    "g": "apps",
+    "gr": {
+      "group": "apps",
+      "resource": "deployments"
+    },
+    "gv": {
+      "group": "apps",
+      "version": "v1"
+    },
+    "gvSub": "apps/v1",
+    "gvk": {
+      "group": "apps",
+      "kind": "deployments",
+      "version": "v1"
+    },
+    "gvr": {
+      "group": "apps",
+      "resource": "deployments",
+      "version": "v1"
+    },
+    "in": "apps/v1/deployments:",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "deployments",
+    "sr": "",
+    "string": "apps/v1/deployments:",
+    "v": "v1",
+    "withSub": {
+      "": {
+        "asResourceName": "deployments::.v1.apps",
+        "g": "apps",
+        "gr": {
+          "group": "apps",
+          "resource": "deployments::"
+        },
+        "gv": {
+          "group": "apps",
+          "version": "v1"
+        },
+        "gvSub": "apps/v1",
+        "gvk": {
+          "group": "apps",
+          "kind": "deployments::",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "apps",
+          "resource": "deployments::",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "deployments::",
+        "sr": "",
+        "string": "apps/v1/deployments::",
+        "v": "v1"
+      },
+      "logs": {
+        "asResourceName": "deployments::logs.v1.apps",
+        "g": "apps",
+        "gr": {
+          "group": "apps",
+          "resource": "deployments::logs"
+        },
+        "gv": {
+          "group": "apps",
+          "version": "v1"
+        },
+        "gvSub": "apps/v1",
+        "gvk": {
+          "group": "apps",
+          "kind": "deployments::logs",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "apps",
+          "resource": "deployments::logs",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "deployments::logs",
+        "sr": "",
+        "string": "apps/v1/deployments::logs",
+        "v": "v1"
+      },
+      "scale": {
+        "asResourceName": "deployments::scale.v1.apps",
+        "g": "apps",
+        "gr": {
+          "group": "apps",
+          "resource": "deployments::scale"
+        },
+        "gv": {
+          "group": "apps",
+          "version": "v1"
+        },
+        "gvSub": "apps/v1",
+        "gvk": {
+          "group": "apps",
+          "kind": "deployments::scale",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "apps",
+          "resource": "deployments::scale",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "deployments::scale",
+        "sr": "",
+        "string": "apps/v1/deployments::scale",
+        "v": "v1"
+      }
+    }
+  },
+  {
+    "asResourceName": "",
+    "fqn": {
+      "": "",
+      "../x": "../x",
+      "/abs": "/abs",
+      "a//b/": "a/b",
+      "foo": "foo",
+      "ns/foo": "ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": ""
+    },
+    "gv": {
+      "group": "",
+      "version": ""
+    },
+    "gvSub": "",
+    "gvk": {
+      "group": "",
+      "kind": "",
+      "version": ""
+    },
+    "gvr": {
+      "group": "",
+      "resource": "",
+      "version": ""
+    },
+    "in": ":x",
+    "isAlias": true,
+    "isDecodable": false,
+    "isK8sRes": false,
+    "r": "",
+    "sr": "x",
+    "string": ":x",
+    "v": "",
+    "withSub": {
+      "": {
+        "asResourceName": ":x:",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": ":x:"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": ":x:",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": ":x:",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": ":x:",
+        "sr": "",
+        "string": ":x:",
+        "v": ""
+      },
+      "logs": {
+        "asResourceName": ":x:logs",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": ":x:logs"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": ":x:logs",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": ":x:logs",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": ":x:logs",
+        "sr": "",
+        "string": ":x:logs",
+        "v": ""
+      },
+      "scale": {
+        "asResourceName": ":x:scale",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": ":x:scale"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": ":x:scale",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": ":x:scale",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": ":x:scale",
+        "sr": "",
+        "string": ":x:scale",
+        "v": ""
+      }
+    }
+  },
+  {
+    "asResourceName": "",
+    "fqn": {
+      "": "",
+      "../x": "../x",
+      "/abs": "/abs",
+      "a//b/": "a/b",
+      "foo": "foo",
+      "ns/foo": "ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": ""
+    },
+    "gv": {
+      "group": "",
+      "version": ""
+    },
+    "gvSub": "",
+    "gvk": {
+      "group": "",
+      "kind": "",
+      "version": ""
+    },
+    "gvr": {
+      "group": "",
+      "resource": "",
+      "version": ""
+    },
+    "in": "/",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "",
+    "sr": "",
+    "string": "/",
+    "v": "",
+    "withSub": {
+      "": {
+        "asResourceName": "",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": ""
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "",
+          "version": ""
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "",
+        "sr": "",
+        "string": "/:",
+        "v": ""
+      },
+      "logs": {
+        "asResourceName": "",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": ""
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "",
+          "version": ""
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "",
+        "sr": "logs",
+        "string": "/:logs",
+        "v": ""
+      },
+      "scale": {
+        "asResourceName": "",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": ""
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "",
+          "version": ""
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "",
+        "sr": "scale",
+        "string": "/:scale",
+        "v": ""
+      }
+    }
+  },
+  {
+    "asResourceName": "",
+    "fqn": {
+      "": "",
+      "../x": "../x",
+      "/abs": "/abs",
+      "a//b/": "a/b",
+      "foo": "foo",
+      "ns/foo": "ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": ""
+    },
+    "gv": {
+      "group": "",
+      "version": ""
+    },
+    "gvSub": "",
+    "gvk": {
+      "group": "",
+      "kind": "",
+      "version": ""
+    },
+    "gvr": {
+      "group": "",
+      "resource": "",
+      "version": ""
+    },
+    "in": "//",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "",
+    "sr": "",
+    "string": "//",
+    "v": "",
+    "withSub": {
+      "": {
+        "asResourceName": "",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": ""
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "",
+          "version": ""
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "",
+        "sr": "",
+        "string": "//:",
+        "v": ""
+      },
+      "logs": {
+        "asResourceName": "",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": ""
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "",
+          "version": ""
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "",
+        "sr": "logs",
+        "string": "//:logs",
+        "v": ""
+      },
+      "scale": {
+        "asResourceName": "",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": ""
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "",
+          "version": ""
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "",
+        "sr": "scale",
+        "string": "//:scale",
+        "v": ""
+      }
+    }
+  },
+  {
+    "asResourceName": "",
+    "fqn": {
+      "": "",
+      "../x": "../x",
+      "/abs": "/abs",
+      "a//b/": "a/b",
+      "foo": "foo",
+      "ns/foo": "ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": ""
+    },
+    "gv": {
+      "group": "",
+      "version": "v1"
+    },
+    "gvSub": "v1",
+    "gvk": {
+      "group": "",
+      "kind": "",
+      "version": "v1"
+    },
+    "gvr": {
+      "group": "",
+      "resource": "",
+      "version": "v1"
+    },
+    "in": "v1/",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "",
+    "sr": "",
+    "string": "v1/",
+    "v": "v1",
+    "withSub": {
+      "": {
+        "asResourceName": "",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": ""
+        },
+        "gv": {
+          "group": "",
+          "version": "v1"
+        },
+        "gvSub": "v1",
+        "gvk": {
+          "group": "",
+          "kind": "",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "",
+          "resource": "",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "",
+        "sr": "",
+        "string": "v1/:",
+        "v": "v1"
+      },
+      "logs": {
+        "asResourceName": "",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": ""
+        },
+        "gv": {
+          "group": "",
+          "version": "v1"
+        },
+        "gvSub": "v1",
+        "gvk": {
+          "group": "",
+          "kind": "",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "",
+          "resource": "",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "",
+        "sr": "logs",
+        "string": "v1/:logs",
+        "v": "v1"
+      },
+      "scale": {
+        "asResourceName": "",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": ""
+        },
+        "gv": {
+          "group": "",
+          "version": "v1"
+        },
+        "gvSub": "v1",
+        "gvk": {
+          "group": "",
+          "kind": "",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "",
+          "resource": "",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "",
+        "sr": "scale",
+        "string": "v1/:scale",
+        "v": "v1"
+      }
+    }
+  },
+  {
+    "asResourceName": "pods",
+    "fqn": {
+      "": "pods",
+      "../x": "x",
+      "/abs": "pods/abs",
+      "a//b/": "pods/a/b",
+      "foo": "pods/foo",
+      "ns/foo": "pods/ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": "pods"
+    },
+    "gv": {
+      "group": "",
+      "version": "v1"
+    },
+    "gvSub": "v1",
+    "gvk": {
+      "group": "",
+      "kind": "pods",
+      "version": "v1"
+    },
+    "gvr": {
+      "group": "",
+      "resource": "pods",
+      "version": "v1"
+    },
+    "in": "/v1/pods",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "pods",
+    "sr": "",
+    "string": "/v1/pods",
+    "v": "v1",
+    "withSub": {
+      "": {
+        "asResourceName": "pods",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "pods"
+        },
+        "gv": {
+          "group": "",
+          "version": "v1"
+        },
+        "gvSub": "v1",
+        "gvk": {
+          "group": "",
+          "kind": "pods",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "",
+          "resource": "pods",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "pods",
+        "sr": "",
+        "string": "/v1/pods:",
+        "v": "v1"
+      },
+      "logs": {
+        "asResourceName": "pods",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "pods"
+        },
+        "gv": {
+          "group": "",
+          "version": "v1"
+        },
+        "gvSub": "v1",
+        "gvk": {
+          "group": "",
+          "kind": "pods",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "",
+          "resource": "pods",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "pods",
+        "sr": "logs",
+        "string": "/v1/pods:logs",
+        "v": "v1"
+      },
+      "scale": {
+        "asResourceName": "pods",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "pods"
+        },
+        "gv": {
+          "group": "",
+          "version": "v1"
+        },
+        "gvSub": "v1",
+        "gvk": {
+          "group": "",
+          "kind": "pods",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "",
+          "resource": "pods",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "pods",
+        "sr": "scale",
+        "string": "/v1/pods:scale",
+        "v": "v1"
+      }
+    }
+  },
+  {
+    "asResourceName": "contexts",
+    "fqn": {
+      "": "contexts",
+      "../x": "x",
+      "/abs": "contexts/abs",
+      "a//b/": "contexts/a/b",
+      "foo": "contexts/foo",
+      "ns/foo": "contexts/ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": "contexts"
+    },
+    "gv": {
+      "group": "",
+      "version": ""
+    },
+    "gvSub": "",
+    "gvk": {
+      "group": "",
+      "kind": "contexts",
+      "version": ""
+    },
+    "gvr": {
+      "group": "",
+      "resource": "contexts",
+      "version": ""
+    },
+    "in": "contexts",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "contexts",
+    "sr": "",
+    "string": "contexts",
+    "v": "",
+    "withSub": {
+      "": {
+        "asResourceName": "contexts",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "contexts"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "contexts",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "contexts",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "contexts",
+        "sr": "",
+        "string": "contexts:",
+        "v": ""
+      },
+      "logs": {
+        "asResourceName": "contexts",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "contexts"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "contexts",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "contexts",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "contexts",
+        "sr": "logs",
+        "string": "contexts:logs",
+        "v": ""
+      },
+      "scale": {
+        "asResourceName": "contexts",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "contexts"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "contexts",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "contexts",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "contexts",
+        "sr": "scale",
+        "string": "contexts:scale",
+        "v": ""
+      }
+    }
+  },
+  {
+    "asResourceName": "aliases",
+    "fqn": {
+      "": "aliases",
+      "../x": "x",
+      "/abs": "aliases/abs",
+      "a//b/": "aliases/a/b",
+      "foo": "aliases/foo",
+      "ns/foo": "aliases/ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": "aliases"
+    },
+    "gv": {
+      "group": "",
+      "version": ""
+    },
+    "gvSub": "",
+    "gvk": {
+      "group": "",
+      "kind": "aliases",
+      "version": ""
+    },
+    "gvr": {
+      "group": "",
+      "resource": "aliases",
+      "version": ""
+    },
+    "in": "aliases",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "aliases",
+    "sr": "",
+    "string": "aliases",
+    "v": "",
+    "withSub": {
+      "": {
+        "asResourceName": "aliases",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "aliases"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "aliases",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "aliases",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "aliases",
+        "sr": "",
+        "string": "aliases:",
+        "v": ""
+      },
+      "logs": {
+        "asResourceName": "aliases",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "aliases"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "aliases",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "aliases",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "aliases",
+        "sr": "logs",
+        "string": "aliases:logs",
+        "v": ""
+      },
+      "scale": {
+        "asResourceName": "aliases",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "aliases"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "aliases",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "aliases",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "aliases",
+        "sr": "scale",
+        "string": "aliases:scale",
+        "v": ""
+      }
+    }
+  },
+  {
+    "asResourceName": "rbac",
+    "fqn": {
+      "": "rbac",
+      "../x": "x",
+      "/abs": "rbac/abs",
+      "a//b/": "rbac/a/b",
+      "foo": "rbac/foo",
+      "ns/foo": "rbac/ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": "rbac"
+    },
+    "gv": {
+      "group": "",
+      "version": ""
+    },
+    "gvSub": "",
+    "gvk": {
+      "group": "",
+      "kind": "rbac",
+      "version": ""
+    },
+    "gvr": {
+      "group": "",
+      "resource": "rbac",
+      "version": ""
+    },
+    "in": "rbac",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "rbac",
+    "sr": "",
+    "string": "rbac",
+    "v": "",
+    "withSub": {
+      "": {
+        "asResourceName": "rbac",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "rbac"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "rbac",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "rbac",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "rbac",
+        "sr": "",
+        "string": "rbac:",
+        "v": ""
+      },
+      "logs": {
+        "asResourceName": "rbac",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "rbac"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "rbac",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "rbac",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "rbac",
+        "sr": "logs",
+        "string": "rbac:logs",
+        "v": ""
+      },
+      "scale": {
+        "asResourceName": "rbac",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "rbac"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "rbac",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "rbac",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "rbac",
+        "sr": "scale",
+        "string": "rbac:scale",
+        "v": ""
+      }
+    }
+  },
+  {
+    "asResourceName": "policy",
+    "fqn": {
+      "": "policy",
+      "../x": "x",
+      "/abs": "policy/abs",
+      "a//b/": "policy/a/b",
+      "foo": "policy/foo",
+      "ns/foo": "policy/ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": "policy"
+    },
+    "gv": {
+      "group": "",
+      "version": ""
+    },
+    "gvSub": "",
+    "gvk": {
+      "group": "",
+      "kind": "policy",
+      "version": ""
+    },
+    "gvr": {
+      "group": "",
+      "resource": "policy",
+      "version": ""
+    },
+    "in": "policy",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "policy",
+    "sr": "",
+    "string": "policy",
+    "v": "",
+    "withSub": {
+      "": {
+        "asResourceName": "policy",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "policy"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "policy",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "policy",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "policy",
+        "sr": "",
+        "string": "policy:",
+        "v": ""
+      },
+      "logs": {
+        "asResourceName": "policy",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "policy"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "policy",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "policy",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "policy",
+        "sr": "logs",
+        "string": "policy:logs",
+        "v": ""
+      },
+      "scale": {
+        "asResourceName": "policy",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "policy"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "policy",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "policy",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "policy",
+        "sr": "scale",
+        "string": "policy:scale",
+        "v": ""
+      }
+    }
+  },
+  {
+    "asResourceName": "quit",
+    "fqn": {
+      "": "quit",
+      "../x": "x",
+      "/abs": "quit/abs",
+      "a//b/": "quit/a/b",
+      "foo": "quit/foo",
+      "ns/foo": "quit/ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": "quit"
+    },
+    "gv": {
+      "group": "",
+      "version": ""
+    },
+    "gvSub": "",
+    "gvk": {
+      "group": "",
+      "kind": "quit",
+      "version": ""
+    },
+    "gvr": {
+      "group": "",
+      "resource": "quit",
+      "version": ""
+    },
+    "in": "quit",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "quit",
+    "sr": "",
+    "string": "quit",
+    "v": "",
+    "withSub": {
+      "": {
+        "asResourceName": "quit",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "quit"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "quit",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "quit",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "quit",
+        "sr": "",
+        "string": "quit:",
+        "v": ""
+      },
+      "logs": {
+        "asResourceName": "quit",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "quit"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "quit",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "quit",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "quit",
+        "sr": "logs",
+        "string": "quit:logs",
+        "v": ""
+      },
+      "scale": {
+        "asResourceName": "quit",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "quit"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "quit",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "quit",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "quit",
+        "sr": "scale",
+        "string": "quit:scale",
+        "v": ""
+      }
+    }
+  },
+  {
+    "asResourceName": "pods.v1beta1.metrics.k8s.io",
+    "fqn": {
+      "": "pods.v1beta1.metrics.k8s.io",
+      "../x": "x",
+      "/abs": "pods.v1beta1.metrics.k8s.io/abs",
+      "a//b/": "pods.v1beta1.metrics.k8s.io/a/b",
+      "foo": "pods.v1beta1.metrics.k8s.io/foo",
+      "ns/foo": "pods.v1beta1.metrics.k8s.io/ns/foo"
+    },
+    "g": "metrics.k8s.io",
+    "gr": {
+      "group": "metrics.k8s.io",
+      "resource": "pods"
+    },
+    "gv": {
+      "group": "metrics.k8s.io",
+      "version": "v1beta1"
+    },
+    "gvSub": "metrics.k8s.io/v1beta1",
+    "gvk": {
+      "group": "metrics.k8s.io",
+      "kind": "pods",
+      "version": "v1beta1"
+    },
+    "gvr": {
+      "group": "metrics.k8s.io",
+      "resource": "pods",
+      "version": "v1beta1"
+    },
+    "in": "metrics.k8s.io/v1beta1/pods",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "pods",
+    "sr": "",
+    "string": "metrics.k8s.io/v1beta1/pods",
+    "v": "v1beta1",
+    "withSub": {
+      "": {
+        "asResourceName": "pods.v1beta1.metrics.k8s.io",
+        "g": "metrics.k8s.io",
+        "gr": {
+          "group": "metrics.k8s.io",
+          "resource": "pods"
+        },
+        "gv": {
+          "group": "metrics.k8s.io",
+          "version": "v1beta1"
+        },
+        "gvSub": "metrics.k8s.io/v1beta1",
+        "gvk": {
+          "group": "metrics.k8s.io",
+          "kind": "pods",
+          "version": "v1beta1"
+        },
+        "gvr": {
+          "group": "metrics.k8s.io",
+          "resource": "pods",
+          "version": "v1beta1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "pods",
+        "sr": "",
+        "string": "metrics.k8s.io/v1beta1/pods:",
+        "v": "v1beta1"
+      },
+      "logs": {
+        "asResourceName": "pods.v1beta1.metrics.k8s.io",
+        "g": "metrics.k8s.io",
+        "gr": {
+          "group": "metrics.k8s.io",
+          "resource": "pods"
+        },
+        "gv": {
+          "group": "metrics.k8s.io",
+          "version": "v1beta1"
+        },
+        "gvSub": "metrics.k8s.io/v1beta1",
+        "gvk": {
+          "group": "metrics.k8s.io",
+          "kind": "pods",
+          "version": "v1beta1"
+        },
+        "gvr": {
+          "group": "metrics.k8s.io",
+          "resource": "pods",
+          "version": "v1beta1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "pods",
+        "sr": "logs",
+        "string": "metrics.k8s.io/v1beta1/pods:logs",
+        "v": "v1beta1"
+      },
+      "scale": {
+        "asResourceName": "pods.v1beta1.metrics.k8s.io",
+        "g": "metrics.k8s.io",
+        "gr": {
+          "group": "metrics.k8s.io",
+          "resource": "pods"
+        },
+        "gv": {
+          "group": "metrics.k8s.io",
+          "version": "v1beta1"
+        },
+        "gvSub": "metrics.k8s.io/v1beta1",
+        "gvk": {
+          "group": "metrics.k8s.io",
+          "kind": "pods",
+          "version": "v1beta1"
+        },
+        "gvr": {
+          "group": "metrics.k8s.io",
+          "resource": "pods",
+          "version": "v1beta1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "pods",
+        "sr": "scale",
+        "string": "metrics.k8s.io/v1beta1/pods:scale",
+        "v": "v1beta1"
+      }
+    }
+  },
+  {
+    "asResourceName": "x.v1.my crd",
+    "fqn": {
+      "": "x.v1.my crd",
+      "../x": "x",
+      "/abs": "x.v1.my crd/abs",
+      "a//b/": "x.v1.my crd/a/b",
+      "foo": "x.v1.my crd/foo",
+      "ns/foo": "x.v1.my crd/ns/foo"
+    },
+    "g": "my crd",
+    "gr": {
+      "group": "my crd",
+      "resource": "x"
+    },
+    "gv": {
+      "group": "my crd",
+      "version": "v1"
+    },
+    "gvSub": "my crd/v1",
+    "gvk": {
+      "group": "my crd",
+      "kind": "x",
+      "version": "v1"
+    },
+    "gvr": {
+      "group": "my crd",
+      "resource": "x",
+      "version": "v1"
+    },
+    "in": "my crd/v1/x",
+    "isAlias": true,
+    "isDecodable": false,
+    "isK8sRes": false,
+    "r": "x",
+    "sr": "",
+    "string": "my crd/v1/x",
+    "v": "v1",
+    "withSub": {
+      "": {
+        "asResourceName": "x.v1.my crd",
+        "g": "my crd",
+        "gr": {
+          "group": "my crd",
+          "resource": "x"
+        },
+        "gv": {
+          "group": "my crd",
+          "version": "v1"
+        },
+        "gvSub": "my crd/v1",
+        "gvk": {
+          "group": "my crd",
+          "kind": "x",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "my crd",
+          "resource": "x",
+          "version": "v1"
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "x",
+        "sr": "",
+        "string": "my crd/v1/x:",
+        "v": "v1"
+      },
+      "logs": {
+        "asResourceName": "x.v1.my crd",
+        "g": "my crd",
+        "gr": {
+          "group": "my crd",
+          "resource": "x"
+        },
+        "gv": {
+          "group": "my crd",
+          "version": "v1"
+        },
+        "gvSub": "my crd/v1",
+        "gvk": {
+          "group": "my crd",
+          "kind": "x",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "my crd",
+          "resource": "x",
+          "version": "v1"
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "x",
+        "sr": "logs",
+        "string": "my crd/v1/x:logs",
+        "v": "v1"
+      },
+      "scale": {
+        "asResourceName": "x.v1.my crd",
+        "g": "my crd",
+        "gr": {
+          "group": "my crd",
+          "resource": "x"
+        },
+        "gv": {
+          "group": "my crd",
+          "version": "v1"
+        },
+        "gvSub": "my crd/v1",
+        "gvk": {
+          "group": "my crd",
+          "kind": "x",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "my crd",
+          "resource": "x",
+          "version": "v1"
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "x",
+        "sr": "scale",
+        "string": "my crd/v1/x:scale",
+        "v": "v1"
+      }
+    }
+  },
+  {
+    "asResourceName": "b",
+    "fqn": {
+      "": "b",
+      "../x": "x",
+      "/abs": "b/abs",
+      "a//b/": "b/a/b",
+      "foo": "b/foo",
+      "ns/foo": "b/ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": "b"
+    },
+    "gv": {
+      "group": "",
+      "version": "a "
+    },
+    "gvSub": "a ",
+    "gvk": {
+      "group": "",
+      "kind": "b",
+      "version": "a "
+    },
+    "gvr": {
+      "group": "",
+      "resource": "b",
+      "version": "a "
+    },
+    "in": "a /b",
+    "isAlias": true,
+    "isDecodable": false,
+    "isK8sRes": false,
+    "r": "b",
+    "sr": "",
+    "string": "a /b",
+    "v": "a ",
+    "withSub": {
+      "": {
+        "asResourceName": "b",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "b"
+        },
+        "gv": {
+          "group": "",
+          "version": "a "
+        },
+        "gvSub": "a ",
+        "gvk": {
+          "group": "",
+          "kind": "b",
+          "version": "a "
+        },
+        "gvr": {
+          "group": "",
+          "resource": "b",
+          "version": "a "
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "b",
+        "sr": "",
+        "string": "a /b:",
+        "v": "a "
+      },
+      "logs": {
+        "asResourceName": "b",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "b"
+        },
+        "gv": {
+          "group": "",
+          "version": "a "
+        },
+        "gvSub": "a ",
+        "gvk": {
+          "group": "",
+          "kind": "b",
+          "version": "a "
+        },
+        "gvr": {
+          "group": "",
+          "resource": "b",
+          "version": "a "
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "b",
+        "sr": "logs",
+        "string": "a /b:logs",
+        "v": "a "
+      },
+      "scale": {
+        "asResourceName": "b",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "b"
+        },
+        "gv": {
+          "group": "",
+          "version": "a "
+        },
+        "gvSub": "a ",
+        "gvk": {
+          "group": "",
+          "kind": "b",
+          "version": "a "
+        },
+        "gvr": {
+          "group": "",
+          "resource": "b",
+          "version": "a "
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "b",
+        "sr": "scale",
+        "string": "a /b:scale",
+        "v": "a "
+      }
+    }
+  },
+  {
+    "asResourceName": "y z",
+    "fqn": {
+      "": "y z",
+      "../x": "x",
+      "/abs": "y z/abs",
+      "a//b/": "y z/a/b",
+      "foo": "y z/foo",
+      "ns/foo": "y z/ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": "y z"
+    },
+    "gv": {
+      "group": "",
+      "version": "x"
+    },
+    "gvSub": "x",
+    "gvk": {
+      "group": "",
+      "kind": "y z",
+      "version": "x"
+    },
+    "gvr": {
+      "group": "",
+      "resource": "y z",
+      "version": "x"
+    },
+    "in": "x/y z",
+    "isAlias": true,
+    "isDecodable": false,
+    "isK8sRes": false,
+    "r": "y z",
+    "sr": "",
+    "string": "x/y z",
+    "v": "x",
+    "withSub": {
+      "": {
+        "asResourceName": "y z",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "y z"
+        },
+        "gv": {
+          "group": "",
+          "version": "x"
+        },
+        "gvSub": "x",
+        "gvk": {
+          "group": "",
+          "kind": "y z",
+          "version": "x"
+        },
+        "gvr": {
+          "group": "",
+          "resource": "y z",
+          "version": "x"
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "y z",
+        "sr": "",
+        "string": "x/y z:",
+        "v": "x"
+      },
+      "logs": {
+        "asResourceName": "y z",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "y z"
+        },
+        "gv": {
+          "group": "",
+          "version": "x"
+        },
+        "gvSub": "x",
+        "gvk": {
+          "group": "",
+          "kind": "y z",
+          "version": "x"
+        },
+        "gvr": {
+          "group": "",
+          "resource": "y z",
+          "version": "x"
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "y z",
+        "sr": "logs",
+        "string": "x/y z:logs",
+        "v": "x"
+      },
+      "scale": {
+        "asResourceName": "y z",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "y z"
+        },
+        "gv": {
+          "group": "",
+          "version": "x"
+        },
+        "gvSub": "x",
+        "gvk": {
+          "group": "",
+          "kind": "y z",
+          "version": "x"
+        },
+        "gvr": {
+          "group": "",
+          "resource": "y z",
+          "version": "x"
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "y z",
+        "sr": "scale",
+        "string": "x/y z:scale",
+        "v": "x"
+      }
+    }
+  },
+  {
+    "asResourceName": "certificates.v1.cert-manager.io",
+    "fqn": {
+      "": "certificates.v1.cert-manager.io",
+      "../x": "x",
+      "/abs": "certificates.v1.cert-manager.io/abs",
+      "a//b/": "certificates.v1.cert-manager.io/a/b",
+      "foo": "certificates.v1.cert-manager.io/foo",
+      "ns/foo": "certificates.v1.cert-manager.io/ns/foo"
+    },
+    "g": "cert-manager.io",
+    "gr": {
+      "group": "cert-manager.io",
+      "resource": "certificates"
+    },
+    "gv": {
+      "group": "cert-manager.io",
+      "version": "v1"
+    },
+    "gvSub": "cert-manager.io/v1",
+    "gvk": {
+      "group": "cert-manager.io",
+      "kind": "certificates",
+      "version": "v1"
+    },
+    "gvr": {
+      "group": "cert-manager.io",
+      "resource": "certificates",
+      "version": "v1"
+    },
+    "in": "cert-manager.io/v1/certificates",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "certificates",
+    "sr": "",
+    "string": "cert-manager.io/v1/certificates",
+    "v": "v1",
+    "withSub": {
+      "": {
+        "asResourceName": "certificates.v1.cert-manager.io",
+        "g": "cert-manager.io",
+        "gr": {
+          "group": "cert-manager.io",
+          "resource": "certificates"
+        },
+        "gv": {
+          "group": "cert-manager.io",
+          "version": "v1"
+        },
+        "gvSub": "cert-manager.io/v1",
+        "gvk": {
+          "group": "cert-manager.io",
+          "kind": "certificates",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "cert-manager.io",
+          "resource": "certificates",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "certificates",
+        "sr": "",
+        "string": "cert-manager.io/v1/certificates:",
+        "v": "v1"
+      },
+      "logs": {
+        "asResourceName": "certificates.v1.cert-manager.io",
+        "g": "cert-manager.io",
+        "gr": {
+          "group": "cert-manager.io",
+          "resource": "certificates"
+        },
+        "gv": {
+          "group": "cert-manager.io",
+          "version": "v1"
+        },
+        "gvSub": "cert-manager.io/v1",
+        "gvk": {
+          "group": "cert-manager.io",
+          "kind": "certificates",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "cert-manager.io",
+          "resource": "certificates",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "certificates",
+        "sr": "logs",
+        "string": "cert-manager.io/v1/certificates:logs",
+        "v": "v1"
+      },
+      "scale": {
+        "asResourceName": "certificates.v1.cert-manager.io",
+        "g": "cert-manager.io",
+        "gr": {
+          "group": "cert-manager.io",
+          "resource": "certificates"
+        },
+        "gv": {
+          "group": "cert-manager.io",
+          "version": "v1"
+        },
+        "gvSub": "cert-manager.io/v1",
+        "gvk": {
+          "group": "cert-manager.io",
+          "kind": "certificates",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "cert-manager.io",
+          "resource": "certificates",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "certificates",
+        "sr": "scale",
+        "string": "cert-manager.io/v1/certificates:scale",
+        "v": "v1"
+      }
+    }
+  },
+  {
+    "asResourceName": "Pods",
+    "fqn": {
+      "": "Pods",
+      "../x": "x",
+      "/abs": "Pods/abs",
+      "a//b/": "Pods/a/b",
+      "foo": "Pods/foo",
+      "ns/foo": "Pods/ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": "Pods"
+    },
+    "gv": {
+      "group": "",
+      "version": ""
+    },
+    "gvSub": "",
+    "gvk": {
+      "group": "",
+      "kind": "Pods",
+      "version": ""
+    },
+    "gvr": {
+      "group": "",
+      "resource": "Pods",
+      "version": ""
+    },
+    "in": "Pods",
+    "isAlias": true,
+    "isDecodable": false,
+    "isK8sRes": false,
+    "r": "Pods",
+    "sr": "",
+    "string": "Pods",
+    "v": "",
+    "withSub": {
+      "": {
+        "asResourceName": "Pods",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "Pods"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "Pods",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "Pods",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "Pods",
+        "sr": "",
+        "string": "Pods:",
+        "v": ""
+      },
+      "logs": {
+        "asResourceName": "Pods",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "Pods"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "Pods",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "Pods",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "Pods",
+        "sr": "logs",
+        "string": "Pods:logs",
+        "v": ""
+      },
+      "scale": {
+        "asResourceName": "Pods",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "Pods"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "Pods",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "Pods",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "Pods",
+        "sr": "scale",
+        "string": "Pods:scale",
+        "v": ""
+      }
+    }
+  },
+  {
+    "asResourceName": "deployments..apps",
+    "fqn": {
+      "": "deployments..apps",
+      "../x": "x",
+      "/abs": "deployments..apps/abs",
+      "a//b/": "deployments..apps/a/b",
+      "foo": "deployments..apps/foo",
+      "ns/foo": "deployments..apps/ns/foo"
+    },
+    "g": "apps",
+    "gr": {
+      "group": "apps",
+      "resource": "deployments"
+    },
+    "gv": {
+      "group": "apps",
+      "version": ""
+    },
+    "gvSub": "apps/",
+    "gvk": {
+      "group": "apps",
+      "kind": "deployments",
+      "version": ""
+    },
+    "gvr": {
+      "group": "apps",
+      "resource": "deployments",
+      "version": ""
+    },
+    "in": "apps//deployments",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "deployments",
+    "sr": "",
+    "string": "apps//deployments",
+    "v": "",
+    "withSub": {
+      "": {
+        "asResourceName": "deployments..apps",
+        "g": "apps",
+        "gr": {
+          "group": "apps",
+          "resource": "deployments"
+        },
+        "gv": {
+          "group": "apps",
+          "version": ""
+        },
+        "gvSub": "apps/",
+        "gvk": {
+          "group": "apps",
+          "kind": "deployments",
+          "version": ""
+        },
+        "gvr": {
+          "group": "apps",
+          "resource": "deployments",
+          "version": ""
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "deployments",
+        "sr": "",
+        "string": "apps//deployments:",
+        "v": ""
+      },
+      "logs": {
+        "asResourceName": "deployments..apps",
+        "g": "apps",
+        "gr": {
+          "group": "apps",
+          "resource": "deployments"
+        },
+        "gv": {
+          "group": "apps",
+          "version": ""
+        },
+        "gvSub": "apps/",
+        "gvk": {
+          "group": "apps",
+          "kind": "deployments",
+          "version": ""
+        },
+        "gvr": {
+          "group": "apps",
+          "resource": "deployments",
+          "version": ""
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "deployments",
+        "sr": "logs",
+        "string": "apps//deployments:logs",
+        "v": ""
+      },
+      "scale": {
+        "asResourceName": "deployments..apps",
+        "g": "apps",
+        "gr": {
+          "group": "apps",
+          "resource": "deployments"
+        },
+        "gv": {
+          "group": "apps",
+          "version": ""
+        },
+        "gvSub": "apps/",
+        "gvk": {
+          "group": "apps",
+          "kind": "deployments",
+          "version": ""
+        },
+        "gvr": {
+          "group": "apps",
+          "resource": "deployments",
+          "version": ""
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "deployments",
+        "sr": "scale",
+        "string": "apps//deployments:scale",
+        "v": ""
+      }
+    }
+  },
+  {
+    "asResourceName": "clusterroles.v1.rbac.authorization.k8s.io",
+    "fqn": {
+      "": "clusterroles.v1.rbac.authorization.k8s.io",
+      "../x": "x",
+      "/abs": "clusterroles.v1.rbac.authorization.k8s.io/abs",
+      "a//b/": "clusterroles.v1.rbac.authorization.k8s.io/a/b",
+      "foo": "clusterroles.v1.rbac.authorization.k8s.io/foo",
+      "ns/foo": "clusterroles.v1.rbac.authorization.k8s.io/ns/foo"
+    },
+    "g": "rbac.authorization.k8s.io",
+    "gr": {
+      "group": "rbac.authorization.k8s.io",
+      "resource": "clusterroles"
+    },
+    "gv": {
+      "group": "rbac.authorization.k8s.io",
+      "version": "v1"
+    },
+    "gvSub": "rbac.authorization.k8s.io/v1",
+    "gvk": {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "clusterroles",
+      "version": "v1"
+    },
+    "gvr": {
+      "group": "rbac.authorization.k8s.io",
+      "resource": "clusterroles",
+      "version": "v1"
+    },
+    "in": "rbac.authorization.k8s.io/v1/clusterroles",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "clusterroles",
+    "sr": "",
+    "string": "rbac.authorization.k8s.io/v1/clusterroles",
+    "v": "v1",
+    "withSub": {
+      "": {
+        "asResourceName": "clusterroles.v1.rbac.authorization.k8s.io",
+        "g": "rbac.authorization.k8s.io",
+        "gr": {
+          "group": "rbac.authorization.k8s.io",
+          "resource": "clusterroles"
+        },
+        "gv": {
+          "group": "rbac.authorization.k8s.io",
+          "version": "v1"
+        },
+        "gvSub": "rbac.authorization.k8s.io/v1",
+        "gvk": {
+          "group": "rbac.authorization.k8s.io",
+          "kind": "clusterroles",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "rbac.authorization.k8s.io",
+          "resource": "clusterroles",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "clusterroles",
+        "sr": "",
+        "string": "rbac.authorization.k8s.io/v1/clusterroles:",
+        "v": "v1"
+      },
+      "logs": {
+        "asResourceName": "clusterroles.v1.rbac.authorization.k8s.io",
+        "g": "rbac.authorization.k8s.io",
+        "gr": {
+          "group": "rbac.authorization.k8s.io",
+          "resource": "clusterroles"
+        },
+        "gv": {
+          "group": "rbac.authorization.k8s.io",
+          "version": "v1"
+        },
+        "gvSub": "rbac.authorization.k8s.io/v1",
+        "gvk": {
+          "group": "rbac.authorization.k8s.io",
+          "kind": "clusterroles",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "rbac.authorization.k8s.io",
+          "resource": "clusterroles",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "clusterroles",
+        "sr": "logs",
+        "string": "rbac.authorization.k8s.io/v1/clusterroles:logs",
+        "v": "v1"
+      },
+      "scale": {
+        "asResourceName": "clusterroles.v1.rbac.authorization.k8s.io",
+        "g": "rbac.authorization.k8s.io",
+        "gr": {
+          "group": "rbac.authorization.k8s.io",
+          "resource": "clusterroles"
+        },
+        "gv": {
+          "group": "rbac.authorization.k8s.io",
+          "version": "v1"
+        },
+        "gvSub": "rbac.authorization.k8s.io/v1",
+        "gvk": {
+          "group": "rbac.authorization.k8s.io",
+          "kind": "clusterroles",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "rbac.authorization.k8s.io",
+          "resource": "clusterroles",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "clusterroles",
+        "sr": "scale",
+        "string": "rbac.authorization.k8s.io/v1/clusterroles:scale",
+        "v": "v1"
+      }
+    }
+  },
+  {
+    "asResourceName": "events.v1.events.k8s.io",
+    "fqn": {
+      "": "events.v1.events.k8s.io",
+      "../x": "x",
+      "/abs": "events.v1.events.k8s.io/abs",
+      "a//b/": "events.v1.events.k8s.io/a/b",
+      "foo": "events.v1.events.k8s.io/foo",
+      "ns/foo": "events.v1.events.k8s.io/ns/foo"
+    },
+    "g": "events.k8s.io",
+    "gr": {
+      "group": "events.k8s.io",
+      "resource": "events"
+    },
+    "gv": {
+      "group": "events.k8s.io",
+      "version": "v1"
+    },
+    "gvSub": "events.k8s.io/v1",
+    "gvk": {
+      "group": "events.k8s.io",
+      "kind": "events",
+      "version": "v1"
+    },
+    "gvr": {
+      "group": "events.k8s.io",
+      "resource": "events",
+      "version": "v1"
+    },
+    "in": "events.k8s.io/v1/events",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "events",
+    "sr": "",
+    "string": "events.k8s.io/v1/events",
+    "v": "v1",
+    "withSub": {
+      "": {
+        "asResourceName": "events.v1.events.k8s.io",
+        "g": "events.k8s.io",
+        "gr": {
+          "group": "events.k8s.io",
+          "resource": "events"
+        },
+        "gv": {
+          "group": "events.k8s.io",
+          "version": "v1"
+        },
+        "gvSub": "events.k8s.io/v1",
+        "gvk": {
+          "group": "events.k8s.io",
+          "kind": "events",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "events.k8s.io",
+          "resource": "events",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "events",
+        "sr": "",
+        "string": "events.k8s.io/v1/events:",
+        "v": "v1"
+      },
+      "logs": {
+        "asResourceName": "events.v1.events.k8s.io",
+        "g": "events.k8s.io",
+        "gr": {
+          "group": "events.k8s.io",
+          "resource": "events"
+        },
+        "gv": {
+          "group": "events.k8s.io",
+          "version": "v1"
+        },
+        "gvSub": "events.k8s.io/v1",
+        "gvk": {
+          "group": "events.k8s.io",
+          "kind": "events",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "events.k8s.io",
+          "resource": "events",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "events",
+        "sr": "logs",
+        "string": "events.k8s.io/v1/events:logs",
+        "v": "v1"
+      },
+      "scale": {
+        "asResourceName": "events.v1.events.k8s.io",
+        "g": "events.k8s.io",
+        "gr": {
+          "group": "events.k8s.io",
+          "resource": "events"
+        },
+        "gv": {
+          "group": "events.k8s.io",
+          "version": "v1"
+        },
+        "gvSub": "events.k8s.io/v1",
+        "gvk": {
+          "group": "events.k8s.io",
+          "kind": "events",
+          "version": "v1"
+        },
+        "gvr": {
+          "group": "events.k8s.io",
+          "resource": "events",
+          "version": "v1"
+        },
+        "isAlias": false,
+        "isDecodable": false,
+        "isK8sRes": true,
+        "r": "events",
+        "sr": "scale",
+        "string": "events.k8s.io/v1/events:scale",
+        "v": "v1"
+      }
+    }
+  },
+  {
+    "asResourceName": "screendumps",
+    "fqn": {
+      "": "screendumps",
+      "../x": "x",
+      "/abs": "screendumps/abs",
+      "a//b/": "screendumps/a/b",
+      "foo": "screendumps/foo",
+      "ns/foo": "screendumps/ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": "screendumps"
+    },
+    "gv": {
+      "group": "",
+      "version": ""
+    },
+    "gvSub": "",
+    "gvk": {
+      "group": "",
+      "kind": "screendumps",
+      "version": ""
+    },
+    "gvr": {
+      "group": "",
+      "resource": "screendumps",
+      "version": ""
+    },
+    "in": "screendumps",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "screendumps",
+    "sr": "",
+    "string": "screendumps",
+    "v": "",
+    "withSub": {
+      "": {
+        "asResourceName": "screendumps",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "screendumps"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "screendumps",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "screendumps",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "screendumps",
+        "sr": "",
+        "string": "screendumps:",
+        "v": ""
+      },
+      "logs": {
+        "asResourceName": "screendumps",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "screendumps"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "screendumps",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "screendumps",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "screendumps",
+        "sr": "logs",
+        "string": "screendumps:logs",
+        "v": ""
+      },
+      "scale": {
+        "asResourceName": "screendumps",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "screendumps"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "screendumps",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "screendumps",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "screendumps",
+        "sr": "scale",
+        "string": "screendumps:scale",
+        "v": ""
+      }
+    }
+  },
+  {
+    "asResourceName": "dirs",
+    "fqn": {
+      "": "dirs",
+      "../x": "x",
+      "/abs": "dirs/abs",
+      "a//b/": "dirs/a/b",
+      "foo": "dirs/foo",
+      "ns/foo": "dirs/ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": "dirs"
+    },
+    "gv": {
+      "group": "",
+      "version": ""
+    },
+    "gvSub": "",
+    "gvk": {
+      "group": "",
+      "kind": "dirs",
+      "version": ""
+    },
+    "gvr": {
+      "group": "",
+      "resource": "dirs",
+      "version": ""
+    },
+    "in": "dirs",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "dirs",
+    "sr": "",
+    "string": "dirs",
+    "v": "",
+    "withSub": {
+      "": {
+        "asResourceName": "dirs",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "dirs"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "dirs",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "dirs",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "dirs",
+        "sr": "",
+        "string": "dirs:",
+        "v": ""
+      },
+      "logs": {
+        "asResourceName": "dirs",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "dirs"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "dirs",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "dirs",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "dirs",
+        "sr": "logs",
+        "string": "dirs:logs",
+        "v": ""
+      },
+      "scale": {
+        "asResourceName": "dirs",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "dirs"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "dirs",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "dirs",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "dirs",
+        "sr": "scale",
+        "string": "dirs:scale",
+        "v": ""
+      }
+    }
+  },
+  {
+    "asResourceName": "cpu",
+    "fqn": {
+      "": "cpu",
+      "../x": "x",
+      "/abs": "cpu/abs",
+      "a//b/": "cpu/a/b",
+      "foo": "cpu/foo",
+      "ns/foo": "cpu/ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": "cpu"
+    },
+    "gv": {
+      "group": "",
+      "version": ""
+    },
+    "gvSub": "",
+    "gvk": {
+      "group": "",
+      "kind": "cpu",
+      "version": ""
+    },
+    "gvr": {
+      "group": "",
+      "resource": "cpu",
+      "version": ""
+    },
+    "in": "cpu",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "cpu",
+    "sr": "",
+    "string": "cpu",
+    "v": "",
+    "withSub": {
+      "": {
+        "asResourceName": "cpu",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "cpu"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "cpu",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "cpu",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "cpu",
+        "sr": "",
+        "string": "cpu:",
+        "v": ""
+      },
+      "logs": {
+        "asResourceName": "cpu",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "cpu"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "cpu",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "cpu",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "cpu",
+        "sr": "logs",
+        "string": "cpu:logs",
+        "v": ""
+      },
+      "scale": {
+        "asResourceName": "cpu",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "cpu"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "cpu",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "cpu",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "cpu",
+        "sr": "scale",
+        "string": "cpu:scale",
+        "v": ""
+      }
+    }
+  },
+  {
+    "asResourceName": "workloads",
+    "fqn": {
+      "": "workloads",
+      "../x": "x",
+      "/abs": "workloads/abs",
+      "a//b/": "workloads/a/b",
+      "foo": "workloads/foo",
+      "ns/foo": "workloads/ns/foo"
+    },
+    "g": "",
+    "gr": {
+      "group": "",
+      "resource": "workloads"
+    },
+    "gv": {
+      "group": "",
+      "version": ""
+    },
+    "gvSub": "",
+    "gvk": {
+      "group": "",
+      "kind": "workloads",
+      "version": ""
+    },
+    "gvr": {
+      "group": "",
+      "resource": "workloads",
+      "version": ""
+    },
+    "in": "workloads",
+    "isAlias": false,
+    "isDecodable": false,
+    "isK8sRes": true,
+    "r": "workloads",
+    "sr": "",
+    "string": "workloads",
+    "v": "",
+    "withSub": {
+      "": {
+        "asResourceName": "workloads",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "workloads"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "workloads",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "workloads",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "workloads",
+        "sr": "",
+        "string": "workloads:",
+        "v": ""
+      },
+      "logs": {
+        "asResourceName": "workloads",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "workloads"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "workloads",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "workloads",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "workloads",
+        "sr": "logs",
+        "string": "workloads:logs",
+        "v": ""
+      },
+      "scale": {
+        "asResourceName": "workloads",
+        "g": "",
+        "gr": {
+          "group": "",
+          "resource": "workloads"
+        },
+        "gv": {
+          "group": "",
+          "version": ""
+        },
+        "gvSub": "",
+        "gvk": {
+          "group": "",
+          "kind": "workloads",
+          "version": ""
+        },
+        "gvr": {
+          "group": "",
+          "resource": "workloads",
+          "version": ""
+        },
+        "isAlias": true,
+        "isDecodable": false,
+        "isK8sRes": false,
+        "r": "workloads",
+        "sr": "scale",
+        "string": "workloads:scale",
+        "v": ""
+      }
+    }
+  }
+]

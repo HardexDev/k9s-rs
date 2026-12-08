@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Config
+current-context: ctx-a
+clusters:
+  - name: c-a
+    cluster:
+      server: https://a.example:443
+      certificate-authority: certs/ca.crt
+contexts:
+  - name: ctx-a
+    context:
+      cluster: c-a
+      user: u-a
+      namespace: ns-a
+  - name: shared
+    context:
+      cluster: c-a
+      user: u-a
+users:
+  - name: u-a
+    user:
+      token: tok-a

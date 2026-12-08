@@ -1,0 +1,298 @@
+{
+  "can": [
+    {
+      "verbs": null,
+      "v": "describe",
+      "can": true
+    },
+    {
+      "verbs": null,
+      "v": "bozo",
+      "can": true
+    },
+    {
+      "verbs": [],
+      "v": "describe",
+      "can": false
+    },
+    {
+      "verbs": [
+        "get"
+      ],
+      "v": "describe",
+      "can": true
+    },
+    {
+      "verbs": [
+        "get",
+        "list",
+        "watch"
+      ],
+      "v": "view",
+      "can": true
+    },
+    {
+      "verbs": [
+        "list"
+      ],
+      "v": "view",
+      "can": true
+    },
+    {
+      "verbs": [
+        "delete",
+        "list",
+        "watch"
+      ],
+      "v": "delete",
+      "can": true
+    },
+    {
+      "verbs": [
+        "get",
+        "list",
+        "watch"
+      ],
+      "v": "delete",
+      "can": false
+    },
+    {
+      "verbs": [
+        "path",
+        "update",
+        "watch"
+      ],
+      "v": "edit",
+      "can": true
+    },
+    {
+      "verbs": [
+        "patch"
+      ],
+      "v": "edit",
+      "can": true
+    },
+    {
+      "verbs": [
+        "get",
+        "list",
+        "watch"
+      ],
+      "v": "edit",
+      "can": false
+    },
+    {
+      "verbs": [
+        "get"
+      ],
+      "v": "get",
+      "can": false
+    },
+    {
+      "verbs": [
+        "*"
+      ],
+      "v": "describe",
+      "can": false
+    },
+    {
+      "verbs": [
+        "get"
+      ],
+      "v": "",
+      "can": false
+    }
+  ],
+  "fqn": [
+    {
+      "fqn": "n",
+      "metaFqn": "-/n",
+      "n": "n",
+      "ns": ""
+    },
+    {
+      "fqn": "ns/n",
+      "metaFqn": "ns/n",
+      "n": "n",
+      "ns": "ns"
+    },
+    {
+      "fqn": "-/n",
+      "metaFqn": "-/n",
+      "n": "n",
+      "ns": "-"
+    },
+    {
+      "fqn": "ns/",
+      "metaFqn": "ns/",
+      "n": "",
+      "ns": "ns"
+    },
+    {
+      "fqn": "",
+      "metaFqn": "-/",
+      "n": "",
+      "ns": ""
+    },
+    {
+      "fqn": "all/x",
+      "metaFqn": "all/x",
+      "n": "x",
+      "ns": "all"
+    }
+  ],
+  "namespaced": [
+    [
+      "a/b",
+      "a",
+      "b"
+    ],
+    [
+      "b",
+      "",
+      "b"
+    ],
+    [
+      "/b",
+      "",
+      "b"
+    ],
+    [
+      "a/b/c",
+      "a/b",
+      "c"
+    ],
+    [
+      "",
+      "",
+      ""
+    ],
+    [
+      "a/",
+      "a",
+      ""
+    ],
+    [
+      "-/b",
+      "-",
+      "b"
+    ],
+    [
+      "a//b",
+      "a",
+      "b"
+    ],
+    [
+      "/",
+      "",
+      ""
+    ],
+    [
+      "//",
+      "",
+      ""
+    ]
+  ],
+  "namespaces": [
+    {
+      "cleanse": "",
+      "isAllNamespace": false,
+      "isAllNamespaces": true,
+      "isClusterScoped": false,
+      "isClusterWide": true,
+      "isNamespaced": false,
+      "ns": "",
+      "print": "all"
+    },
+    {
+      "cleanse": "",
+      "isAllNamespace": true,
+      "isAllNamespaces": true,
+      "isClusterScoped": false,
+      "isClusterWide": true,
+      "isNamespaced": false,
+      "ns": "all",
+      "print": "all"
+    },
+    {
+      "cleanse": "-",
+      "isAllNamespace": false,
+      "isAllNamespaces": false,
+      "isClusterScoped": true,
+      "isClusterWide": true,
+      "isNamespaced": false,
+      "ns": "-",
+      "print": "-"
+    },
+    {
+      "cleanse": "*",
+      "isAllNamespace": false,
+      "isAllNamespaces": false,
+      "isClusterScoped": false,
+      "isClusterWide": false,
+      "isNamespaced": true,
+      "ns": "*",
+      "print": "*"
+    },
+    {
+      "cleanse": "default",
+      "isAllNamespace": false,
+      "isAllNamespaces": false,
+      "isClusterScoped": false,
+      "isClusterWide": false,
+      "isNamespaced": true,
+      "ns": "default",
+      "print": "default"
+    },
+    {
+      "cleanse": "kube-system",
+      "isAllNamespace": false,
+      "isAllNamespaces": false,
+      "isClusterScoped": false,
+      "isClusterWide": false,
+      "isNamespaced": true,
+      "ns": "kube-system",
+      "print": "kube-system"
+    },
+    {
+      "cleanse": "ALL",
+      "isAllNamespace": false,
+      "isAllNamespaces": false,
+      "isClusterScoped": false,
+      "isClusterWide": false,
+      "isNamespaced": true,
+      "ns": "ALL",
+      "print": "ALL"
+    },
+    {
+      "cleanse": " all",
+      "isAllNamespace": false,
+      "isAllNamespaces": false,
+      "isClusterScoped": false,
+      "isClusterWide": false,
+      "isNamespaced": true,
+      "ns": " all",
+      "print": " all"
+    },
+    {
+      "cleanse": "all ",
+      "isAllNamespace": false,
+      "isAllNamespaces": false,
+      "isClusterScoped": false,
+      "isClusterWide": false,
+      "isNamespaced": true,
+      "ns": "all ",
+      "print": "all "
+    },
+    {
+      "cleanse": "n/a",
+      "isAllNamespace": false,
+      "isAllNamespaces": false,
+      "isClusterScoped": false,
+      "isClusterWide": false,
+      "isNamespaced": true,
+      "ns": "n/a",
+      "print": "n/a"
+    }
+  ]
+}

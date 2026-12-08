@@ -1,0 +1,154 @@
+[
+  {
+    "in": "",
+    "callTimeout": 120000000000,
+    "rest": {
+      "v": 0,
+      "err": ""
+    }
+  },
+  {
+    "in": "0",
+    "callTimeout": 0,
+    "rest": {
+      "v": 0,
+      "err": ""
+    }
+  },
+  {
+    "in": "30",
+    "callTimeout": 120000000000,
+    "rest": {
+      "v": 30000000000,
+      "err": ""
+    }
+  },
+  {
+    "in": "1m",
+    "callTimeout": 60000000000,
+    "rest": {
+      "v": 60000000000,
+      "err": ""
+    }
+  },
+  {
+    "in": "1m30s",
+    "callTimeout": 90000000000,
+    "rest": {
+      "v": 90000000000,
+      "err": ""
+    }
+  },
+  {
+    "in": "1.5h",
+    "callTimeout": 5400000000000,
+    "rest": {
+      "v": 5400000000000,
+      "err": ""
+    }
+  },
+  {
+    "in": "300ms",
+    "callTimeout": 300000000,
+    "rest": {
+      "v": 300000000,
+      "err": ""
+    }
+  },
+  {
+    "in": "2h45m",
+    "callTimeout": 9900000000000,
+    "rest": {
+      "v": 9900000000000,
+      "err": ""
+    }
+  },
+  {
+    "in": "1us",
+    "callTimeout": 1000,
+    "rest": {
+      "v": 1000,
+      "err": ""
+    }
+  },
+  {
+    "in": "1µs",
+    "callTimeout": 1000,
+    "rest": {
+      "v": 1000,
+      "err": ""
+    }
+  },
+  {
+    "in": "-1s",
+    "callTimeout": -1000000000,
+    "rest": {
+      "v": -1000000000,
+      "err": ""
+    }
+  },
+  {
+    "in": "-5",
+    "callTimeout": 120000000000,
+    "rest": {
+      "v": null,
+      "err": "Invalid timeout value. Timeout must be a single integer in seconds, or an integer followed by a corresponding time unit (e.g. 1s | 2m | 3h)"
+    }
+  },
+  {
+    "in": "bad",
+    "callTimeout": 120000000000,
+    "rest": {
+      "v": null,
+      "err": "Invalid timeout value. Timeout must be a single integer in seconds, or an integer followed by a corresponding time unit (e.g. 1s | 2m | 3h)"
+    }
+  },
+  {
+    "in": "10",
+    "callTimeout": 120000000000,
+    "rest": {
+      "v": 10000000000,
+      "err": ""
+    }
+  },
+  {
+    "in": "1d",
+    "callTimeout": 120000000000,
+    "rest": {
+      "v": null,
+      "err": "Invalid timeout value. Timeout must be a single integer in seconds, or an integer followed by a corresponding time unit (e.g. 1s | 2m | 3h)"
+    }
+  },
+  {
+    "in": ".5s",
+    "callTimeout": 500000000,
+    "rest": {
+      "v": 500000000,
+      "err": ""
+    }
+  },
+  {
+    "in": "1.s",
+    "callTimeout": 1000000000,
+    "rest": {
+      "v": 1000000000,
+      "err": ""
+    }
+  },
+  {
+    "in": "0.000000001s",
+    "callTimeout": 1,
+    "rest": {
+      "v": 1,
+      "err": ""
+    }
+  },
+  {
+    "in": "+2s",
+    "callTimeout": 2000000000,
+    "rest": {
+      "v": 2000000000,
+      "err": ""
+    }
+  }
+]

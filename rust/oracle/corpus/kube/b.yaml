@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: Config
+current-context: ctx-b
+clusters:
+  - name: c-a
+    cluster:
+      server: https://b-loses.example:443
+  - name: c-b
+    cluster:
+      server: https://b.example:6443
+      insecure-skip-tls-verify: true
+contexts:
+  - name: ctx-b
+    context:
+      cluster: c-b
+      user: u-b
+  - name: shared
+    context:
+      cluster: c-b
+      user: u-b
+      namespace: from-b
+users:
+  - name: u-a
+    user:
+      token: tok-b-loses
+  - name: u-b
+    user:
+      client-certificate: certs/client.crt
+      client-key: certs/client.key
