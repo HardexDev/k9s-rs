@@ -1,0 +1,11 @@
+[package]
+name = "handover"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow = "1.0.105"
+crossterm = "0.29.0"
+ratatui = "0.30.2"
+signal-hook = "0.4.6"

@@ -1,0 +1,13 @@
+[package]
+name = "logview"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+ansi-to-tui = "9.0.0"
+anyhow = "1.0.105"
+crossterm = "0.29.0"
+ratatui = "0.30.2"
+regex = "1.13.2"
+unicode-width = "0.2.3"
