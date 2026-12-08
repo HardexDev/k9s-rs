@@ -1,0 +1,102 @@
+[
+ {
+  "name": "two-keys",
+  "ns": "default",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "ConfigMap",
+   "metadata": {
+    "name": "app-config",
+    "uid": "uid-app-config",
+    "namespace": "default",
+    "creationTimestamp": "$NOW-26h",
+    "labels": {
+     "app": "x"
+    }
+   },
+   "data": {
+    "a.yaml": "x: 1",
+    "b": "2"
+   }
+  }
+ },
+ {
+  "name": "binary-only",
+  "ns": "default",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "ConfigMap",
+   "metadata": {
+    "name": "bin",
+    "uid": "uid-bin",
+    "namespace": "default",
+    "creationTimestamp": "$NOW-26h"
+   },
+   "binaryData": {
+    "blob": "AAEC"
+   }
+  }
+ },
+ {
+  "name": "empty",
+  "ns": "default",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "ConfigMap",
+   "metadata": {
+    "name": "empty",
+    "uid": "uid-empty",
+    "namespace": "default",
+    "creationTimestamp": "$NOW-26h"
+   }
+  }
+ },
+ {
+  "name": "root-ca",
+  "ns": "",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "ConfigMap",
+   "metadata": {
+    "name": "kube-root-ca.crt",
+    "uid": "uid-kube-root-ca.crt",
+    "namespace": "kube-system",
+    "creationTimestamp": "$NOW-3000h"
+   },
+   "data": {
+    "ca.crt": "-----BEGIN-----"
+   }
+  }
+ },
+ {
+  "name": "no-timestamp",
+  "ns": "default",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "ConfigMap",
+   "metadata": {
+    "name": "nots",
+    "uid": "uid-nots",
+    "namespace": "default"
+   },
+   "data": {}
+  }
+ },
+ {
+  "name": "bad-data-value",
+  "ns": "default",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "ConfigMap",
+   "metadata": {
+    "name": "bad",
+    "uid": "uid-bad",
+    "namespace": "default",
+    "creationTimestamp": "$NOW-26h"
+   },
+   "data": {
+    "n": 1
+   }
+  }
+ }
+]

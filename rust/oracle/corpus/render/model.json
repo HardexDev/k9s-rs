@@ -60,7 +60,139 @@
     "wide": true
    }
   ],
-  "empty": []
+  "empty": [],
+  "events": [
+   {
+    "name": "NAMESPACE",
+    "align": 0,
+    "wide": false,
+    "show": false,
+    "mx": false,
+    "mxc": false,
+    "mxm": false,
+    "time": false,
+    "capacity": false,
+    "vs": false,
+    "hide": false
+   },
+   {
+    "name": "LAST SEEN",
+    "align": 0,
+    "wide": false,
+    "show": false,
+    "mx": false,
+    "mxc": false,
+    "mxm": false,
+    "time": true,
+    "capacity": false,
+    "vs": false,
+    "hide": false
+   },
+   {
+    "name": "TYPE",
+    "align": 0,
+    "wide": false,
+    "show": false,
+    "mx": false,
+    "mxc": false,
+    "mxm": false,
+    "time": false,
+    "capacity": false,
+    "vs": false,
+    "hide": false
+   },
+   {
+    "name": "REASON",
+    "align": 0,
+    "wide": false,
+    "show": false,
+    "mx": false,
+    "mxc": false,
+    "mxm": false,
+    "time": false,
+    "capacity": false,
+    "vs": false,
+    "hide": false
+   },
+   {
+    "name": "OBJECT",
+    "align": 0,
+    "wide": false,
+    "show": false,
+    "mx": false,
+    "mxc": false,
+    "mxm": false,
+    "time": false,
+    "capacity": false,
+    "vs": false,
+    "hide": false
+   },
+   {
+    "name": "MESSAGE",
+    "align": 0,
+    "wide": false,
+    "show": false,
+    "mx": false,
+    "mxc": false,
+    "mxm": false,
+    "time": false,
+    "capacity": false,
+    "vs": false,
+    "hide": false
+   },
+   {
+    "name": "SOURCE",
+    "align": 0,
+    "wide": true,
+    "show": false,
+    "mx": false,
+    "mxc": false,
+    "mxm": false,
+    "time": false,
+    "capacity": false,
+    "vs": false,
+    "hide": false
+   },
+   {
+    "name": "FIRST SEEN",
+    "align": 0,
+    "wide": true,
+    "show": false,
+    "mx": false,
+    "mxc": false,
+    "mxm": false,
+    "time": true,
+    "capacity": false,
+    "vs": false,
+    "hide": false
+   },
+   {
+    "name": "COUNT",
+    "align": 0,
+    "wide": true,
+    "show": false,
+    "mx": false,
+    "mxc": false,
+    "mxm": false,
+    "time": false,
+    "capacity": false,
+    "vs": false,
+    "hide": false
+   },
+   {
+    "name": "NAME",
+    "align": 0,
+    "wide": true,
+    "show": false,
+    "mx": false,
+    "mxc": false,
+    "mxm": false,
+    "time": false,
+    "capacity": false,
+    "vs": false,
+    "hide": false
+   }
+  ]
  },
  "headerOps": {
   "indexOf": [
@@ -1176,6 +1308,119 @@
      },
      "sc": {
       "name": "",
+      "asc": false
+     },
+     "manual": false
+    }
+   ]
+  },
+  {
+   "name": "events-faults",
+   "ns": "",
+   "header": "events",
+   "updates": [
+    [
+     {
+      "id": "default/nginx.1",
+      "fields": [
+       "default",
+       "2m",
+       "Normal",
+       "Scheduled",
+       "pod/nginx",
+       "Successfully assigned",
+       "kubelet",
+       "2m",
+       "1",
+       "nginx.1"
+      ],
+      "age": "$NOW-2m"
+     },
+     {
+      "id": "default/api.2",
+      "fields": [
+       "default",
+       "10s",
+       "Warning",
+       "BackOff",
+       "pod/api",
+       "Back-off restarting",
+       "kubelet",
+       "1h",
+       "42",
+       "api.2"
+      ],
+      "age": "$NOW-1h"
+     },
+     {
+      "id": "default/db.3",
+      "fields": [
+       "default",
+       "5m",
+       "Normal",
+       "Pulling",
+       "pod/db",
+       "Error: retrying pull",
+       "kubelet",
+       "5m",
+       "3",
+       "db.3"
+      ],
+      "age": "$NOW-5m"
+     },
+     {
+      "id": "kube-system/dns.4",
+      "fields": [
+       "kube-system",
+       "3d",
+       "Warning",
+       "FailedMount",
+       "pod/dns",
+       "MountVolume failed",
+       "kubelet",
+       "4d",
+       "7",
+       "dns.4"
+      ],
+      "age": "$NOW-96h"
+     },
+     {
+      "id": "default/web.5",
+      "fields": [
+       "default",
+       "1h",
+       "Normal",
+       "Pulled",
+       "pod/web",
+       "warning: lower case",
+       "kubelet",
+       "1h",
+       "1",
+       "web.5"
+      ],
+      "age": "$NOW-1h"
+     }
+    ]
+   ],
+   "filters": [
+    {
+     "filter": "Warning|Error"
+    },
+    {
+     "filter": ""
+    }
+   ],
+   "sorts": [
+    {
+     "name": "LAST SEEN",
+     "asc": false
+    }
+   ],
+   "sortCols": [
+    {
+     "vs": null,
+     "sc": {
+      "name": "LAST SEEN",
       "asc": false
      },
      "manual": false

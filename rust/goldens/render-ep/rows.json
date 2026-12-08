@@ -1,0 +1,640 @@
+{
+  "header": [
+    {
+      "name": "NAMESPACE",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "NAME",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "ENDPOINTS",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "AGE",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": true,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    }
+  ],
+  "in": [
+    {
+      "name": "simple",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Endpoints",
+        "metadata": {
+          "name": "web",
+          "uid": "uid-web",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "subsets": [
+          {
+            "addresses": [
+              {
+                "ip": "10.0.0.1"
+              },
+              {
+                "ip": "10.0.0.2"
+              }
+            ],
+            "ports": [
+              {
+                "port": 80,
+                "protocol": "TCP"
+              },
+              {
+                "port": 443,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "many-ports",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Endpoints",
+        "metadata": {
+          "name": "multi",
+          "uid": "uid-multi",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "subsets": [
+          {
+            "addresses": [
+              {
+                "ip": "10.0.0.1"
+              }
+            ],
+            "ports": [
+              {
+                "port": 1,
+                "protocol": "TCP"
+              },
+              {
+                "port": 2,
+                "protocol": "TCP"
+              },
+              {
+                "port": 3,
+                "protocol": "TCP"
+              },
+              {
+                "port": 4,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "three-ports",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Endpoints",
+        "metadata": {
+          "name": "three",
+          "uid": "uid-three",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "subsets": [
+          {
+            "addresses": [
+              {
+                "ip": "10.0.0.1"
+              }
+            ],
+            "ports": [
+              {
+                "port": 1,
+                "protocol": "TCP"
+              },
+              {
+                "port": 2,
+                "protocol": "TCP"
+              },
+              {
+                "port": 3,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "no-ports",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Endpoints",
+        "metadata": {
+          "name": "noports",
+          "uid": "uid-noports",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "subsets": [
+          {
+            "addresses": [
+              {
+                "ip": "10.0.0.1"
+              },
+              {
+                "ip": "10.0.0.2"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-subsets",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Endpoints",
+        "metadata": {
+          "name": "two",
+          "uid": "uid-two",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "subsets": [
+          {
+            "addresses": [
+              {
+                "ip": "10.0.0.1"
+              }
+            ],
+            "ports": [
+              {
+                "port": 80,
+                "protocol": "TCP"
+              }
+            ]
+          },
+          {
+            "addresses": [
+              {
+                "ip": "10.0.1.1"
+              },
+              {
+                "ip": "10.0.1.2"
+              }
+            ],
+            "ports": [
+              {
+                "port": 9090,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "empty-ip",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Endpoints",
+        "metadata": {
+          "name": "holes",
+          "uid": "uid-holes",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "subsets": [
+          {
+            "addresses": [
+              {
+                "ip": ""
+              },
+              {
+                "ip": "10.0.0.3"
+              }
+            ],
+            "ports": [
+              {
+                "port": 80,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "not-ready-only",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Endpoints",
+        "metadata": {
+          "name": "notready",
+          "uid": "uid-notready",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "subsets": [
+          {
+            "notReadyAddresses": [
+              {
+                "ip": "10.0.0.9"
+              }
+            ],
+            "ports": [
+              {
+                "port": 80,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "first-subset-empty",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Endpoints",
+        "metadata": {
+          "name": "gap",
+          "uid": "uid-gap",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "subsets": [
+          {
+            "ports": [
+              {
+                "port": 80,
+                "protocol": "TCP"
+              }
+            ]
+          },
+          {
+            "addresses": [
+              {
+                "ip": "10.0.0.5"
+              }
+            ],
+            "ports": [
+              {
+                "port": 80,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "no-subsets",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Endpoints",
+        "metadata": {
+          "name": "none",
+          "uid": "uid-none",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        }
+      }
+    },
+    {
+      "name": "all-ns",
+      "ns": "",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Endpoints",
+        "metadata": {
+          "name": "kubernetes",
+          "uid": "uid-kubernetes",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-9000h"
+        },
+        "subsets": [
+          {
+            "addresses": [
+              {
+                "ip": "172.18.0.2"
+              }
+            ],
+            "ports": [
+              {
+                "port": 6443,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "no-timestamp",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Endpoints",
+        "metadata": {
+          "name": "nots",
+          "uid": "uid-nots",
+          "namespace": "default"
+        }
+      }
+    },
+    {
+      "name": "bad-subsets",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Endpoints",
+        "metadata": {
+          "name": "bad",
+          "uid": "uid-bad",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "subsets": "nope"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "name": "simple",
+      "row": {
+        "id": "default/web",
+        "fields": [
+          "default",
+          "web",
+          "10.0.0.1:80,443,10.0.0.2:80,443",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "many-ports",
+      "row": {
+        "id": "default/multi",
+        "fields": [
+          "default",
+          "multi",
+          "10.0.0.1:1,2,3...",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "three-ports",
+      "row": {
+        "id": "default/three",
+        "fields": [
+          "default",
+          "three",
+          "10.0.0.1:1,2,3",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "no-ports",
+      "row": {
+        "id": "default/noports",
+        "fields": [
+          "default",
+          "noports",
+          "10.0.0.1,10.0.0.2",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "two-subsets",
+      "row": {
+        "id": "default/two",
+        "fields": [
+          "default",
+          "two",
+          "10.0.0.1:80,10.0.1.1:9090,10.0.1.2:9090",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "empty-ip",
+      "row": {
+        "id": "default/holes",
+        "fields": [
+          "default",
+          "holes",
+          "10.0.0.3:80,",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "not-ready-only",
+      "row": {
+        "id": "default/notready",
+        "fields": [
+          "default",
+          "notready",
+          "\u003cnone\u003e",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "first-subset-empty",
+      "row": {
+        "id": "default/gap",
+        "fields": [
+          "default",
+          "gap",
+          ",10.0.0.5:80",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "no-subsets",
+      "row": {
+        "id": "default/none",
+        "fields": [
+          "default",
+          "none",
+          "\u003cnone\u003e",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "all-ns",
+      "row": {
+        "id": "default/kubernetes",
+        "fields": [
+          "default",
+          "kubernetes",
+          "172.18.0.2:6443",
+          "375d"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "no-timestamp",
+      "row": {
+        "id": "default/nots",
+        "fields": [
+          "default",
+          "nots",
+          "\u003cnone\u003e",
+          "\u003cunknown\u003e"
+        ],
+        "hasAge": false
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "bad-subsets",
+      "row": null,
+      "colors": null,
+      "error": "cannot restore slice from string"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 //! La vraie source de données des navigateurs : les stores de `k9s-watch` pour les pods et les
-//! deployments (rendu typé), une Table côté serveur pour le reste, relue à chaque
+//! ressources à renderer natif ([`NativeRenderer`] : deployments, services, namespaces…), une
+//! Table côté serveur pour le reste (dont les événements, comme en Go), relue à chaque
 //! rafraîchissement dans une tâche tokio.
 //!
 //! Sélecteur de champs (`KeyFields`) : sur les pods, filtré côté cache sur `spec.nodeName`,
@@ -15,6 +16,7 @@ use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
 use k9s_kube::{ApiClient, Config, Gvr, Table, TableRequest, known, list_table};
+use k9s_render::NativeRenderer;
 use k9s_tui::views::{DataSource, Fetch, Fetched, Got, Payload, Query};
 use k9s_watch::Registry;
 use kube::core::DynamicObject;
@@ -159,7 +161,7 @@ pub fn filter_pods_by_node(
 
 impl DataSource for KubeSource {
     fn fetch(&self, q: &Query) -> Fetch {
-        if q.gvr.is(known::POD) || q.gvr.is(known::DP) {
+        if q.gvr.is(known::POD) || NativeRenderer::for_gvr(&q.gvr).is_some() {
             let snap = self.registry.list(&q.gvr, &q.ns, q.labels.as_ref());
             let objects = if q.gvr.is(known::POD) {
                 match filter_pods_by_node(snap.objects, q.fields.as_deref()) {

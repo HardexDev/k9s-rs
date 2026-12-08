@@ -761,6 +761,347 @@
         false
       ]
     },
+    "events": {
+      "header": [
+        {
+          "name": "NAMESPACE",
+          "align": 0,
+          "wide": false,
+          "show": false,
+          "mx": false,
+          "mxc": false,
+          "mxm": false,
+          "time": false,
+          "capacity": false,
+          "vs": false,
+          "hide": false
+        },
+        {
+          "name": "LAST SEEN",
+          "align": 0,
+          "wide": false,
+          "show": false,
+          "mx": false,
+          "mxc": false,
+          "mxm": false,
+          "time": true,
+          "capacity": false,
+          "vs": false,
+          "hide": false
+        },
+        {
+          "name": "TYPE",
+          "align": 0,
+          "wide": false,
+          "show": false,
+          "mx": false,
+          "mxc": false,
+          "mxm": false,
+          "time": false,
+          "capacity": false,
+          "vs": false,
+          "hide": false
+        },
+        {
+          "name": "REASON",
+          "align": 0,
+          "wide": false,
+          "show": false,
+          "mx": false,
+          "mxc": false,
+          "mxm": false,
+          "time": false,
+          "capacity": false,
+          "vs": false,
+          "hide": false
+        },
+        {
+          "name": "OBJECT",
+          "align": 0,
+          "wide": false,
+          "show": false,
+          "mx": false,
+          "mxc": false,
+          "mxm": false,
+          "time": false,
+          "capacity": false,
+          "vs": false,
+          "hide": false
+        },
+        {
+          "name": "MESSAGE",
+          "align": 0,
+          "wide": false,
+          "show": false,
+          "mx": false,
+          "mxc": false,
+          "mxm": false,
+          "time": false,
+          "capacity": false,
+          "vs": false,
+          "hide": false
+        },
+        {
+          "name": "SOURCE",
+          "align": 0,
+          "wide": true,
+          "show": false,
+          "mx": false,
+          "mxc": false,
+          "mxm": false,
+          "time": false,
+          "capacity": false,
+          "vs": false,
+          "hide": false
+        },
+        {
+          "name": "FIRST SEEN",
+          "align": 0,
+          "wide": true,
+          "show": false,
+          "mx": false,
+          "mxc": false,
+          "mxm": false,
+          "time": true,
+          "capacity": false,
+          "vs": false,
+          "hide": false
+        },
+        {
+          "name": "COUNT",
+          "align": 0,
+          "wide": true,
+          "show": false,
+          "mx": false,
+          "mxc": false,
+          "mxm": false,
+          "time": false,
+          "capacity": false,
+          "vs": false,
+          "hide": false
+        },
+        {
+          "name": "NAME",
+          "align": 0,
+          "wide": true,
+          "show": false,
+          "mx": false,
+          "mxc": false,
+          "mxm": false,
+          "time": false,
+          "capacity": false,
+          "vs": false,
+          "hide": false
+        }
+      ],
+      "columnNames": {
+        "false": [
+          "NAMESPACE",
+          "LAST SEEN",
+          "TYPE",
+          "REASON",
+          "OBJECT",
+          "MESSAGE"
+        ],
+        "true": [
+          "NAMESPACE",
+          "LAST SEEN",
+          "TYPE",
+          "REASON",
+          "OBJECT",
+          "MESSAGE",
+          "SOURCE",
+          "FIRST SEEN",
+          "COUNT",
+          "NAME"
+        ]
+      },
+      "hasAge": false,
+      "indexOf": [
+        [
+          [
+            -1,
+            false
+          ],
+          [
+            9,
+            true
+          ]
+        ],
+        [
+          [
+            -1,
+            false
+          ],
+          [
+            -1,
+            false
+          ]
+        ],
+        [
+          [
+            -1,
+            false
+          ],
+          [
+            -1,
+            false
+          ]
+        ],
+        [
+          [
+            -1,
+            false
+          ],
+          [
+            -1,
+            false
+          ]
+        ],
+        [
+          [
+            -1,
+            false
+          ],
+          [
+            -1,
+            false
+          ]
+        ],
+        [
+          [
+            -1,
+            false
+          ],
+          [
+            -1,
+            false
+          ]
+        ],
+        [
+          [
+            -1,
+            false
+          ],
+          [
+            -1,
+            false
+          ]
+        ],
+        [
+          [
+            -1,
+            false
+          ],
+          [
+            -1,
+            false
+          ]
+        ]
+      ],
+      "filterCols": [
+        [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        ]
+      ],
+      "timeCols": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
     "noname": {
       "header": [
         {

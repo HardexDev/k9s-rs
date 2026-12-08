@@ -1,0 +1,933 @@
+{
+  "header": [
+    {
+      "name": "NAMESPACE",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "NAME",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "STATUS",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "VOLUME",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "CAPACITY",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": true,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "ACCESS MODES",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "STORAGECLASS",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "LABELS",
+      "align": 0,
+      "wide": true,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "VALID",
+      "align": 0,
+      "wide": true,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "AGE",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": true,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    }
+  ],
+  "in": [
+    {
+      "name": "bound",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "metadata": {
+          "name": "data-0",
+          "uid": "uid-data-0",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h",
+          "labels": {
+            "app": "db"
+          }
+        },
+        "spec": {
+          "accessModes": [
+            "ReadWriteOnce"
+          ],
+          "resources": {
+            "requests": {
+              "storage": "5Gi"
+            }
+          },
+          "volumeName": "pv-1",
+          "storageClassName": "standard"
+        },
+        "status": {
+          "phase": "Bound",
+          "accessModes": [
+            "ReadWriteOnce"
+          ],
+          "capacity": {
+            "storage": "10Gi"
+          }
+        }
+      }
+    },
+    {
+      "name": "bound-rwx",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "metadata": {
+          "name": "shared",
+          "uid": "uid-shared",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "spec": {
+          "accessModes": [
+            "ReadWriteMany"
+          ],
+          "resources": {
+            "requests": {
+              "storage": "5Gi"
+            }
+          },
+          "volumeName": "pv-2",
+          "storageClassName": "standard"
+        },
+        "status": {
+          "phase": "Bound",
+          "accessModes": [
+            "ReadWriteMany",
+            "ReadOnlyMany",
+            "ReadWriteMany"
+          ],
+          "capacity": {
+            "storage": "1536Mi"
+          }
+        }
+      }
+    },
+    {
+      "name": "pending",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "metadata": {
+          "name": "waiting",
+          "uid": "uid-waiting",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "spec": {
+          "accessModes": [
+            "ReadWriteOnce"
+          ],
+          "resources": {
+            "requests": {
+              "storage": "5Gi"
+            }
+          },
+          "storageClassName": "standard"
+        },
+        "status": {
+          "phase": "Pending",
+          "accessModes": []
+        }
+      }
+    },
+    {
+      "name": "lost",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "metadata": {
+          "name": "lost",
+          "uid": "uid-lost",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "spec": {
+          "accessModes": [
+            "ReadWriteOnce"
+          ],
+          "resources": {
+            "requests": {
+              "storage": "5Gi"
+            }
+          },
+          "volumeName": "pv-gone",
+          "storageClassName": "standard"
+        },
+        "status": {
+          "phase": "Lost",
+          "accessModes": [
+            "ReadWriteOnce"
+          ],
+          "capacity": {
+            "storage": "1Gi"
+          }
+        }
+      }
+    },
+    {
+      "name": "terminating",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "metadata": {
+          "name": "going",
+          "uid": "uid-going",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h",
+          "deletionTimestamp": "$NOW-30s"
+        },
+        "spec": {
+          "accessModes": [
+            "ReadWriteOnce"
+          ],
+          "resources": {
+            "requests": {
+              "storage": "5Gi"
+            }
+          },
+          "volumeName": "pv-3",
+          "storageClassName": "standard"
+        },
+        "status": {
+          "phase": "Bound",
+          "accessModes": [
+            "ReadWriteOnce"
+          ],
+          "capacity": {
+            "storage": "2Gi"
+          }
+        }
+      }
+    },
+    {
+      "name": "beta-class",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "metadata": {
+          "name": "beta",
+          "uid": "uid-beta",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h",
+          "annotations": {
+            "volume.beta.kubernetes.io/storage-class": "fast"
+          }
+        },
+        "spec": {
+          "accessModes": [
+            "ReadWriteOnce"
+          ],
+          "resources": {
+            "requests": {
+              "storage": "5Gi"
+            }
+          },
+          "volumeName": "pv-4",
+          "storageClassName": "slow"
+        },
+        "status": {
+          "phase": "Bound",
+          "accessModes": [
+            "ReadWriteOnce"
+          ],
+          "capacity": {
+            "storage": "1Gi"
+          }
+        }
+      }
+    },
+    {
+      "name": "no-class",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "metadata": {
+          "name": "noclass",
+          "uid": "uid-noclass",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "spec": {
+          "accessModes": [
+            "ReadWriteOnce"
+          ],
+          "resources": {
+            "requests": {
+              "storage": "5Gi"
+            }
+          },
+          "volumeName": "pv-5"
+        },
+        "status": {
+          "phase": "Bound",
+          "accessModes": [
+            "ReadWriteOnce"
+          ],
+          "capacity": {
+            "storage": "3Gi"
+          }
+        }
+      }
+    },
+    {
+      "name": "bound-no-capacity",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "metadata": {
+          "name": "nocap",
+          "uid": "uid-nocap",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "spec": {
+          "accessModes": [
+            "ReadWriteOnce"
+          ],
+          "resources": {
+            "requests": {
+              "storage": "5Gi"
+            }
+          },
+          "volumeName": "pv-6",
+          "storageClassName": "standard"
+        },
+        "status": {
+          "phase": "Bound"
+        }
+      }
+    },
+    {
+      "name": "no-status",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "metadata": {
+          "name": "new",
+          "uid": "uid-new",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-1s"
+        },
+        "spec": {
+          "accessModes": [
+            "ReadWriteOnce"
+          ],
+          "resources": {
+            "requests": {
+              "storage": "5Gi"
+            }
+          },
+          "storageClassName": "standard"
+        }
+      }
+    },
+    {
+      "name": "available",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "metadata": {
+          "name": "weird",
+          "uid": "uid-weird",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "spec": {
+          "accessModes": [
+            "ReadWriteOnce"
+          ],
+          "resources": {
+            "requests": {
+              "storage": "5Gi"
+            }
+          },
+          "volumeName": "pv-7",
+          "storageClassName": "standard"
+        },
+        "status": {
+          "phase": "Available",
+          "accessModes": [
+            "ReadWriteOnce"
+          ],
+          "capacity": {
+            "storage": "2048Mi"
+          }
+        }
+      }
+    },
+    {
+      "name": "all-ns",
+      "ns": "",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "metadata": {
+          "name": "logs",
+          "uid": "uid-logs",
+          "namespace": "monitoring",
+          "creationTimestamp": "$NOW-9000h"
+        },
+        "spec": {
+          "accessModes": [
+            "ReadWriteOnce"
+          ],
+          "resources": {
+            "requests": {
+              "storage": "1Gi"
+            }
+          },
+          "volumeName": "pv-8",
+          "storageClassName": "standard"
+        },
+        "status": {
+          "phase": "Bound",
+          "accessModes": [
+            "ReadWriteOnce"
+          ],
+          "capacity": {
+            "storage": "1000M"
+          }
+        }
+      }
+    },
+    {
+      "name": "no-timestamp",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "metadata": {
+          "name": "nots",
+          "uid": "uid-nots",
+          "namespace": "default"
+        },
+        "spec": {
+          "accessModes": [
+            "ReadWriteOnce"
+          ],
+          "resources": {
+            "requests": {
+              "storage": "5Gi"
+            }
+          },
+          "volumeName": "pv-9",
+          "storageClassName": "standard"
+        },
+        "status": {
+          "phase": "Bound",
+          "accessModes": [
+            "ReadWriteOnce"
+          ],
+          "capacity": {
+            "storage": "1Gi"
+          }
+        }
+      }
+    },
+    {
+      "name": "bad-request",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "metadata": {
+          "name": "bad",
+          "uid": "uid-bad",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "spec": {
+          "accessModes": [
+            "ReadWriteOnce"
+          ],
+          "resources": {
+            "requests": {
+              "storage": "zz"
+            }
+          },
+          "storageClassName": "standard"
+        },
+        "status": {
+          "phase": "Pending",
+          "accessModes": [
+            "ReadWriteOnce"
+          ]
+        }
+      }
+    },
+    {
+      "name": "bad-capacity",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "metadata": {
+          "name": "badcap",
+          "uid": "uid-badcap",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "spec": {
+          "accessModes": [
+            "ReadWriteOnce"
+          ],
+          "resources": {
+            "requests": {
+              "storage": "5Gi"
+            }
+          },
+          "volumeName": "pv-10",
+          "storageClassName": "standard"
+        },
+        "status": {
+          "phase": "Bound",
+          "accessModes": [
+            "ReadWriteOnce"
+          ],
+          "capacity": {
+            "storage": "1Xi"
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "name": "bound",
+      "row": {
+        "id": "default/data-0",
+        "fields": [
+          "default",
+          "data-0",
+          "Bound",
+          "pv-1",
+          "10Gi",
+          "RWO",
+          "standard",
+          "app=db",
+          "",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "bound-rwx",
+      "row": {
+        "id": "default/shared",
+        "fields": [
+          "default",
+          "shared",
+          "Bound",
+          "pv-2",
+          "1536Mi",
+          "RWX,ROX",
+          "standard",
+          "",
+          "",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "pending",
+      "row": {
+        "id": "default/waiting",
+        "fields": [
+          "default",
+          "waiting",
+          "Pending",
+          "",
+          "",
+          "",
+          "standard",
+          "",
+          "unexpected status Pending",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "lost",
+      "row": {
+        "id": "default/lost",
+        "fields": [
+          "default",
+          "lost",
+          "Lost",
+          "pv-gone",
+          "1Gi",
+          "RWO",
+          "standard",
+          "",
+          "unexpected status Lost",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "terminating",
+      "row": {
+        "id": "default/going",
+        "fields": [
+          "default",
+          "going",
+          "Terminating",
+          "pv-3",
+          "2Gi",
+          "RWO",
+          "standard",
+          "",
+          "unexpected status Terminating",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "beta-class",
+      "row": {
+        "id": "default/beta",
+        "fields": [
+          "default",
+          "beta",
+          "Bound",
+          "pv-4",
+          "1Gi",
+          "RWO",
+          "fast",
+          "",
+          "",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "no-class",
+      "row": {
+        "id": "default/noclass",
+        "fields": [
+          "default",
+          "noclass",
+          "Bound",
+          "pv-5",
+          "3Gi",
+          "RWO",
+          "",
+          "",
+          "",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "bound-no-capacity",
+      "row": {
+        "id": "default/nocap",
+        "fields": [
+          "default",
+          "nocap",
+          "Bound",
+          "pv-6",
+          "0",
+          "",
+          "standard",
+          "",
+          "",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "no-status",
+      "row": {
+        "id": "default/new",
+        "fields": [
+          "default",
+          "new",
+          "",
+          "",
+          "",
+          "",
+          "standard",
+          "",
+          "unexpected status ",
+          "1s"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "available",
+      "row": {
+        "id": "default/weird",
+        "fields": [
+          "default",
+          "weird",
+          "Available",
+          "pv-7",
+          "2Gi",
+          "RWO",
+          "standard",
+          "",
+          "",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "all-ns",
+      "row": {
+        "id": "monitoring/logs",
+        "fields": [
+          "monitoring",
+          "logs",
+          "Bound",
+          "pv-8",
+          "1G",
+          "RWO",
+          "standard",
+          "",
+          "",
+          "375d"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "no-timestamp",
+      "row": {
+        "id": "default/nots",
+        "fields": [
+          "default",
+          "nots",
+          "Bound",
+          "pv-9",
+          "1Gi",
+          "RWO",
+          "standard",
+          "",
+          "",
+          "\u003cunknown\u003e"
+        ],
+        "hasAge": false
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "bad-request",
+      "row": null,
+      "colors": null,
+      "error": "quantities must match the regular expression '^([+-]?[0-9.]+)([eEinumkKMGTP]*[-+]?[0-9]*)$'"
+    },
+    {
+      "name": "bad-capacity",
+      "row": null,
+      "colors": null,
+      "error": "quantities must match the regular expression '^([+-]?[0-9.]+)([eEinumkKMGTP]*[-+]?[0-9]*)$'"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+[
+ {
+  "name": "active",
+  "ns": "-",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "Namespace",
+   "metadata": {
+    "name": "default",
+    "uid": "uid-default",
+    "creationTimestamp": "$NOW-26h",
+    "labels": {
+     "kubernetes.io/metadata.name": "default"
+    }
+   },
+   "spec": {
+    "finalizers": [
+     "kubernetes"
+    ]
+   },
+   "status": {
+    "phase": "Active"
+   }
+  }
+ },
+ {
+  "name": "terminating",
+  "ns": "-",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "Namespace",
+   "metadata": {
+    "name": "old",
+    "uid": "uid-old",
+    "creationTimestamp": "$NOW-3h25m",
+    "deletionTimestamp": "$NOW-5m"
+   },
+   "spec": {
+    "finalizers": [
+     "kubernetes"
+    ]
+   },
+   "status": {
+    "phase": "Terminating"
+   }
+  }
+ },
+ {
+  "name": "no-status",
+  "ns": "-",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "Namespace",
+   "metadata": {
+    "name": "fresh",
+    "uid": "uid-fresh",
+    "creationTimestamp": "$NOW-10s"
+   },
+   "spec": {
+    "finalizers": [
+     "kubernetes"
+    ]
+   }
+  }
+ },
+ {
+  "name": "unknown-phase",
+  "ns": "-",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "Namespace",
+   "metadata": {
+    "name": "odd",
+    "uid": "uid-odd",
+    "creationTimestamp": "$NOW-26h"
+   },
+   "spec": {
+    "finalizers": [
+     "kubernetes"
+    ]
+   },
+   "status": {
+    "phase": "Pending"
+   }
+  }
+ },
+ {
+  "name": "marked-active",
+  "ns": "-",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "Namespace",
+   "metadata": {
+    "name": "kube-system(*)",
+    "uid": "uid-kube-system(*)",
+    "creationTimestamp": "$NOW-26h"
+   },
+   "spec": {
+    "finalizers": [
+     "kubernetes"
+    ]
+   },
+   "status": {
+    "phase": "Active"
+   }
+  }
+ },
+ {
+  "name": "marked-favorite",
+  "ns": "-",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "Namespace",
+   "metadata": {
+    "name": "dev+",
+    "uid": "uid-dev+",
+    "creationTimestamp": "$NOW-26h"
+   },
+   "spec": {
+    "finalizers": [
+     "kubernetes"
+    ]
+   },
+   "status": {
+    "phase": "Active"
+   }
+  }
+ },
+ {
+  "name": "marked-not-ready",
+  "ns": "-",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "Namespace",
+   "metadata": {
+    "name": "x(*)",
+    "uid": "uid-x(*)",
+    "creationTimestamp": "$NOW-26h"
+   },
+   "spec": {
+    "finalizers": [
+     "kubernetes"
+    ]
+   },
+   "status": {
+    "phase": "Weird"
+   }
+  }
+ },
+ {
+  "name": "no-timestamp",
+  "ns": "-",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "Namespace",
+   "metadata": {
+    "name": "nots",
+    "uid": "uid-nots"
+   },
+   "spec": {
+    "finalizers": [
+     "kubernetes"
+    ]
+   },
+   "status": {
+    "phase": "Active"
+   }
+  }
+ },
+ {
+  "name": "bad-phase",
+  "ns": "-",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "Namespace",
+   "metadata": {
+    "name": "bad",
+    "uid": "uid-bad",
+    "creationTimestamp": "$NOW-26h"
+   },
+   "status": {
+    "phase": 42
+   }
+  }
+ }
+]

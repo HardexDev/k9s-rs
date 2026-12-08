@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
+	"slices"
 	"strings"
 	"time"
 
@@ -107,18 +108,35 @@ var rowStyles = []struct {
 	{"Completed", &model1.CompletedColor},
 }
 
+// paletteBase : les couleurs de ligne prennent des indices de palette au-delà des couleurs nommées
+// de tcell (ColorGreen vaut PaletteColor(2)), pour ne pas confondre un style avec une couleur codée
+// en dur par un renderer.
+const paletteBase = 1000
+
 func init() {
 	// model1 et render journalisent les colonnes absentes et les regex invalides : bruit pour l'oracle.
 	slog.SetDefault(slog.New(slog.NewTextHandler(io.Discard, nil)))
 	for i, s := range rowStyles {
-		*s.c = tcell.PaletteColor(i + 1)
+		*s.c = tcell.PaletteColor(paletteBase + i)
 	}
 }
 
+// styleName : le nom du style de ligne, ou celui de la couleur tcell codée en dur par le renderer
+// (« green » pour tcell.ColorGreen, RowStyle::Named côté Rust).
 func styleName(c tcell.Color) string {
 	for _, s := range rowStyles {
 		if *s.c == c {
 			return s.name
+		}
+	}
+	names := make([]string, 0, len(tcell.ColorNames))
+	for n := range tcell.ColorNames {
+		names = append(names, n)
+	}
+	slices.Sort(names)
+	for _, n := range names {
+		if tcell.ColorNames[n] == c {
+			return n
 		}
 	}
 	return fmt.Sprintf("?%d", c)

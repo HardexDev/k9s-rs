@@ -1,12 +1,14 @@
 //! Goldens `render-*` produits par l'oracle Go (ADR-018) :
 //! `go run ./rust/oracle -out rust/goldens render-helpers render-model render-pod render-dp render-table
-//! render-container`.
+//! render-container render-svc render-ns render-sec render-cm render-sa render-pv render-pvc render-ep
+//! render-eps`.
 //!
 //! Les dates du corpus sont relatives (`$NOW-3h25m`) : l'oracle les résout juste avant de rendre
 //! avec la vraie horloge, ce test avec une horloge fixe ([`NOW`]). Les âges affichés ne dépendent
 //! donc pas du moment de la génération.
 //!
-//! Tous les messages d'erreur sont comparés mot pour mot (sélecteurs de labels, quantités).
+//! Tous les messages d'erreur sont comparés mot pour mot (sélecteurs de labels, quantités), sauf
+//! ceux de `FromUnstructured` (renderers natifs) : seule leur présence l'est (ADR-018).
 
 use std::collections::BTreeMap;
 use std::path::PathBuf;
@@ -17,10 +19,10 @@ use k9s_config::views::ViewSetting;
 use k9s_kube::{ColumnDefinition, Gvr, RowObject, Table, TableRow};
 use k9s_render::{
     Align, Attrs, ContainerRenderer, DeltaRow, DeploymentRenderer, FilterOpts, Header,
-    HeaderColumn, PodContainers, PodMetrics, PodRenderer, PodWithMetrics, Quantity, Renderer,
-    ResEvent, Row, RowEvent, RowEvents, SortColumn, TableData, TableRenderer, default_colorer,
-    extract_label_selector, fuzzy_find, human_duration, is_fuzzy_selector, is_inverse_selector,
-    is_label_selector, less, to_age, to_age_human,
+    HeaderColumn, NativeRenderer, PodContainers, PodMetrics, PodRenderer, PodWithMetrics, Quantity,
+    Renderer, ResEvent, Row, RowEvent, RowEvents, RowStyle, SortColumn, TableData, TableRenderer,
+    default_colorer, extract_label_selector, fuzzy_find, human_duration, is_fuzzy_selector,
+    is_inverse_selector, is_label_selector, less, to_age, to_age_human,
 };
 use kube::core::DynamicObject;
 use serde_json::{Value, json};
@@ -753,4 +755,117 @@ fn server_tables() {
         }
     }
     r.finish();
+}
+
+// ----------------------------------------------------------------------------
+// render-svc, render-ns, render-sec, render-cm, render-sa, render-pv, render-pvc, render-ep,
+// render-eps : les renderers natifs du cœur.
+
+/// Le nom d'un style dans les goldens : celui de la variante, ou le nom tcell d'une couleur codée
+/// en dur.
+fn style_name(st: RowStyle) -> String {
+    match st {
+        RowStyle::Named(n) => n.to_owned(),
+        other => format!("{other:?}"),
+    }
+}
+
+/// Exception à la comparaison mot pour mot (ADR-018) : les erreurs de `FromUnstructured` viennent
+/// du convertisseur d'apimachinery, celles d'ici de serde ; seule leur présence est comparée.
+fn native_golden(domain: &str, gvr: &str) {
+    let g = golden(domain, "rows.json");
+    let n = NativeRenderer::for_gvr(&Gvr::new(gvr)).expect("renderer natif");
+    let mut r = Report::default();
+    let h = n.header("");
+    r.check("header", &header_json(&h), &g["header"]);
+    for (i, c) in arr(&g["in"]).iter().enumerate() {
+        let name = s(&c["name"]);
+        let ns = s(&c["ns"]);
+        let want = &g["rows"][i];
+        let obj = dynamic(&c["object"]);
+        match n.render(&obj, ns, now()) {
+            Ok(row) => {
+                let got = rendered(name, Ok(row), |re| style_name(n.color(ns, &h, re)));
+                r.check(name, &got, want);
+            }
+            Err(e) => r.check(
+                format!("{name} : erreur {e}"),
+                &json!(true),
+                &json!(!s(&want["error"]).is_empty()),
+            ),
+        }
+    }
+    r.finish();
+}
+
+#[test]
+fn services() {
+    native_golden("render-svc", "v1/services");
+}
+
+#[test]
+fn namespaces() {
+    native_golden("render-ns", "v1/namespaces");
+}
+
+#[test]
+fn secrets() {
+    native_golden("render-sec", "v1/secrets");
+}
+
+#[test]
+fn config_maps() {
+    native_golden("render-cm", "v1/configmaps");
+}
+
+#[test]
+fn service_accounts() {
+    native_golden("render-sa", "v1/serviceaccounts");
+}
+
+#[test]
+fn persistent_volumes() {
+    native_golden("render-pv", "v1/persistentvolumes");
+}
+
+#[test]
+fn persistent_volume_claims() {
+    native_golden("render-pvc", "v1/persistentvolumeclaims");
+}
+
+#[test]
+fn endpoints() {
+    native_golden("render-ep", "v1/endpoints");
+}
+
+#[test]
+fn endpoint_slices() {
+    native_golden("render-eps", "discovery.k8s.io/v1/endpointslices");
+}
+
+/// Le renderer natif de chaque ressource du cœur ; les autres passent par la Table du serveur.
+#[test]
+fn native_for_gvr() {
+    for g in [
+        "apps/v1/deployments",
+        "v1/services",
+        "v1/namespaces",
+        "v1/secrets",
+        "v1/configmaps",
+        "v1/serviceaccounts",
+        "v1/persistentvolumes",
+        "v1/persistentvolumeclaims",
+        "v1/endpoints",
+        "discovery.k8s.io/v1/endpointslices",
+    ] {
+        assert!(NativeRenderer::for_gvr(&Gvr::new(g)).is_some(), "{g}");
+    }
+    for g in [
+        "v1/pods",
+        "events.k8s.io/v1/events",
+        "v1/nodes",
+        "apps/v1/statefulsets",
+    ] {
+        assert!(NativeRenderer::for_gvr(&Gvr::new(g)).is_none(), "{g}");
+    }
 }

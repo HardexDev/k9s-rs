@@ -1673,5 +1673,242 @@
         "asc": true
       }
     ]
+  },
+  {
+    "name": "events-faults",
+    "in": {
+      "name": "events-faults",
+      "ns": "",
+      "header": "events",
+      "updates": [
+        [
+          {
+            "id": "default/nginx.1",
+            "fields": [
+              "default",
+              "2m",
+              "Normal",
+              "Scheduled",
+              "pod/nginx",
+              "Successfully assigned",
+              "kubelet",
+              "2m",
+              "1",
+              "nginx.1"
+            ],
+            "age": "$NOW-2m"
+          },
+          {
+            "id": "default/api.2",
+            "fields": [
+              "default",
+              "10s",
+              "Warning",
+              "BackOff",
+              "pod/api",
+              "Back-off restarting",
+              "kubelet",
+              "1h",
+              "42",
+              "api.2"
+            ],
+            "age": "$NOW-1h"
+          },
+          {
+            "id": "default/db.3",
+            "fields": [
+              "default",
+              "5m",
+              "Normal",
+              "Pulling",
+              "pod/db",
+              "Error: retrying pull",
+              "kubelet",
+              "5m",
+              "3",
+              "db.3"
+            ],
+            "age": "$NOW-5m"
+          },
+          {
+            "id": "kube-system/dns.4",
+            "fields": [
+              "kube-system",
+              "3d",
+              "Warning",
+              "FailedMount",
+              "pod/dns",
+              "MountVolume failed",
+              "kubelet",
+              "4d",
+              "7",
+              "dns.4"
+            ],
+            "age": "$NOW-96h"
+          },
+          {
+            "id": "default/web.5",
+            "fields": [
+              "default",
+              "1h",
+              "Normal",
+              "Pulled",
+              "pod/web",
+              "warning: lower case",
+              "kubelet",
+              "1h",
+              "1",
+              "web.5"
+            ],
+            "age": "$NOW-1h"
+          }
+        ]
+      ],
+      "filters": [
+        {
+          "filter": "Warning|Error",
+          "toast": false
+        },
+        {
+          "filter": "",
+          "toast": false
+        }
+      ],
+      "sorts": [
+        {
+          "name": "LAST SEEN",
+          "asc": false
+        }
+      ],
+      "sortCols": [
+        {
+          "vs": null,
+          "sc": {
+            "name": "LAST SEEN",
+            "asc": false
+          },
+          "manual": false
+        }
+      ]
+    },
+    "steps": [
+      [
+        {
+          "kind": "add",
+          "id": "default/nginx.1",
+          "fields": [
+            "default",
+            "2m",
+            "Normal",
+            "Scheduled",
+            "pod/nginx",
+            "Successfully assigned",
+            "kubelet",
+            "2m",
+            "1",
+            "nginx.1"
+          ],
+          "deltas": []
+        },
+        {
+          "kind": "add",
+          "id": "default/api.2",
+          "fields": [
+            "default",
+            "10s",
+            "Warning",
+            "BackOff",
+            "pod/api",
+            "Back-off restarting",
+            "kubelet",
+            "1h",
+            "42",
+            "api.2"
+          ],
+          "deltas": []
+        },
+        {
+          "kind": "add",
+          "id": "default/db.3",
+          "fields": [
+            "default",
+            "5m",
+            "Normal",
+            "Pulling",
+            "pod/db",
+            "Error: retrying pull",
+            "kubelet",
+            "5m",
+            "3",
+            "db.3"
+          ],
+          "deltas": []
+        },
+        {
+          "kind": "add",
+          "id": "kube-system/dns.4",
+          "fields": [
+            "kube-system",
+            "3d",
+            "Warning",
+            "FailedMount",
+            "pod/dns",
+            "MountVolume failed",
+            "kubelet",
+            "4d",
+            "7",
+            "dns.4"
+          ],
+          "deltas": []
+        },
+        {
+          "kind": "add",
+          "id": "default/web.5",
+          "fields": [
+            "default",
+            "1h",
+            "Normal",
+            "Pulled",
+            "pod/web",
+            "warning: lower case",
+            "kubelet",
+            "1h",
+            "1",
+            "web.5"
+          ],
+          "deltas": []
+        }
+      ]
+    ],
+    "filters": [
+      [
+        "default/api.2",
+        "default/db.3",
+        "kube-system/dns.4",
+        "default/web.5"
+      ],
+      [
+        "default/nginx.1",
+        "default/api.2",
+        "default/db.3",
+        "kube-system/dns.4",
+        "default/web.5"
+      ]
+    ],
+    "sorts": [
+      [
+        "kube-system/dns.4",
+        "default/web.5",
+        "default/db.3",
+        "default/nginx.1",
+        "default/api.2"
+      ]
+    ],
+    "sortCols": [
+      {
+        "name": "LAST SEEN",
+        "asc": false
+      }
+    ]
   }
 ]

@@ -1,0 +1,487 @@
+{
+  "header": [
+    {
+      "name": "NAMESPACE",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "NAME",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "ADDRESSTYPE",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "PORTS",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "ENDPOINTS",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "AGE",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": true,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    }
+  ],
+  "in": [
+    {
+      "name": "ipv4",
+      "ns": "default",
+      "object": {
+        "apiVersion": "discovery.k8s.io/v1",
+        "kind": "EndpointSlice",
+        "metadata": {
+          "name": "web-abc",
+          "uid": "uid-web-abc",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "addressType": "IPv4",
+        "ports": [
+          {
+            "name": "http",
+            "port": 80,
+            "protocol": "TCP"
+          },
+          {
+            "name": "https",
+            "port": 443,
+            "protocol": "TCP"
+          }
+        ],
+        "endpoints": [
+          {
+            "addresses": [
+              "10.0.0.1"
+            ],
+            "conditions": {
+              "ready": true
+            }
+          },
+          {
+            "addresses": [
+              "10.0.0.2",
+              "10.0.0.3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "empty",
+      "ns": "default",
+      "object": {
+        "apiVersion": "discovery.k8s.io/v1",
+        "kind": "EndpointSlice",
+        "metadata": {
+          "name": "empty-abc",
+          "uid": "uid-empty-abc",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "addressType": "IPv4"
+      }
+    },
+    {
+      "name": "empty-lists",
+      "ns": "default",
+      "object": {
+        "apiVersion": "discovery.k8s.io/v1",
+        "kind": "EndpointSlice",
+        "metadata": {
+          "name": "empty-lists",
+          "uid": "uid-empty-lists",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "addressType": "IPv4",
+        "ports": [],
+        "endpoints": []
+      }
+    },
+    {
+      "name": "port-without-number",
+      "ns": "default",
+      "object": {
+        "apiVersion": "discovery.k8s.io/v1",
+        "kind": "EndpointSlice",
+        "metadata": {
+          "name": "noport",
+          "uid": "uid-noport",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "addressType": "IPv4",
+        "ports": [
+          {
+            "name": "x"
+          },
+          {
+            "port": 53
+          }
+        ],
+        "endpoints": [
+          {
+            "addresses": [
+              "10.0.0.4"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "only-portless",
+      "ns": "default",
+      "object": {
+        "apiVersion": "discovery.k8s.io/v1",
+        "kind": "EndpointSlice",
+        "metadata": {
+          "name": "portless",
+          "uid": "uid-portless",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "addressType": "IPv4",
+        "ports": [
+          {
+            "name": "x"
+          }
+        ],
+        "endpoints": [
+          {
+            "addresses": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "fqdn",
+      "ns": "default",
+      "object": {
+        "apiVersion": "discovery.k8s.io/v1",
+        "kind": "EndpointSlice",
+        "metadata": {
+          "name": "ext",
+          "uid": "uid-ext",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "addressType": "FQDN",
+        "ports": [
+          {
+            "port": 443
+          }
+        ],
+        "endpoints": [
+          {
+            "addresses": [
+              "db.example.com"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ipv6",
+      "ns": "",
+      "object": {
+        "apiVersion": "discovery.k8s.io/v1",
+        "kind": "EndpointSlice",
+        "metadata": {
+          "name": "v6",
+          "uid": "uid-v6",
+          "namespace": "apps",
+          "creationTimestamp": "$NOW-9000h"
+        },
+        "addressType": "IPv6",
+        "ports": [
+          {
+            "port": 8080
+          }
+        ],
+        "endpoints": [
+          {
+            "addresses": [
+              "fd00::1"
+            ]
+          },
+          {
+            "addresses": [
+              "fd00::2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "no-timestamp",
+      "ns": "default",
+      "object": {
+        "apiVersion": "discovery.k8s.io/v1",
+        "kind": "EndpointSlice",
+        "metadata": {
+          "name": "nots",
+          "uid": "uid-nots",
+          "namespace": "default"
+        },
+        "addressType": "IPv4"
+      }
+    },
+    {
+      "name": "bad-endpoints",
+      "ns": "default",
+      "object": {
+        "apiVersion": "discovery.k8s.io/v1",
+        "kind": "EndpointSlice",
+        "metadata": {
+          "name": "bad",
+          "uid": "uid-bad",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "addressType": "IPv4",
+        "endpoints": "nope"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "name": "ipv4",
+      "row": {
+        "id": "default/web-abc",
+        "fields": [
+          "default",
+          "web-abc",
+          "IPv4",
+          "80,443",
+          "10.0.0.1,10.0.0.2,10.0.0.3",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "empty",
+      "row": {
+        "id": "default/empty-abc",
+        "fields": [
+          "default",
+          "empty-abc",
+          "IPv4",
+          "\u003cunset\u003e",
+          "\u003cunset\u003e",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "empty-lists",
+      "row": {
+        "id": "default/empty-lists",
+        "fields": [
+          "default",
+          "empty-lists",
+          "IPv4",
+          "\u003cunset\u003e",
+          "\u003cunset\u003e",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "port-without-number",
+      "row": {
+        "id": "default/noport",
+        "fields": [
+          "default",
+          "noport",
+          "IPv4",
+          "53",
+          "10.0.0.4",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "only-portless",
+      "row": {
+        "id": "default/portless",
+        "fields": [
+          "default",
+          "portless",
+          "IPv4",
+          "",
+          "",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "fqdn",
+      "row": {
+        "id": "default/ext",
+        "fields": [
+          "default",
+          "ext",
+          "FQDN",
+          "443",
+          "db.example.com",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "ipv6",
+      "row": {
+        "id": "apps/v6",
+        "fields": [
+          "apps",
+          "v6",
+          "IPv6",
+          "8080",
+          "fd00::1,fd00::2",
+          "375d"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "no-timestamp",
+      "row": {
+        "id": "default/nots",
+        "fields": [
+          "default",
+          "nots",
+          "IPv4",
+          "\u003cunset\u003e",
+          "\u003cunset\u003e",
+          "\u003cunknown\u003e"
+        ],
+        "hasAge": false
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "bad-endpoints",
+      "row": null,
+      "colors": null,
+      "error": "cannot restore slice from string"
+    }
+  ]
+}

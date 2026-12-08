@@ -1,0 +1,431 @@
+{
+  "header": [
+    {
+      "name": "NAME",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "STATUS",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "LABELS",
+      "align": 0,
+      "wide": true,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "VALID",
+      "align": 0,
+      "wide": true,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "AGE",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": true,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    }
+  ],
+  "in": [
+    {
+      "name": "active",
+      "ns": "-",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Namespace",
+        "metadata": {
+          "name": "default",
+          "uid": "uid-default",
+          "creationTimestamp": "$NOW-26h",
+          "labels": {
+            "kubernetes.io/metadata.name": "default"
+          }
+        },
+        "spec": {
+          "finalizers": [
+            "kubernetes"
+          ]
+        },
+        "status": {
+          "phase": "Active"
+        }
+      }
+    },
+    {
+      "name": "terminating",
+      "ns": "-",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Namespace",
+        "metadata": {
+          "name": "old",
+          "uid": "uid-old",
+          "creationTimestamp": "$NOW-3h25m",
+          "deletionTimestamp": "$NOW-5m"
+        },
+        "spec": {
+          "finalizers": [
+            "kubernetes"
+          ]
+        },
+        "status": {
+          "phase": "Terminating"
+        }
+      }
+    },
+    {
+      "name": "no-status",
+      "ns": "-",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Namespace",
+        "metadata": {
+          "name": "fresh",
+          "uid": "uid-fresh",
+          "creationTimestamp": "$NOW-10s"
+        },
+        "spec": {
+          "finalizers": [
+            "kubernetes"
+          ]
+        }
+      }
+    },
+    {
+      "name": "unknown-phase",
+      "ns": "-",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Namespace",
+        "metadata": {
+          "name": "odd",
+          "uid": "uid-odd",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "spec": {
+          "finalizers": [
+            "kubernetes"
+          ]
+        },
+        "status": {
+          "phase": "Pending"
+        }
+      }
+    },
+    {
+      "name": "marked-active",
+      "ns": "-",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Namespace",
+        "metadata": {
+          "name": "kube-system(*)",
+          "uid": "uid-kube-system(*)",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "spec": {
+          "finalizers": [
+            "kubernetes"
+          ]
+        },
+        "status": {
+          "phase": "Active"
+        }
+      }
+    },
+    {
+      "name": "marked-favorite",
+      "ns": "-",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Namespace",
+        "metadata": {
+          "name": "dev+",
+          "uid": "uid-dev+",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "spec": {
+          "finalizers": [
+            "kubernetes"
+          ]
+        },
+        "status": {
+          "phase": "Active"
+        }
+      }
+    },
+    {
+      "name": "marked-not-ready",
+      "ns": "-",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Namespace",
+        "metadata": {
+          "name": "x(*)",
+          "uid": "uid-x(*)",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "spec": {
+          "finalizers": [
+            "kubernetes"
+          ]
+        },
+        "status": {
+          "phase": "Weird"
+        }
+      }
+    },
+    {
+      "name": "no-timestamp",
+      "ns": "-",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Namespace",
+        "metadata": {
+          "name": "nots",
+          "uid": "uid-nots"
+        },
+        "spec": {
+          "finalizers": [
+            "kubernetes"
+          ]
+        },
+        "status": {
+          "phase": "Active"
+        }
+      }
+    },
+    {
+      "name": "bad-phase",
+      "ns": "-",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Namespace",
+        "metadata": {
+          "name": "bad",
+          "uid": "uid-bad",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "status": {
+          "phase": 42
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "name": "active",
+      "row": {
+        "id": "-/default",
+        "fields": [
+          "default",
+          "Active",
+          "kubernetes.io/metadata.name=default",
+          "",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Std"
+      },
+      "error": ""
+    },
+    {
+      "name": "terminating",
+      "row": {
+        "id": "-/old",
+        "fields": [
+          "old",
+          "Terminating",
+          "",
+          "",
+          "3h25m"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Std"
+      },
+      "error": ""
+    },
+    {
+      "name": "no-status",
+      "row": {
+        "id": "-/fresh",
+        "fields": [
+          "fresh",
+          "",
+          "",
+          "namespace not ready",
+          "10s"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "unknown-phase",
+      "row": {
+        "id": "-/odd",
+        "fields": [
+          "odd",
+          "Pending",
+          "",
+          "namespace not ready",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "marked-active",
+      "row": {
+        "id": "-/kube-system(*)",
+        "fields": [
+          "kube-system(*)",
+          "Active",
+          "",
+          "",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Highlight",
+        "delete": "Highlight",
+        "unchanged": "Highlight",
+        "update": "Highlight"
+      },
+      "error": ""
+    },
+    {
+      "name": "marked-favorite",
+      "row": {
+        "id": "-/dev+",
+        "fields": [
+          "dev+",
+          "Active",
+          "",
+          "",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Std"
+      },
+      "error": ""
+    },
+    {
+      "name": "marked-not-ready",
+      "row": {
+        "id": "-/x(*)",
+        "fields": [
+          "x(*)",
+          "Weird",
+          "",
+          "namespace not ready",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Error",
+        "delete": "Error",
+        "unchanged": "Error",
+        "update": "Error"
+      },
+      "error": ""
+    },
+    {
+      "name": "no-timestamp",
+      "row": {
+        "id": "-/nots",
+        "fields": [
+          "nots",
+          "Active",
+          "",
+          "",
+          "\u003cunknown\u003e"
+        ],
+        "hasAge": false
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Std"
+      },
+      "error": ""
+    },
+    {
+      "name": "bad-phase",
+      "row": null,
+      "colors": null,
+      "error": "cannot convert int64 to v1.NamespacePhase"
+    }
+  ]
+}

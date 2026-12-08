@@ -1,0 +1,356 @@
+[
+ {
+  "name": "simple",
+  "ns": "default",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "Endpoints",
+   "metadata": {
+    "name": "web",
+    "uid": "uid-web",
+    "namespace": "default",
+    "creationTimestamp": "$NOW-26h"
+   },
+   "subsets": [
+    {
+     "addresses": [
+      {
+       "ip": "10.0.0.1"
+      },
+      {
+       "ip": "10.0.0.2"
+      }
+     ],
+     "ports": [
+      {
+       "port": 80,
+       "protocol": "TCP"
+      },
+      {
+       "port": 443,
+       "protocol": "TCP"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "many-ports",
+  "ns": "default",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "Endpoints",
+   "metadata": {
+    "name": "multi",
+    "uid": "uid-multi",
+    "namespace": "default",
+    "creationTimestamp": "$NOW-26h"
+   },
+   "subsets": [
+    {
+     "addresses": [
+      {
+       "ip": "10.0.0.1"
+      }
+     ],
+     "ports": [
+      {
+       "port": 1,
+       "protocol": "TCP"
+      },
+      {
+       "port": 2,
+       "protocol": "TCP"
+      },
+      {
+       "port": 3,
+       "protocol": "TCP"
+      },
+      {
+       "port": 4,
+       "protocol": "TCP"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "three-ports",
+  "ns": "default",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "Endpoints",
+   "metadata": {
+    "name": "three",
+    "uid": "uid-three",
+    "namespace": "default",
+    "creationTimestamp": "$NOW-26h"
+   },
+   "subsets": [
+    {
+     "addresses": [
+      {
+       "ip": "10.0.0.1"
+      }
+     ],
+     "ports": [
+      {
+       "port": 1,
+       "protocol": "TCP"
+      },
+      {
+       "port": 2,
+       "protocol": "TCP"
+      },
+      {
+       "port": 3,
+       "protocol": "TCP"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "no-ports",
+  "ns": "default",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "Endpoints",
+   "metadata": {
+    "name": "noports",
+    "uid": "uid-noports",
+    "namespace": "default",
+    "creationTimestamp": "$NOW-26h"
+   },
+   "subsets": [
+    {
+     "addresses": [
+      {
+       "ip": "10.0.0.1"
+      },
+      {
+       "ip": "10.0.0.2"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "two-subsets",
+  "ns": "default",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "Endpoints",
+   "metadata": {
+    "name": "two",
+    "uid": "uid-two",
+    "namespace": "default",
+    "creationTimestamp": "$NOW-26h"
+   },
+   "subsets": [
+    {
+     "addresses": [
+      {
+       "ip": "10.0.0.1"
+      }
+     ],
+     "ports": [
+      {
+       "port": 80,
+       "protocol": "TCP"
+      }
+     ]
+    },
+    {
+     "addresses": [
+      {
+       "ip": "10.0.1.1"
+      },
+      {
+       "ip": "10.0.1.2"
+      }
+     ],
+     "ports": [
+      {
+       "port": 9090,
+       "protocol": "TCP"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "empty-ip",
+  "ns": "default",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "Endpoints",
+   "metadata": {
+    "name": "holes",
+    "uid": "uid-holes",
+    "namespace": "default",
+    "creationTimestamp": "$NOW-26h"
+   },
+   "subsets": [
+    {
+     "addresses": [
+      {
+       "ip": ""
+      },
+      {
+       "ip": "10.0.0.3"
+      }
+     ],
+     "ports": [
+      {
+       "port": 80,
+       "protocol": "TCP"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "not-ready-only",
+  "ns": "default",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "Endpoints",
+   "metadata": {
+    "name": "notready",
+    "uid": "uid-notready",
+    "namespace": "default",
+    "creationTimestamp": "$NOW-26h"
+   },
+   "subsets": [
+    {
+     "notReadyAddresses": [
+      {
+       "ip": "10.0.0.9"
+      }
+     ],
+     "ports": [
+      {
+       "port": 80,
+       "protocol": "TCP"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "first-subset-empty",
+  "ns": "default",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "Endpoints",
+   "metadata": {
+    "name": "gap",
+    "uid": "uid-gap",
+    "namespace": "default",
+    "creationTimestamp": "$NOW-26h"
+   },
+   "subsets": [
+    {
+     "ports": [
+      {
+       "port": 80,
+       "protocol": "TCP"
+      }
+     ]
+    },
+    {
+     "addresses": [
+      {
+       "ip": "10.0.0.5"
+      }
+     ],
+     "ports": [
+      {
+       "port": 80,
+       "protocol": "TCP"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "no-subsets",
+  "ns": "default",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "Endpoints",
+   "metadata": {
+    "name": "none",
+    "uid": "uid-none",
+    "namespace": "default",
+    "creationTimestamp": "$NOW-26h"
+   }
+  }
+ },
+ {
+  "name": "all-ns",
+  "ns": "",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "Endpoints",
+   "metadata": {
+    "name": "kubernetes",
+    "uid": "uid-kubernetes",
+    "namespace": "default",
+    "creationTimestamp": "$NOW-9000h"
+   },
+   "subsets": [
+    {
+     "addresses": [
+      {
+       "ip": "172.18.0.2"
+      }
+     ],
+     "ports": [
+      {
+       "port": 6443,
+       "protocol": "TCP"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "no-timestamp",
+  "ns": "default",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "Endpoints",
+   "metadata": {
+    "name": "nots",
+    "uid": "uid-nots",
+    "namespace": "default"
+   }
+  }
+ },
+ {
+  "name": "bad-subsets",
+  "ns": "default",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "Endpoints",
+   "metadata": {
+    "name": "bad",
+    "uid": "uid-bad",
+    "namespace": "default",
+    "creationTimestamp": "$NOW-26h"
+   },
+   "subsets": "nope"
+  }
+ }
+]

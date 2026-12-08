@@ -1,5 +1,5 @@
 //! Quantités k8s (`k8s.io/apimachinery/pkg/api/resource`) : juste ce que le rendu lit, à savoir
-//! `ParseQuantity`, `Add`, `MilliValue` et `Value`.
+//! `ParseQuantity`, `Add`, `MilliValue`, `Value` et `String` (forme canonique).
 //!
 //! Une quantité est gardée en nano-unités dans un `i128`, arrondie à la nano-unité supérieure
 //! (en valeur absolue) comme `ParseQuantity`. Écart connu : les valeurs qui débordent un `int64` en
@@ -142,6 +142,135 @@ fn interpret(suffix: &str) -> Result<(u32, i32), QuantityError> {
         }
         _ => Err(QuantityError::Suffix),
     }
+}
+
+/// Le format d'une quantité, tiré de son suffixe (`Format`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Format {
+    /// `DecimalSI` : `k`, `M`, `m`… ou pas de suffixe.
+    DecimalSi,
+    /// `BinarySI` : `Ki`, `Mi`…
+    BinarySi,
+    /// `DecimalExponent` : `e3`, `E-2`…
+    DecimalExponent,
+}
+
+fn format_of(suffix: &str) -> Format {
+    match suffix {
+        "Ki" | "Mi" | "Gi" | "Ti" | "Pi" | "Ei" => Format::BinarySi,
+        "" | "n" | "u" | "m" | "k" | "M" | "G" | "T" | "P" | "E" => Format::DecimalSi,
+        _ => Format::DecimalExponent,
+    }
+}
+
+/// `ParseQuantity` garde la chaîne d'origine quand elle est déjà canonique : chemin rapide en
+/// `int64` (précision et échelle suffisantes, pas de débordement), puis la règle de son format.
+fn keeps_string(p: &Parts<'_>, exp: i32, format: Format) -> bool {
+    let digits = i32::try_from(p.num.len() + p.denom.len()).unwrap_or(i32::MAX);
+    let denom = i32::try_from(p.denom.len()).unwrap_or(i32::MAX);
+    let (precision, scale) = match format {
+        Format::BinarySi if exp >= 0 && p.denom.is_empty() => {
+            let num = i32::try_from(p.num.len()).unwrap_or(i32::MAX);
+            (15 - num - exp * 3 / 10 - 1, 0)
+        }
+        Format::BinarySi => (-1, 0),
+        Format::DecimalSi | Format::DecimalExponent => (18 - digits, exp - denom),
+    };
+    if precision < 0 || scale < -9 {
+        return false;
+    }
+    let shifted = format!("{}{}", p.num, p.denom);
+    let Ok(value) = shifted.parse::<i64>() else {
+        return false;
+    };
+    match format {
+        Format::BinarySi => {
+            let fits = u32::try_from(exp)
+                .ok()
+                .and_then(|e| 1i64.checked_shl(e))
+                .and_then(|m| value.checked_mul(m))
+                .is_some();
+            fits && exp % 10 == 0 && value & 0x07 != 0
+        }
+        Format::DecimalSi | Format::DecimalExponent => {
+            scale % 3 == 0 && !shifted.ends_with("000") && !shifted.starts_with('0')
+        }
+    }
+}
+
+/// `removeInt64Factors` : retire les facteurs `base` de `v` ; renvoie le reste et leur nombre.
+fn remove_factors(mut v: i128, base: i128) -> (i128, i32) {
+    let mut times = 0;
+    while v.abs() >= base && v % base == 0 {
+        v /= base;
+        times += 1;
+    }
+    (v, times)
+}
+
+/// `Quantity.String()` d'une quantité lue dans un objet : la chaîne d'origine si `ParseQuantity`
+/// la garde, sinon la forme canonique (`CanonicalizeBytes`).
+///
+/// Écart connu : au-delà de ~10²⁹ unités, les valeurs saturent au lieu de rester exactes.
+///
+/// # Errors
+/// Chaîne vide ou mal formée, suffixe inconnu.
+pub fn canonical(s: &str) -> Result<String, QuantityError> {
+    let q = Quantity::parse(s)?;
+    if s == "0" {
+        return Ok(s.to_owned());
+    }
+    let p = split(s)?;
+    let (_, exp) = interpret(p.suffix)?;
+    let mut format = format_of(p.suffix);
+    if keeps_string(&p, exp, format) {
+        return Ok(s.to_owned());
+    }
+    let mut nanos = q.0;
+    // Plafond du chemin lent, pour le format binaire seulement.
+    let max = i128::from(i64::MAX) * NANO;
+    if format == Format::BinarySi && nanos.abs() > max {
+        nanos = max * nanos.signum();
+    }
+    if nanos == 0 {
+        return Ok("0".to_owned());
+    }
+    if format == Format::BinarySi && (nanos.abs() < 1024 * NANO || nanos % NANO != 0) {
+        format = Format::DecimalSi;
+    }
+    if format == Format::BinarySi {
+        let (v, times) = remove_factors(nanos / NANO, 1024);
+        let suffix = match times {
+            1 => "Ki",
+            2 => "Mi",
+            3 => "Gi",
+            4 => "Ti",
+            5 => "Pi",
+            6 => "Ei",
+            _ => "",
+        };
+        return Ok(format!("{v}{suffix}"));
+    }
+    let (mut v, times) = remove_factors(nanos, 10);
+    let mut e = times - 9;
+    let r = e.rem_euclid(3);
+    v *= pow10(r.unsigned_abs());
+    e -= r;
+    let suffix = match (format, e) {
+        (Format::DecimalExponent, 0) => String::new(),
+        (Format::DecimalExponent, e) => format!("e{e}"),
+        (_, -9) => "n".to_owned(),
+        (_, -6) => "u".to_owned(),
+        (_, -3) => "m".to_owned(),
+        (_, 3) => "k".to_owned(),
+        (_, 6) => "M".to_owned(),
+        (_, 9) => "G".to_owned(),
+        (_, 12) => "T".to_owned(),
+        (_, 15) => "P".to_owned(),
+        (_, 18) => "E".to_owned(),
+        _ => String::new(),
+    };
+    Ok(format!("{v}{suffix}"))
 }
 
 /// `ceil(n / d)` en valeur absolue, pour `n >= 0` et `d > 0`.

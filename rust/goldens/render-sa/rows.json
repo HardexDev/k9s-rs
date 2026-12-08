@@ -1,0 +1,308 @@
+{
+  "header": [
+    {
+      "name": "NAMESPACE",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "NAME",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "SECRET",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "LABELS",
+      "align": 0,
+      "wide": true,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "VALID",
+      "align": 0,
+      "wide": true,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "AGE",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": true,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    }
+  ],
+  "in": [
+    {
+      "name": "default",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "ServiceAccount",
+        "metadata": {
+          "name": "default",
+          "uid": "uid-default",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        }
+      }
+    },
+    {
+      "name": "two-secrets",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "ServiceAccount",
+        "metadata": {
+          "name": "builder",
+          "uid": "uid-builder",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h",
+          "labels": {
+            "app": "ci",
+            "a": "b"
+          }
+        },
+        "secrets": [
+          {
+            "name": "s1"
+          },
+          {
+            "name": "s2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "pull-secrets-only",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "ServiceAccount",
+        "metadata": {
+          "name": "puller",
+          "uid": "uid-puller",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "imagePullSecrets": [
+          {
+            "name": "reg"
+          }
+        ]
+      }
+    },
+    {
+      "name": "all-ns",
+      "ns": "",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "ServiceAccount",
+        "metadata": {
+          "name": "coredns",
+          "uid": "uid-coredns",
+          "namespace": "kube-system",
+          "creationTimestamp": "$NOW-9000h"
+        },
+        "secrets": [
+          {
+            "name": "coredns-token"
+          }
+        ]
+      }
+    },
+    {
+      "name": "no-timestamp",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "ServiceAccount",
+        "metadata": {
+          "name": "nots",
+          "uid": "uid-nots",
+          "namespace": "default"
+        }
+      }
+    },
+    {
+      "name": "bad-secrets",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "ServiceAccount",
+        "metadata": {
+          "name": "bad",
+          "uid": "uid-bad",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "secrets": "nope"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "name": "default",
+      "row": {
+        "id": "default/default",
+        "fields": [
+          "default",
+          "default",
+          "0",
+          "",
+          "",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "two-secrets",
+      "row": {
+        "id": "default/builder",
+        "fields": [
+          "default",
+          "builder",
+          "2",
+          "a=b,app=ci",
+          "",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "pull-secrets-only",
+      "row": {
+        "id": "default/puller",
+        "fields": [
+          "default",
+          "puller",
+          "0",
+          "",
+          "",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "all-ns",
+      "row": {
+        "id": "kube-system/coredns",
+        "fields": [
+          "kube-system",
+          "coredns",
+          "1",
+          "",
+          "",
+          "375d"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "no-timestamp",
+      "row": {
+        "id": "default/nots",
+        "fields": [
+          "default",
+          "nots",
+          "0",
+          "",
+          "",
+          "\u003cunknown\u003e"
+        ],
+        "hasAge": false
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "bad-secrets",
+      "row": null,
+      "colors": null,
+      "error": "cannot restore slice from string"
+    }
+  ]
+}

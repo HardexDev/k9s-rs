@@ -3,8 +3,14 @@
 
 use std::collections::BTreeMap;
 
-use crate::header::Header;
+use jiff::Timestamp;
+use k8s_openapi::apimachinery::pkg::apis::meta::v1::ObjectMeta;
+use kube::core::DynamicObject;
+use serde::Deserialize;
+
+use crate::header::{AGE_COL, Attrs, Header, HeaderColumn};
 use crate::row::Row;
+use crate::{Error, Result};
 
 /// `MissingValue` : valeur non posée.
 pub const MISSING_VALUE: &str = "<none>";
@@ -16,6 +22,8 @@ pub const UNKNOWN_VALUE: &str = "<unknown>";
 pub const ZERO_VALUE: &str = "0";
 /// `Blank` : pas de valeur.
 pub const BLANK: &str = "";
+/// `UnsetValue` : valeur absente.
+pub const UNSET_VALUE: &str = "<unset>";
 
 /// `MegaByte` de `client/metrics.go`.
 const MEGA_BYTE: i64 = 1024 * 1024;
@@ -86,4 +94,57 @@ pub(crate) fn na(s: &str) -> String {
 /// `missing` / `asNominated` : `<none>` pour une chaîne vide.
 pub(crate) fn missing(s: &str) -> String {
     if s.is_empty() { MISSING_VALUE } else { s }.to_owned()
+}
+
+/// `FromUnstructured` d'une clé de premier niveau de l'objet (`spec`, `status`, `data`…) ; une clé
+/// absente ou nulle vaut le défaut du type.
+///
+/// # Errors
+/// La valeur ne se décode pas dans `T` ; `what` dit quoi.
+pub(crate) fn decode<T: for<'de> Deserialize<'de> + Default>(
+    obj: &DynamicObject,
+    key: &str,
+    what: &'static str,
+) -> Result<T> {
+    match obj.data.get(key) {
+        None | Some(serde_json::Value::Null) => Ok(T::default()),
+        Some(v) => T::deserialize(v).map_err(|e| Error::Decode {
+            what,
+            msg: e.to_string(),
+        }),
+    }
+}
+
+/// `GetCreationTimestamp` : la date de création, `None` si elle n'est pas posée.
+pub(crate) fn created(md: &ObjectMeta) -> Option<Timestamp> {
+    md.creation_timestamp.as_ref().map(|t| t.0)
+}
+
+/// Un en-tête à partir de noms ; `LABELS`, `VALID`, `SELECTOR` et `VOLUMEMODE` sont « wide »,
+/// `AGE` est une colonne de temps, `CAPACITY` une colonne de capacité, comme dans les en-têtes Go
+/// du cœur.
+pub(crate) fn core_header(names: &[&str]) -> Header {
+    Header(
+        names
+            .iter()
+            .map(|&n| {
+                let attrs = match n {
+                    "LABELS" | "VALID" | "SELECTOR" | "VOLUMEMODE" => Attrs {
+                        wide: true,
+                        ..Attrs::default()
+                    },
+                    AGE_COL => Attrs {
+                        time: true,
+                        ..Attrs::default()
+                    },
+                    "CAPACITY" => Attrs {
+                        capacity: true,
+                        ..Attrs::default()
+                    },
+                    _ => Attrs::default(),
+                };
+                HeaderColumn::with(n, attrs)
+            })
+            .collect(),
+    )
 }

@@ -1,0 +1,284 @@
+{
+  "header": [
+    {
+      "name": "NAMESPACE",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "NAME",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "DATA",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "VALID",
+      "align": 0,
+      "wide": true,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "AGE",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": true,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    }
+  ],
+  "in": [
+    {
+      "name": "two-keys",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "ConfigMap",
+        "metadata": {
+          "name": "app-config",
+          "uid": "uid-app-config",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h",
+          "labels": {
+            "app": "x"
+          }
+        },
+        "data": {
+          "a.yaml": "x: 1",
+          "b": "2"
+        }
+      }
+    },
+    {
+      "name": "binary-only",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "ConfigMap",
+        "metadata": {
+          "name": "bin",
+          "uid": "uid-bin",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "binaryData": {
+          "blob": "AAEC"
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "ConfigMap",
+        "metadata": {
+          "name": "empty",
+          "uid": "uid-empty",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        }
+      }
+    },
+    {
+      "name": "root-ca",
+      "ns": "",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "ConfigMap",
+        "metadata": {
+          "name": "kube-root-ca.crt",
+          "uid": "uid-kube-root-ca.crt",
+          "namespace": "kube-system",
+          "creationTimestamp": "$NOW-3000h"
+        },
+        "data": {
+          "ca.crt": "-----BEGIN-----"
+        }
+      }
+    },
+    {
+      "name": "no-timestamp",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "ConfigMap",
+        "metadata": {
+          "name": "nots",
+          "uid": "uid-nots",
+          "namespace": "default"
+        },
+        "data": {}
+      }
+    },
+    {
+      "name": "bad-data-value",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "ConfigMap",
+        "metadata": {
+          "name": "bad",
+          "uid": "uid-bad",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "data": {
+          "n": 1
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "name": "two-keys",
+      "row": {
+        "id": "default/app-config",
+        "fields": [
+          "default",
+          "app-config",
+          "2",
+          "",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "binary-only",
+      "row": {
+        "id": "default/bin",
+        "fields": [
+          "default",
+          "bin",
+          "0",
+          "",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "empty",
+      "row": {
+        "id": "default/empty",
+        "fields": [
+          "default",
+          "empty",
+          "0",
+          "",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "root-ca",
+      "row": {
+        "id": "kube-system/kube-root-ca.crt",
+        "fields": [
+          "kube-system",
+          "kube-root-ca.crt",
+          "1",
+          "",
+          "125d"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "no-timestamp",
+      "row": {
+        "id": "default/nots",
+        "fields": [
+          "default",
+          "nots",
+          "0",
+          "",
+          "\u003cunknown\u003e"
+        ],
+        "hasAge": false
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "bad-data-value",
+      "row": null,
+      "colors": null,
+      "error": "cannot convert int64 to string"
+    }
+  ]
+}

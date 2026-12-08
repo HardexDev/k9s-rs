@@ -1,0 +1,108 @@
+[
+ {
+  "name": "default",
+  "ns": "default",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "ServiceAccount",
+   "metadata": {
+    "name": "default",
+    "uid": "uid-default",
+    "namespace": "default",
+    "creationTimestamp": "$NOW-26h"
+   }
+  }
+ },
+ {
+  "name": "two-secrets",
+  "ns": "default",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "ServiceAccount",
+   "metadata": {
+    "name": "builder",
+    "uid": "uid-builder",
+    "namespace": "default",
+    "creationTimestamp": "$NOW-26h",
+    "labels": {
+     "app": "ci",
+     "a": "b"
+    }
+   },
+   "secrets": [
+    {
+     "name": "s1"
+    },
+    {
+     "name": "s2"
+    }
+   ]
+  }
+ },
+ {
+  "name": "pull-secrets-only",
+  "ns": "default",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "ServiceAccount",
+   "metadata": {
+    "name": "puller",
+    "uid": "uid-puller",
+    "namespace": "default",
+    "creationTimestamp": "$NOW-26h"
+   },
+   "imagePullSecrets": [
+    {
+     "name": "reg"
+    }
+   ]
+  }
+ },
+ {
+  "name": "all-ns",
+  "ns": "",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "ServiceAccount",
+   "metadata": {
+    "name": "coredns",
+    "uid": "uid-coredns",
+    "namespace": "kube-system",
+    "creationTimestamp": "$NOW-9000h"
+   },
+   "secrets": [
+    {
+     "name": "coredns-token"
+    }
+   ]
+  }
+ },
+ {
+  "name": "no-timestamp",
+  "ns": "default",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "ServiceAccount",
+   "metadata": {
+    "name": "nots",
+    "uid": "uid-nots",
+    "namespace": "default"
+   }
+  }
+ },
+ {
+  "name": "bad-secrets",
+  "ns": "default",
+  "object": {
+   "apiVersion": "v1",
+   "kind": "ServiceAccount",
+   "metadata": {
+    "name": "bad",
+    "uid": "uid-bad",
+    "namespace": "default",
+    "creationTimestamp": "$NOW-26h"
+   },
+   "secrets": "nope"
+  }
+ }
+]

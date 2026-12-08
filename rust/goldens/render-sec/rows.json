@@ -1,0 +1,390 @@
+{
+  "header": [
+    {
+      "name": "NAMESPACE",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "NAME",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "TYPE",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "DATA",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "VALID",
+      "align": 0,
+      "wide": true,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": false,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    },
+    {
+      "name": "AGE",
+      "align": 0,
+      "wide": false,
+      "show": false,
+      "mx": false,
+      "mxc": false,
+      "mxm": false,
+      "time": true,
+      "capacity": false,
+      "vs": false,
+      "hide": false
+    }
+  ],
+  "in": [
+    {
+      "name": "opaque",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Secret",
+        "metadata": {
+          "name": "app",
+          "uid": "uid-app",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h",
+          "labels": {
+            "app": "x"
+          }
+        },
+        "type": "Opaque",
+        "data": {
+          "a": "YQ==",
+          "b": "Yg==",
+          "c": ""
+        }
+      }
+    },
+    {
+      "name": "tls",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Secret",
+        "metadata": {
+          "name": "cert",
+          "uid": "uid-cert",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "type": "kubernetes.io/tls",
+        "data": {
+          "tls.crt": "Y3J0",
+          "tls.key": "a2V5"
+        }
+      }
+    },
+    {
+      "name": "no-data",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Secret",
+        "metadata": {
+          "name": "token",
+          "uid": "uid-token",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "type": "kubernetes.io/service-account-token"
+      }
+    },
+    {
+      "name": "no-type",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Secret",
+        "metadata": {
+          "name": "plain",
+          "uid": "uid-plain",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "data": {
+          "x": "eA=="
+        }
+      }
+    },
+    {
+      "name": "string-data-only",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Secret",
+        "metadata": {
+          "name": "sd",
+          "uid": "uid-sd",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "type": "Opaque",
+        "stringData": {
+          "k": "v"
+        }
+      }
+    },
+    {
+      "name": "all-ns",
+      "ns": "",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Secret",
+        "metadata": {
+          "name": "helm",
+          "uid": "uid-helm",
+          "namespace": "apps",
+          "creationTimestamp": "$NOW-48h"
+        },
+        "type": "helm.sh/release.v1",
+        "data": {
+          "release": "SDRzSQ=="
+        }
+      }
+    },
+    {
+      "name": "no-timestamp",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Secret",
+        "metadata": {
+          "name": "nots",
+          "uid": "uid-nots",
+          "namespace": "default"
+        },
+        "type": "Opaque",
+        "data": {}
+      }
+    },
+    {
+      "name": "bad-data",
+      "ns": "default",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Secret",
+        "metadata": {
+          "name": "bad",
+          "uid": "uid-bad",
+          "namespace": "default",
+          "creationTimestamp": "$NOW-26h"
+        },
+        "type": "Opaque",
+        "data": [
+          "a",
+          "b"
+        ]
+      }
+    }
+  ],
+  "rows": [
+    {
+      "name": "opaque",
+      "row": {
+        "id": "default/app",
+        "fields": [
+          "default",
+          "app",
+          "Opaque",
+          "3",
+          "",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "tls",
+      "row": {
+        "id": "default/cert",
+        "fields": [
+          "default",
+          "cert",
+          "kubernetes.io/tls",
+          "2",
+          "",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "no-data",
+      "row": {
+        "id": "default/token",
+        "fields": [
+          "default",
+          "token",
+          "kubernetes.io/service-account-token",
+          "0",
+          "",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "no-type",
+      "row": {
+        "id": "default/plain",
+        "fields": [
+          "default",
+          "plain",
+          "",
+          "1",
+          "",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "string-data-only",
+      "row": {
+        "id": "default/sd",
+        "fields": [
+          "default",
+          "sd",
+          "Opaque",
+          "0",
+          "",
+          "26h"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "all-ns",
+      "row": {
+        "id": "apps/helm",
+        "fields": [
+          "apps",
+          "helm",
+          "helm.sh/release.v1",
+          "1",
+          "",
+          "2d"
+        ],
+        "hasAge": true
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "no-timestamp",
+      "row": {
+        "id": "default/nots",
+        "fields": [
+          "default",
+          "nots",
+          "Opaque",
+          "0",
+          "",
+          "\u003cunknown\u003e"
+        ],
+        "hasAge": false
+      },
+      "colors": {
+        "add": "Added",
+        "delete": "Killed",
+        "unchanged": "Std",
+        "update": "Modified"
+      },
+      "error": ""
+    },
+    {
+      "name": "bad-data",
+      "row": null,
+      "colors": null,
+      "error": "cannot restore map from slice"
+    }
+  ]
+}

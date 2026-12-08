@@ -25,6 +25,9 @@ pub enum RowStyle {
     Killed,
     /// `CompletedColor` : ressource terminée.
     Completed,
+    /// Une couleur tcell codée en dur par le renderer, hors skin (`tcell.ColorGreen` des volumes
+    /// `Available`), par son nom tcell (`green`).
+    Named(&'static str),
 }
 
 /// `DefaultColorer` : `Error` si la ligne est invalide (colonne `VALID`), sinon selon l'événement.

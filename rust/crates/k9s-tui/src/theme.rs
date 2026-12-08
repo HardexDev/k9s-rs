@@ -84,6 +84,8 @@ impl Theme {
             RowStyle::Highlight => &st.highlight_color,
             RowStyle::Killed => &st.kill_color,
             RowStyle::Completed => &st.completed_color,
+            // Couleur codée en dur par le renderer, hors skin.
+            RowStyle::Named(n) => return named(n),
         })
     }
 

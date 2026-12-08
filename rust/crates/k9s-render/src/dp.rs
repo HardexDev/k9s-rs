@@ -6,16 +6,15 @@
 use jiff::Timestamp;
 use k8s_openapi::api::apps::v1::{DeploymentSpec, DeploymentStatus};
 use kube::core::DynamicObject;
-use serde::Deserialize;
 
+use crate::Result;
 use crate::age::to_age;
 use crate::color::{RowStyle, default_colorer};
 use crate::header::{AGE_COL, Align, Attrs, Header, HeaderColumn};
-use crate::helpers::{NA_VALUE, map_to_str};
+use crate::helpers::{NA_VALUE, decode, map_to_str};
 use crate::renderer::Renderer;
 use crate::row::Row;
 use crate::row_event::RowEvent;
-use crate::{Error, Result};
 
 /// Le renderer de deployments.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -39,20 +38,6 @@ fn dp_header() -> Header {
         HeaderColumn::with("VALID", wide),
         HeaderColumn::with(AGE_COL, Attrs { time: true, ..none }),
     ])
-}
-
-fn decode<T: for<'de> Deserialize<'de> + Default>(
-    obj: &DynamicObject,
-    key: &str,
-    what: &'static str,
-) -> Result<T> {
-    match obj.data.get(key) {
-        None | Some(serde_json::Value::Null) => Ok(T::default()),
-        Some(v) => T::deserialize(v).map_err(|e| Error::Decode {
-            what,
-            msg: e.to_string(),
-        }),
-    }
 }
 
 /// `diagnose`.
