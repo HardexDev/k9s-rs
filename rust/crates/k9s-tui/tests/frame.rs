@@ -173,7 +173,7 @@ fn cadre_complet() {
     assert!(row(&b, 5).starts_with(" CPU:     12%"));
     assert!(row(&b, 6).starts_with(" MEM:     40%"));
     assert!(row(&b, 0).ends_with(" ____  __ ________"));
-    assert!(row(&b, 5).ends_with(r"         \/           \/"));
+    assert!(row(&b, 5).ends_with(r"         \/    RS     \/"));
 
     // Libellés dans `info.fgColor`, valeurs en gras dans `info.sectionColor`.
     assert_eq!(b[(1, 0)].fg, named("orange"));

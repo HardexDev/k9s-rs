@@ -30,14 +30,14 @@ pub const LOGO_WIDTH: u16 = 26;
 /// Durée d'un message de l'indicateur d'état (en-tête masqué).
 pub const INDICATOR_DELAY: Duration = Duration::from_secs(5);
 
-/// Le petit logo (`LogoSmall`).
+/// Le petit logo (`LogoSmall`), avec « RS » dans le blanc de la dernière ligne (ADR-040).
 pub const LOGO_SMALL: [&str; LOGO_ART_HEIGHT] = [
     r" ____  __ ________       ",
     r"|    |/  /   __   \______",
     r"|       /\____    /  ___/",
     r"|    \   \  /    /\___  \",
     r"|____|\__ \/____//____  /",
-    r"         \/           \/ ",
+    r"         \/    RS     \/ ",
 ];
 
 /// Largeur d'une tabulation dans le logo (`tview.TabSize`).

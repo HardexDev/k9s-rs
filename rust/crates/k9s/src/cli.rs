@@ -175,7 +175,7 @@ impl Cli {
     }
 }
 
-/// `ui.LogoSmall`.
+/// `ui.LogoSmall`, avec « RS » (ADR-040).
 const LOGO_SMALL: [&str; 6] = k9s_tui::app::LOGO_SMALL;
 
 /// `printLogo` (sans couleur quand `cyan` est faux).
