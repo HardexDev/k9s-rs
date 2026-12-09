@@ -115,6 +115,24 @@ pub trait Session {
     fn copy(&mut self, text: &str) -> Result<(), String> {
         crate::clipboard::write(&self.env(), text)
     }
+    /// `k9s-rs.yaml` (ADR-039), relu à chaque vue ; vide par défaut.
+    ///
+    /// # Errors
+    /// Fichier illisible, YAML invalide, clé inconnue.
+    fn k9s_rs(&mut self) -> Result<k9s_config::k9s_rs::K9sRs, String> {
+        Ok(k9s_config::k9s_rs::K9sRs::default())
+    }
+    /// `k8sEnv` (`helpers.go:75`) : `$CONTEXT`, `$CLUSTER`, `$USER`, `$GROUPS`, `$KUBECONFIG`
+    /// pour les visionneuses externes. Par défaut : le contexte actif, le reste `n/a`.
+    fn k8s_env(&mut self) -> k9s_cmd::Env {
+        let (flags, context) = self.kubectl_target();
+        let kubeconfig = if flags.kubeconfig.is_empty() {
+            self.env().get("KUBECONFIG").to_owned()
+        } else {
+            flags.kubeconfig
+        };
+        crate::viewer::k8s_env(context, None, None, None, kubeconfig)
+    }
 }
 
 /// La session sur la vraie config k9s et le vrai cluster.
@@ -207,6 +225,30 @@ impl Session for ConfigSession {
 
     fn env(&mut self) -> Arc<Env> {
         Arc::clone(&self.config.rt.env)
+    }
+
+    fn k9s_rs(&mut self) -> Result<k9s_config::k9s_rs::K9sRs, String> {
+        k9s_config::k9s_rs::K9sRs::load(&self.config.rt.locations.k9s_rs_file())
+            .map_err(|e| e.to_string())
+    }
+
+    fn k8s_env(&mut self) -> k9s_cmd::Env {
+        let env_kc = self.config.rt.env.get("KUBECONFIG").to_owned();
+        self.api.with_config(|c| {
+            let kubeconfig = if c.flags().kubeconfig.is_empty() {
+                env_kc
+            } else {
+                c.flags().kubeconfig.clone()
+            };
+            crate::viewer::k8s_env(
+                c.current_context_name()
+                    .unwrap_or_else(|_| k9s_render::NA_VALUE.to_owned()),
+                c.current_cluster_name().ok(),
+                c.current_user_name().ok(),
+                c.current_group_names().ok(),
+                kubeconfig,
+            )
+        })
     }
 
     fn active_namespace(&mut self) -> String {

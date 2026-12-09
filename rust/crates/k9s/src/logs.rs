@@ -290,6 +290,11 @@ impl LogSource for KubeLogSource {
         }
         Box::new(Guard(ctx.tasks))
     }
+
+    fn waker(&self) -> Option<k9s_tui::views::Wake> {
+        let w = Arc::clone(&self.waker);
+        Some(Arc::new(move || w.wake()))
+    }
 }
 
 impl<S: Session> Controller<S> {

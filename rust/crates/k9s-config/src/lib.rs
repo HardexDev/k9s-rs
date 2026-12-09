@@ -13,6 +13,7 @@ pub mod gopath;
 pub mod hotkey;
 pub mod jumps;
 pub mod k9s;
+pub mod k9s_rs;
 pub mod kube;
 pub mod paths;
 pub mod plugin;

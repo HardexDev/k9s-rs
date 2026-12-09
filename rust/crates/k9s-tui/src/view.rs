@@ -68,6 +68,12 @@ pub trait View {
 
     /// `DeleteMark` : des objets supprimés perdent leur marque.
     fn delete_marks(&mut self, _paths: &[String]) {}
+
+    /// La vue prend toutes les touches, avant les raccourcis de l'application (`:`, `?`,
+    /// Ctrl-C…) : le panneau terminal d'une visionneuse externe (ADR-039).
+    fn captures_input(&self) -> bool {
+        false
+    }
 }
 
 /// Une boîte de dialogue modale (`Pages.AddPage` d'un `ModalForm`) : tant qu'elle est ouverte,

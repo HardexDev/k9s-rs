@@ -215,6 +215,9 @@ pub enum Cmd {
     /// Shift-J (`jumpOwner`) : l'appelant cherche le GVR du propriétaire et l'ouvre seul
     /// (`gotoResource(gvr, fqn, false, true)`).
     JumpOwner(Box<crate::views::OwnerJump>),
+    /// `l` avec une visionneuse de logs externe configurée (ADR-039) : l'appelant complète
+    /// l'environnement de l'enfant, lance la commande et empile le panneau terminal.
+    ExternalLogs(Box<crate::views::TermCommand>),
 }
 
 /// Actions clavier de l'application (`ui.App.bindKeys`, `view.App.bindKeys`).
@@ -564,6 +567,14 @@ impl AppState {
                     self.apply(fx)
                 }
                 None => Vec::new(),
+            };
+        }
+        if let Some(v) = self.stack.top_mut()
+            && v.captures_input()
+        {
+            return match v.handle_key(k) {
+                KeyOutcome::Handled(effects) => self.apply(effects),
+                KeyOutcome::Ignored => Vec::new(),
             };
         }
         if let Some(a) = self.actions.get(k).map(|a| a.action)

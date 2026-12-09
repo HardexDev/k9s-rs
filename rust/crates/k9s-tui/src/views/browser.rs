@@ -20,7 +20,9 @@
 //! agissent sur les objets marqués, ou sur celui du curseur s'il n'y en a pas.
 //!
 //! Logs (`l`, `p`, `LogsExtender`) : pods, deployments, statefulsets, daemonsets, jobs et
-//! services (les pods du sélecteur), conteneurs.
+//! services (les pods du sélecteur), conteneurs. Avec une visionneuse externe dans
+//! `k9s-rs.yaml` ([`viewer`], ADR-039), `l` l'ouvre dans un panneau terminal et Shift-L ouvre
+//! la vue native.
 //!
 //! Edit (`e`, `editCmd`) : `kubectl edit`, lancé au premier plan par le contrôleur.
 //!
@@ -34,9 +36,11 @@
 mod enter;
 mod jump;
 mod nsctx;
+mod viewer;
 
 pub use jump::{Jump, OwnerJump, apply_template, target_namespace};
 pub use nsctx::{CONTEXTS_NAME, context_header};
+pub use viewer::{ExternalViewer, LogViewers, log_scope};
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
@@ -160,8 +164,10 @@ enum Act {
     UseNs,
     /// Touche `0`-`9` d'un namespace favori (`switchNamespaceCmd`).
     FavNs(String),
-    /// `l` / `p` : logs, précédents si vrai (`LogsExtender`).
+    /// `l` / `p` : logs, précédents si vrai (`LogsExtender`) ; Shift-L avec une visionneuse.
     Logs(bool),
+    /// `l` avec une visionneuse de logs externe (ADR-039).
+    ExternalLogs,
     /// `y` (`viewCmd`), `d` (`describeCmd`).
     Details(DetailKind),
     /// Ctrl-D (`deleteCmd`).
@@ -215,6 +221,8 @@ pub struct Browser {
     ns_seen: Option<NsState>,
     /// La lecture seule appliquée aux actions (`refreshActions`).
     ro_seen: Option<bool>,
+    /// Les visionneuses de logs externes (`k9s-rs.yaml`), données par le contrôleur.
+    viewers: Rc<viewer::LogViewers>,
 }
 
 impl std::fmt::Debug for Browser {
@@ -324,27 +332,6 @@ impl Browser {
                 KeyAction::new("Jump Owner", Act::JumpOwner, true),
             );
         }
-        let logs = [
-            known::POD,
-            known::DP,
-            known::CO,
-            known::STS,
-            known::DS,
-            known::JOB,
-            known::SVC,
-        ];
-        if logs.iter().any(|g| spec.gvr.is(g)) {
-            actions.bulk([
-                (
-                    Key::Char('l'),
-                    KeyAction::new("Logs", Act::Logs(false), true),
-                ),
-                (
-                    Key::Char('p'),
-                    KeyAction::new("Logs Previous", Act::Logs(true), true),
-                ),
-            ]);
-        }
         let mut b = Self {
             spec,
             env,
@@ -364,7 +351,9 @@ impl Browser {
             jumps: Rc::default(),
             ns_seen: None,
             ro_seen: None,
+            viewers: Rc::default(),
         };
+        b.bind_logs();
         b.sync_actions();
         b.update_ns_sort_key();
         if b.spec.gvr.is(known::NS) {
@@ -380,9 +369,11 @@ impl Browser {
         self
     }
 
-    /// Une vue fille : même environnement, mêmes sauts.
+    /// Une vue fille : même environnement, mêmes sauts, mêmes visionneuses.
     fn child(&self, spec: Spec) -> Self {
-        Self::new(spec, Rc::clone(&self.env)).with_jumps(Rc::clone(&self.jumps))
+        Self::new(spec, Rc::clone(&self.env))
+            .with_jumps(Rc::clone(&self.jumps))
+            .with_log_viewers(Rc::clone(&self.viewers))
     }
 
     /// La vue des alias (`view.Alias`) : une ligne par ressource, ses alias triés.
@@ -837,6 +828,7 @@ impl Browser {
             Act::UseNs => return self.use_ns(),
             Act::FavNs(ns) => return self.fav_ns(&ns),
             Act::Logs(prev) => return self.logs(prev),
+            Act::ExternalLogs => return self.external_logs(),
             Act::Details(kind) => return self.details(kind),
             Act::Delete => return self.delete(false),
             Act::Kill => return self.delete(true),

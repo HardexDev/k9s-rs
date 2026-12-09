@@ -105,6 +105,18 @@ impl Env {
             t => t.to_owned(),
         }
     }
+
+    /// `os.Environ` : toutes les variables, triées par nom (l'environnement d'un enfant).
+    #[must_use]
+    pub fn vars(&self) -> Vec<(String, String)> {
+        let mut vv: Vec<(String, String)> = self
+            .vars
+            .iter()
+            .map(|(k, v)| (k.clone(), v.clone()))
+            .collect();
+        vv.sort();
+        vv
+    }
 }
 
 fn current_username() -> Option<String> {
@@ -369,6 +381,13 @@ impl Locations {
         ensure_full_path(&self.xdg.data_home, XDG_DIR_MOD)?;
         let _ = ensure_full_path(&self.contexts_dir, DEFAULT_DIR_MOD);
         Ok(())
+    }
+
+    /// `k9s-rs.yaml` : la config propre à k9s-rs, à côté de `config.yaml`, que le Go ignore
+    /// (ADR-039).
+    #[must_use]
+    pub fn k9s_rs_file(&self) -> String {
+        join(&[&self.config_dir, crate::k9s_rs::FILE_NAME])
     }
 
     /// `AppContextDir`.

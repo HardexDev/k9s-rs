@@ -79,6 +79,12 @@ pub trait LogSource {
     /// Démarre les flux de `req` (un par conteneur, et par pod d'un sélecteur) ; leurs
     /// événements vont dans `inbox`.
     fn tail(&self, req: &LogRequest, inbox: Inbox) -> Streams;
+
+    /// Ce qui réveille la boucle quand une visionneuse externe écrit (ADR-039) ; `None` : le
+    /// panneau terminal suit au rythme des ticks.
+    fn waker(&self) -> Option<crate::views::term::Wake> {
+        None
+    }
 }
 
 #[cfg(test)]

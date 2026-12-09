@@ -12,3 +12,4 @@ pub mod logs;
 pub mod meta;
 pub mod session;
 pub mod source;
+pub mod viewer;

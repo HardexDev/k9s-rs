@@ -66,6 +66,7 @@ impl<S: Session> Controller<S> {
             },
             Cmd::Jump(j) => self.jump(st, *j),
             Cmd::JumpOwner(o) => self.jump_owner(st, &o),
+            Cmd::ExternalLogs(c) => self.open_external_logs(st, *c),
             Cmd::Quit | Cmd::Handover(_) => {}
         }
         self.sync_read_only(st);
@@ -84,9 +85,12 @@ impl<S: Session> Controller<S> {
     }
 
     /// Un navigateur avec les sauts personnalisés du moment (`RefreshCustomJumps` de
-    /// `Table.Init`).
+    /// `Table.Init`) et les visionneuses de logs externes de `k9s-rs.yaml` (ADR-039).
     fn browser(&mut self, spec: Spec) -> Browser {
-        Browser::new(spec, Rc::clone(&self.env)).with_jumps(Rc::new(self.session.custom_jumps()))
+        let viewers = Rc::new(self.log_viewers());
+        Browser::new(spec, Rc::clone(&self.env))
+            .with_jumps(Rc::new(self.session.custom_jumps()))
+            .with_log_viewers(viewers)
     }
 
     /// `customJump` (`custom_jump.go`), la cible calculée par le navigateur : le namespace
@@ -382,6 +386,15 @@ impl<S: Session> Controller<S> {
     /// `defaultCmd(true)` : sans connexion, la vue des contextes ; sinon la vue active de la
     /// config (ou `--command`), et la vue des contextes si elle est vide ou échoue.
     pub fn start(&mut self, st: &mut AppState, connected: bool) {
+        self.start_view(st, connected);
+        // `k9s-rs.yaml` invalide : pas de visionneuse externe, et l'erreur en flash (ADR-039).
+        if let Err(e) = self.session.k9s_rs() {
+            tracing::error!(error = %e, "k9s-rs.yaml load failed");
+            st.flash_mut().err(e);
+        }
+    }
+
+    fn start_view(&mut self, st: &mut AppState, connected: bool) {
         self.sync_read_only(st);
         self.refresh_ns_access();
         if connected {
@@ -447,9 +460,22 @@ mod tests {
         commands: Commands,
         /// Le presse-papier : ce qui y a été copié.
         clipboard: Vec<String>,
+        /// Le texte de `k9s-rs.yaml` ; `None` : fichier absent.
+        k9s_rs: Option<String>,
+        /// L'environnement de la session.
+        vars: Vec<(String, String)>,
     }
 
     impl Session for FakeSession {
+        fn k9s_rs(&mut self) -> Result<k9s_config::k9s_rs::K9sRs, String> {
+            self.k9s_rs.as_ref().map_or_else(
+                || Ok(k9s_config::k9s_rs::K9sRs::default()),
+                |t| k9s_config::k9s_rs::K9sRs::parse(t.as_bytes()).map_err(|e| e.to_string()),
+            )
+        }
+        fn env(&mut self) -> std::sync::Arc<k9s_config::paths::Env> {
+            std::sync::Arc::new(k9s_config::paths::Env::new(self.vars.clone(), "me"))
+        }
         fn copy(&mut self, text: &str) -> Result<(), String> {
             if text == "boom" {
                 return Err(crate::clipboard::MISSING.to_owned());
@@ -1144,5 +1170,171 @@ mod tests {
         c.on_cmd(&mut st, Cmd::Delete(Box::new(del)));
         assert_eq!(deletes.0.borrow().len(), 1);
         assert!(st.ui.read_only && c.env.read_only.get());
+    }
+
+    /// Un dossier temporaire avec un exécutable `fakestern` : affiche `$TERM`, `$FOO` et ses
+    /// arguments, attend une ligne, puis sort en 3.
+    fn viewer_bin() -> (tempfile::TempDir, String) {
+        use std::os::unix::fs::PermissionsExt;
+
+        let dir = tempfile::tempdir().expect("tmp");
+        let bin = dir.path().join("fakestern");
+        std::fs::write(
+            &bin,
+            "#!/bin/sh\nprintf '%s %s %s\\r\\n' \"$TERM\" \"$FOO\" \"$*\"\nread x\nexit 3\n",
+        )
+        .expect("script");
+        let mut perm = std::fs::metadata(&bin).expect("meta").permissions();
+        perm.set_mode(0o755);
+        std::fs::set_permissions(&bin, perm).expect("chmod");
+        let path = format!("{}:/usr/bin:/bin", dir.path().display());
+        (dir, path)
+    }
+
+    fn hints(st: &AppState) -> Vec<(String, String)> {
+        st.stack
+            .top()
+            .map(View::hints)
+            .unwrap_or_default()
+            .into_iter()
+            .map(|h| (h.mnemonic, h.description))
+            .collect()
+    }
+
+    #[test]
+    fn visionneuse_externe_par_le_controleur() {
+        let (_dir, path) = viewer_bin();
+        let mut c = controller("v1/pods");
+        c.session.vars = vec![
+            ("PATH".to_owned(), path),
+            ("FOO".to_owned(), "bar".to_owned()),
+            ("TERM".to_owned(), "dumb".to_owned()),
+            ("HOME".to_owned(), "/".to_owned()),
+        ];
+        c.session.k9s_rs = Some(
+            "logViewer:\n  all:\n    command: fakestern\n    args: [$CONTEXT, $NAME]\n  pods:\n    command: nope\n"
+                .to_owned(),
+        );
+        let mut st = AppState::default();
+        c.start(&mut st, true);
+        assert!(
+            st.flash()
+                .message()
+                .is_none_or(|(l, _)| l != FlashLevel::Err),
+            "config valide : pas d'erreur {:?}",
+            st.flash().message()
+        );
+        let hh = hints(&st);
+        assert!(
+            hh.contains(&("l".to_owned(), "Logs <nope>".to_owned())),
+            "{hh:?}"
+        );
+        assert!(
+            hh.contains(&("Shift-L".to_owned(), "Logs".to_owned())),
+            "{hh:?}"
+        );
+
+        let vv = c.log_viewers();
+        assert_eq!(
+            vv.scopes.get("pods").map(|v| v.program.clone()),
+            Some(Err("log viewer \"nope\" not found in PATH".to_owned())),
+            "introuvable : le navigateur affichera l'erreur puis la vue native"
+        );
+        let dp = vv.scopes.get("deployments").expect("repli all");
+        assert!(
+            dp.program.as_ref().is_ok_and(|p| p.ends_with("/fakestern")),
+            "{dp:?}"
+        );
+        assert_eq!(vv.env.0.get("CONTEXT").map(String::as_str), Some("prod"));
+
+        let cmd = k9s_tui::views::TermCommand {
+            program: dp.program.clone().expect("trouvé"),
+            args: vec!["prod".to_owned(), "web".to_owned()],
+            viewer: "fakestern".to_owned(),
+            target: "default/web".to_owned(),
+            ..k9s_tui::views::TermCommand::default()
+        };
+        c.on_cmd(&mut st, Cmd::ExternalLogs(Box::new(cmd)));
+        assert_eq!(crumbs(&st), ["Pod", k9s_tui::views::TERM_NAME]);
+        assert_eq!(top(&st), "logs <fakestern> default/web");
+        let deadline = std::time::Instant::now() + Duration::from_secs(10);
+        let screen = |st: &AppState| {
+            let mut buf = ratatui::buffer::Buffer::empty(ratatui::layout::Rect::new(0, 0, 60, 5));
+            st.stack
+                .top()
+                .expect("vue")
+                .render(buf.area, &mut buf, &k9s_tui::Theme::stock());
+            (0..5)
+                .flat_map(|y| (0..60).map(move |x| (x, y)))
+                .map(|p| buf[p].symbol().to_owned())
+                .collect::<String>()
+        };
+        while !screen(&st).contains("xterm-256color bar prod web")
+            && std::time::Instant::now() < deadline
+        {
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        assert!(
+            screen(&st).contains("xterm-256color bar prod web"),
+            "TERM remplacé, env de la session : {}",
+            screen(&st)
+        );
+        key(&mut c, &mut st, Key::Enter);
+        while st.stack.len() > 1 && std::time::Instant::now() < deadline {
+            std::thread::sleep(Duration::from_millis(20));
+            update(&mut st, Msg::Tick(std::time::Instant::now()));
+        }
+        assert_eq!(crumbs(&st), ["Pod"], "dépilée à la fin de l'outil");
+        assert_eq!(
+            st.flash().message(),
+            Some((
+                FlashLevel::Err,
+                "Log viewer fakestern failed: exit status 3"
+            ))
+        );
+    }
+
+    #[test]
+    fn visionneuse_absente_ou_config_invalide() {
+        let mut c = controller("v1/pods");
+        let mut st = AppState::default();
+        c.start(&mut st, true);
+        assert!(
+            !hints(&st).iter().any(|(k, _)| k == "Shift-L"),
+            "sans fichier : rien"
+        );
+
+        let mut c = controller("v1/pods");
+        c.session.k9s_rs = Some("logViewer:\n  pod:\n    command: stern\n".to_owned());
+        let mut st = AppState::default();
+        c.start(&mut st, true);
+        let hh = hints(&st);
+        assert!(hh.contains(&("l".to_owned(), "Logs".to_owned())), "{hh:?}");
+        assert!(!hh.iter().any(|(k, _)| k == "Shift-L"), "{hh:?}");
+        let (level, msg) = st.flash().message().expect("flash");
+        assert_eq!(level, FlashLevel::Err);
+        assert!(
+            msg.starts_with("k9s-rs.yaml: unknown key \"pod\" in logViewer"),
+            "{msg}"
+        );
+
+        // Programme introuvable au lancement : flash, pas de vue.
+        let mut c = controller("v1/pods");
+        let mut st = AppState::default();
+        c.start(&mut st, true);
+        let cmd = k9s_tui::views::TermCommand {
+            program: "/nowhere/stern".to_owned(),
+            viewer: "stern".to_owned(),
+            ..k9s_tui::views::TermCommand::default()
+        };
+        c.on_cmd(&mut st, Cmd::ExternalLogs(Box::new(cmd)));
+        assert_eq!(crumbs(&st), ["Pod"]);
+        assert!(
+            st.flash()
+                .message()
+                .is_some_and(|(l, m)| l == FlashLevel::Err && m.starts_with("stern: ")),
+            "{:?}",
+            st.flash().message()
+        );
     }
 }
