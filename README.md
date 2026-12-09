@@ -1,5 +1,9 @@
 <img src="assets/k9s.png" alt="k9s">
 
+> **Ce repo contient k9s-rs**, une réécriture de k9s en Rust, dans [`rust/`](rust/README.md) : état,
+> installation (`cargo install --path rust/crates/k9s --bin k9s-rs --locked`) et écarts voulus.
+> Le reste de ce README est celui de k9s v0.60.0, la référence figée du port.
+
 ## K9s - Kubernetes CLI To Manage Your Clusters In Style!
 
 K9s provides a terminal UI to interact with your Kubernetes clusters.
