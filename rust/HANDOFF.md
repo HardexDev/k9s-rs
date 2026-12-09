@@ -2,7 +2,7 @@
 
 **Où on en est :** toutes les unités de la phase 2 sont faites (tickets 09 à 16). `cargo test --workspace` :
 330 tests verts, `clippy -D warnings` et `fmt` propres, tous les goldens se régénèrent à l'identique.
-Rien n'est commité. Le navigateur a passé un premier essai d'Alexis sur un vrai cluster (rapide, config
+Tout est commité sur `master`. Le navigateur a passé un premier essai d'Alexis sur un vrai cluster (rapide, config
 intacte) ; ns/ctx, logs, YAML/describe/suppression n'ont pas encore été essayés en vrai.
 Premier retour d'Alexis corrigé (ticket 17, ADR-030) : Entrée suit les `SetEnterFn` du Go (pod →
 conteneurs, workloads → pods, node, cronjob, crd).
@@ -13,7 +13,7 @@ vague 1 faite le 2026-12-08 (18, 19, 20, 22, 23, 24, 25, 31, 38 ; 35 repoussé e
 Commits sur `master` : les 4 commits du 2026-12-08 sur k9s-config, k9s-render, k9s-tui et k9s ont pris des
 modifications à moitié faites de la vague 1 et ne compilent pas seuls ; le commit de fin de vague 1 recompile.
 
-À lire : `MAP.md` (état des unités, questions ouvertes), `DECISIONS.md` ADR-022 à 038.
+À lire : `MAP.md` (état des unités, questions ouvertes), `DECISIONS.md` ADR-022 à 040.
 
 ## Lancer
 
@@ -47,10 +47,10 @@ logViewer:
     args: ["--context", "$CONTEXT", "-n", "$NAMESPACE", "--tail", "200", "deployment/$NAME"]
   statefulsets:
     command: sh
-    args: ["-c", "kubectl logs --context '$CONTEXT' -n '$NAMESPACE' --all-containers --tail 2000 statefulset/$NAME | lnav"]
+    args: ["-c", "kubectl logs --context '$CONTEXT' -n '$NAMESPACE' --all-pods --all-containers --tail 2000 statefulset/$NAME 2>&1 | lnav"]
   jobs:
     command: sh
-    args: ["-c", "kubectl logs --context '$CONTEXT' -n '$NAMESPACE' --all-containers --tail 2000 job/$NAME | lnav"]
+    args: ["-c", "kubectl logs --context '$CONTEXT' -n '$NAMESPACE' --all-pods --all-containers --tail 2000 job/$NAME 2>&1 | lnav"]
 ```
 
 Portées : `pods`, `containers`, `deployments`, `statefulsets`, `daemonsets`, `jobs`, `services`, et `all` en
@@ -78,8 +78,9 @@ se régénèrent à l'identique.
 
 ## Pas fait, à savoir
 
-- Non porté (phase 3) : marques et suppression multiple, edit, copie, décodage des secrets, xray, dir,
-  hotkeys, plugins, métriques (colonnes MX cachées), splash, port-forward, exec/attach/shell,
-  renommer/supprimer un contexte, sauts personnalisés, vue des règles RBAC.
+- Non porté (phase 3, vagues 2 à 4) : shell/attach, scale/restart, set image, cordon/drain, port-forward,
+  plugins, hotkeys, splash, métriques (colonnes MX cachées), renderers natifs apps/batch/rbac, `views.yaml`,
+  UsedBy, règles RBAC et `:can`, workloads, helm, xray, renommer/supprimer un contexte, décodage des secrets.
+  Phase 4 : dir, scan d'images, bench, pulse, shell de nœud, OSC52.
 - Describe : un `--token` passé en flag à `k9s-rs` n'est pas transmis à `kubectl` (ADR-029).
 - Le flash ADR-025 sort après 3 s et peut être masqué par un flash « Unable to sync » répété.
