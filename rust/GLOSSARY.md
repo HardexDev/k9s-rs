@@ -73,3 +73,6 @@
 | Details / LiveView | Vue texte en lecture seule (YAML, describe) avec recherche | `k9s_tui::views::details::DetailsView` |
 | Dialog | Boîte modale par-dessus la vue (suppression…) | `k9s_tui::views::dialog::{Form, DeleteDialog}`, `Effect::Dialog` |
 | Nuker | Ce qui supprime une ressource (Ctrl-D, Ctrl-K) | `k9s::details::{Deleter, KubeDeleter}` |
+| Visionneuse externe | Outil de logs choisi par l'utilisateur (stern, lnav…) ouvert par `l` à la place de la vue native, déclaré par portée dans `k9s-rs.yaml` (ADR-039, écart voulu) | `k9s_tui::views::{LogViewers, ExternalViewer}`, `k9s::viewer` |
+| `k9s-rs.yaml` | Config propre à k9s-rs, à côté de `config.yaml`, ignorée par le Go ; section `logViewer` (ADR-039) | `k9s_config::k9s_rs::K9sRs` |
+| Panneau terminal | Vue de la pile qui fait tourner une commande dans un pseudo-terminal et dessine son écran vt100 ; prend toutes les touches (`captures_input`) | `k9s_tui::views::TermView` |

@@ -49,6 +49,8 @@ avec ses résultats de tests.
 | 036 | Les 30 renderers natifs portés, presse-papier par CLI | accepted |
 | 037 | Erreur de commande en dialogue, comme Go | accepted |
 | 038 | Coutures par méthodes par défaut, sans toucher au démarrage | accepted |
+| 039 | Visionneuse de logs externe dans un panneau terminal (écart voulu) | accepted |
+| 040 | « RS » dans le logo (écart voulu) | accepted |
 
 ## Phase 0 — spikes (jetables, dans `rust/spikes/`)
 
@@ -133,6 +135,7 @@ l'un après l'autre (rien n'est commité, pas de worktree possible).
 | 48 Xray : modèle d'arbre | `internal/xray`, `model/tree.go` | vague 3 ; blocked by 31 |
 | 49 Xray : vue et touches | `view/xray.go:140-230` | vague 4 ; blocked by 48, 21 |
 | 50 Contexte : renommer et supprimer (`kubectl config`, ADR-035) | `view/context.go:50-51` | vague 4 ; blocked by 25 |
+| 51 Visionneuse de logs externe dans un panneau terminal (écart voulu, ADR-039) | aucune (le plus proche : `plugins/log-stern.yaml`, `log-lnav.yaml`) | done 2026-12-09 (`k9s-rs.yaml` section `logViewer`, repli `all` ; `l` ouvre l'outil dans un panneau terminal `TermView` (portable-pty + tui-term/vt100), Shift-L la vue native, `p` natif ; variables des plugins ; toutes les touches à l'outil ; dépilé à sa fin, flash si code ≠ 0 ; introuvable : flash + vue native) ; à essayer sur un vrai cluster |
 
 Hors phase 3 : ADR-007 (scan d'images `v`/`V`, bench `b`, pulse, shell de nœud) et phase 4.
 Sortie : goldens de rendu à 100 %, plugins de la communauté (`plugins/`) chargés sans erreur, parité essayée

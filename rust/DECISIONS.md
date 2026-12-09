@@ -446,3 +446,52 @@ Decision: une capacité nouvelle passe par une méthode par défaut d'un trait e
 `ChildCommand` (`env`, `clear`, `failure`), remplaçable en test.
 Consequences: les faux existants compilent sans changement ; une méthode par défaut oubliée dans la vraie
 `Session` se voit seulement à l'usage, d'où les tests du binaire sur la vraie session.
+
+## ADR-039: Visionneuse de logs externe dans un panneau terminal (écart voulu)
+Status: accepted (2026-12-09)
+Context: Alexis veut lire les logs avec l'outil de son choix (stern, lnav…) sans quitter l'interface. Le Go
+le permet déjà par un plugin `override: true` sur `l` (`plugins/log-stern.yaml`, `log-lnav.yaml`), mais en
+plein écran : k9s disparaît le temps de l'outil. Stern écrit des lignes, lnav est une interface interactive :
+un seul mécanisme doit couvrir les deux. Le schéma de `config.yaml` refuse toute clé inconnue
+(`additionalProperties: false`) : une clé ajoutée là ferait signaler une erreur au k9s Go à chaque démarrage.
+Decision:
+- L'outil tourne dans un pseudo-terminal affiché comme une vue de la pile, à la place du tableau : en-tête,
+  fil d'Ariane et menu restent, le cadre suit le thème. Toutes les touches vont à l'outil, y compris `:`,
+  `/`, `?`, Échap et Ctrl-C ; la vue se ferme quand l'outil se termine, avec un flash si son code de sortie
+  n'est pas 0.
+- Config dans un fichier propre à k9s-rs, `k9s-rs.yaml` du dossier de config de k9s, que le Go ignore. Section
+  `logViewer` : une entrée `command` + `args` par portée (`pods`, `containers`, `deployments`,
+  `statefulsets`, `daemonsets`, `jobs`, `services`, `all` en repli). Les arguments acceptent les variables
+  des plugins (`defaultEnv`, `k8sEnv` : `$NAMESPACE`, `$NAME`, `$CONTEXT`, `$CLUSTER`, `$USER`, `$GROUPS`,
+  `$KUBECONFIG`, `$COL-<colonne>`, `$POD` sur les conteneurs). Clé inconnue : flash d'erreur, pas de
+  visionneuse externe.
+- Touches : si une portée a une visionneuse, `l` l'ouvre et Shift-L ouvre la vue native ; `p` (logs
+  précédents) reste natif. Sans config, rien ne change par rapport au Go. Outil introuvable dans le `PATH` :
+  flash d'erreur et vue native.
+Consequences: deux dépendances, un pseudo-terminal et un émulateur vt100 (avec leur widget ratatui). Les
+couleurs dans le panneau sont celles de l'outil, pas du thème. Pas de défilement arrière propre au panneau :
+il vient de l'outil (lnav, ou `stern … | less -R`). Le même `plugins.yaml` reste valable pour les deux binaires.
+Précision (2026-12-09, ticket 51) : crates `portable-pty` 0.9 (pty) et `tui-term` 0.3.4 (widget ratatui, sur
+`ratatui-core` 0.1 et `ratatui-widgets` 0.3, les versions du workspace) avec son `vt100` 0.16 réexporté ; une
+seule version de ratatui dans l'arbre. Le panneau est `k9s_tui::views::TermView` ; la couture d'entrée est
+`View::captures_input` (ADR-038), respectée par `update` avant les raccourcis de l'application ; le réveil de la
+boucle passe par `LogSource::waker` (le `Waker` de `logs.rs`, 50 ms). Le pty part en 24×80 et prend la taille de
+la zone au premier rendu : le rendu le redimensionne (effet idempotent, comme l'état de défilement en `Cell`).
+`k9s-rs.yaml` est relu à chaque vue, comme `jumps.yaml` ; ses commandes sont cherchées dans le `PATH` de la
+session à ce moment-là (`look_path`), et une commande introuvable donne au `l` un flash puis la vue native.
+Variables : `defaultEnv` + `Container.k9sEnv` du Go (`$NAME` = conteneur, `$POD` = pod) ; une variable
+inconnue reste telle quelle. Un argument nombre ou booléen est pris pour son texte. Fin de l'outil = fin du
+processus lancé (pas la fin de sa sortie) ; tué par SIGINT (Ctrl-C, la sortie normale de stern), ce n'est pas
+un échec : pas de flash. Le quitter autrement envoie SIGHUP au processus puis ferme le
+maître du pty (SIGHUP au groupe de premier plan de sa session). Le flash d'une config invalide part au
+démarrage et peut être recouvert par le premier flash du navigateur (`Viewing …`) ; l'erreur est aussi dans le
+fichier de logs.
+
+## ADR-040: « RS » dans le logo (écart voulu)
+Status: accepted (2026-12-09)
+Context: Alexis veut distinguer k9s-rs du k9s Go d'un coup d'œil, sans perdre de ligne au tableau : l'en-tête
+fait 7 lignes (6 de logo + 1 d'état) et « rs » dessous l'aurait rallongé de 1 à 5 lignes.
+Decision: « RS » en majuscules dans le blanc de la dernière ligne de `LogoSmall`, sous le « 9s »
+(`         \/    RS     \/ `). Même hauteur, même largeur, couleur du logo. Le `logo` de la config k9s garde
+la priorité, comme en Go. Vaut aussi pour `k9s-rs version`.
+Consequences: aucune sur la mise en page ; le splash (ticket 35) reprendra le logo tel quel.

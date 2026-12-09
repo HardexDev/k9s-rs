@@ -25,6 +25,42 @@ Prérequis : `kubectl` dans le PATH (ADR-005). La config k9s réelle est lue ; s
 (`clusters/<cluster>/<ctx>/config.yaml`, avec `config.yaml.bak` refait à chaque session ; ADR-031).
 `config.yaml` n'est écrit qu'avec `K9S_RS_WRITE_CONFIG=1`. Les logs vont dans le fichier de logs de k9s.
 
+## Visionneuse de logs externe (ticket 51, ADR-039)
+
+Facultatif : `k9s-rs.yaml` dans le dossier de config de k9s (`~/.config/k9s/`, ou `$K9S_CONFIG_DIR`), lu
+seulement par k9s-rs. Avec une entrée pour la portée (ou `all`), `l` ouvre l'outil dans un panneau terminal,
+Shift-L ouvre la vue native, `p` reste natif. Toutes les touches vont à l'outil : on en sort en le quittant
+(`q` pour lnav, Ctrl-C pour stern). Variables des plugins : `$NAMESPACE`, `$NAME`, `$CONTEXT`, `$CLUSTER`,
+`$USER`, `$GROUPS`, `$KUBECONFIG`, `$COL-<colonne>`, `$POD` sur les conteneurs. Pas de shell sauf `sh -c` :
+les arguments sont passés tels quels.
+
+```yaml
+logViewer:
+  pods:
+    command: stern
+    args: ["--context", "$CONTEXT", "-n", "$NAMESPACE", "--tail", "200", "^$NAME$"]
+  containers:
+    command: stern
+    args: ["--context", "$CONTEXT", "-n", "$NAMESPACE", "--tail", "200", "-c", "^$NAME$", "^$POD$"]
+  deployments:
+    command: stern
+    args: ["--context", "$CONTEXT", "-n", "$NAMESPACE", "--tail", "200", "deployment/$NAME"]
+  statefulsets:
+    command: sh
+    args: ["-c", "kubectl logs --context '$CONTEXT' -n '$NAMESPACE' --all-containers --tail 2000 statefulset/$NAME | lnav"]
+  jobs:
+    command: sh
+    args: ["-c", "kubectl logs --context '$CONTEXT' -n '$NAMESPACE' --all-containers --tail 2000 job/$NAME | lnav"]
+```
+
+Portées : `pods`, `containers`, `deployments`, `statefulsets`, `daemonsets`, `jobs`, `services`, et `all` en
+repli pour celles qui n'ont pas d'entrée (ici daemonsets et services gardent la vue native). Une commande
+écrite pour un pod (`kubectl logs $NAME`) ne convient pas en `all` : préférer une entrée par portée
+(`kind/$NAME`). Le panneau se ferme quand la commande lancée se termine. Avec
+`sh -c "kubectl logs -f … | lnav"`, quitter lnav laisse `sh` attendre `kubectl -f` jusqu'à sa prochaine ligne :
+préférer `--tail` sans `-f` derrière un tube. Fichier invalide (clé inconnue) : flash au démarrage, pas de
+visionneuse.
+
 ## Crates
 
 | Crate | Port de | Vérifié par |
